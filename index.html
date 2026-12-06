@@ -1300,8 +1300,10 @@
 
         <div class="form-actions">
           <button type="submit" class="btn-primary btn-block">Guardar configuración</button>
+          <button type="button" id="btn-test-gemini" class="btn-secondary btn-block">🧪 Probar conexión con Gemini</button>
           <button type="button" id="setup-cancel-btn" class="btn-secondary btn-block hidden">Volver a la aplicación</button>
         </div>
+        <div id="gemini-test-result" class="hidden" role="status" style="margin-top:10px; padding:10px 12px; border-radius:10px; font-size:0.86rem; font-weight:500;"></div>
       </form>
 
       <!-- Traspaso rápido entre móviles familiares -->
@@ -1666,6 +1668,8 @@
       cfgFbAuthDomain: $('cfg-fb-authdomain'),
       cfgFbDbUrl: $('cfg-fb-dburl'),
       cfgFbProjectId: $('cfg-fb-projectid'),
+      btnTestGemini: $('btn-test-gemini'),
+      geminiTestResult: $('gemini-test-result'),
       setupCancelBtn: $('setup-cancel-btn'),
       btnCopyLink: $('btn-copy-link'),
       btnExportJson: $('btn-export-json'),
@@ -2009,6 +2013,7 @@
 
     function populateSetupForm(cfg) {
       els.setupError.classList.add('hidden');
+      els.geminiTestResult.classList.add('hidden');
       els.cfgGeminiKey.value = cfg?.geminiApiKey || '';
       els.cfgFbApiKey.value = cfg?.firebase?.apiKey || '';
       els.cfgFbAuthDomain.value = cfg?.firebase?.authDomain || '';
@@ -2583,7 +2588,104 @@
 
     /* ---------------------------------------------------------
        12. MOTOR IA: GOOGLE GEMINI REST API (gemini-2.5-flash)
+       Con reintentos automáticos y respaldo XHR (evita "Load failed"
+       al volver de la cámara en iOS Safari / Android PWA)
        --------------------------------------------------------- */
+    function sleepWithSignal(ms, signal) {
+      return new Promise((resolve, reject) => {
+        if (signal?.aborted) return reject(new DOMException('Abortado', 'AbortError'));
+        const timer = setTimeout(() => {
+          signal?.removeEventListener('abort', onAbort);
+          resolve();
+        }, ms);
+        function onAbort() {
+          clearTimeout(timer);
+          reject(new DOMException('Abortado', 'AbortError'));
+        }
+        signal?.addEventListener('abort', onAbort, { once: true });
+      });
+    }
+
+    function postJsonViaXHR(url, jsonBody, signal) {
+      return new Promise((resolve, reject) => {
+        const xhr = new XMLHttpRequest();
+        xhr.open('POST', url, true);
+        xhr.setRequestHeader('Content-Type', 'application/json');
+        xhr.timeout = 45000;
+
+        const onAbort = () => {
+          xhr.abort();
+          reject(new DOMException('Abortado', 'AbortError'));
+        };
+        if (signal) {
+          if (signal.aborted) return onAbort();
+          signal.addEventListener('abort', onAbort, { once: true });
+        }
+
+        const cleanup = () => signal?.removeEventListener('abort', onAbort);
+
+        xhr.onload = () => {
+          cleanup();
+          resolve({
+            ok: xhr.status >= 200 && xhr.status < 300,
+            status: xhr.status,
+            text: xhr.responseText || ''
+          });
+        };
+        xhr.onerror = () => {
+          cleanup();
+          reject(new Error('Error de red/CORS (XHR status 0)'));
+        };
+        xhr.ontimeout = () => {
+          cleanup();
+          reject(new Error('Tiempo de espera agotado (45s)'));
+        };
+        xhr.send(jsonBody);
+      });
+    }
+
+    async function postJsonResilient(url, payload, signal) {
+      const jsonBody = JSON.stringify(payload);
+      const delays = [0, 700, 1500];
+      let lastErr = null;
+
+      // 1) Intentos con fetch (con backoff para sockets suspendidos tras la cámara en iOS/Android)
+      for (let attempt = 0; attempt < delays.length; attempt++) {
+        if (delays[attempt] > 0) {
+          await sleepWithSignal(delays[attempt], signal);
+        }
+        try {
+          const res = await fetch(url, {
+            method: 'POST',
+            mode: 'cors',
+            credentials: 'omit',
+            cache: 'no-store',
+            headers: { 'Content-Type': 'application/json' },
+            body: jsonBody,
+            signal
+          });
+          const text = await res.text();
+          return { ok: res.ok, status: res.status, text };
+        } catch (err) {
+          if (err?.name === 'AbortError') throw err;
+          lastErr = err;
+          console.warn(`Gemini fetch intento ${attempt + 1} fallido:`, err);
+        }
+      }
+
+      // 2) Respaldo mediante XMLHttpRequest (evita bugs de Fetch/SW en iOS WebKit)
+      try {
+        return await postJsonViaXHR(url, jsonBody, signal);
+      } catch (xhrErr) {
+        if (xhrErr?.name === 'AbortError') throw xhrErr;
+        const detail = lastErr?.message || xhrErr?.message || 'Error de red';
+        const hint = window.location.protocol === 'file:'
+          ? ' Estás abriendo el archivo localmente (file://); súbelo a GitHub Pages (HTTPS).'
+          : ' Revisa tu conexión, bloqueadores de anuncios/VPN o si tu API Key tiene restricciones de dominio.';
+        throw new Error(`No se pudo conectar con Gemini IA (${detail}).${hint}`);
+      }
+    }
+
     async function callGeminiVision({ base64Jpeg, prompt, responseSchema, signal }) {
       const apiKey = state.config?.geminiApiKey;
       if (!apiKey) {
@@ -2602,8 +2704,8 @@
             parts: [
               { text: prompt },
               {
-                inline_data: {
-                  mime_type: 'image/jpeg',
+                inlineData: {
+                  mimeType: 'image/jpeg',
                   data: base64Jpeg
                 }
               }
@@ -2617,20 +2719,14 @@
         }
       };
 
-      let res;
-      try {
-        res = await fetch(url, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(body),
-          signal
-        });
-      } catch (err) {
-        if (err?.name === 'AbortError') throw err;
-        throw new Error('No se pudo conectar con Gemini IA. Revisa tu conexión o usa + Manual.');
-      }
+      const res = await postJsonResilient(url, body, signal);
 
-      const data = await res.json().catch(() => ({}));
+      let data = {};
+      try {
+        data = res.text ? JSON.parse(res.text) : {};
+      } catch {
+        data = {};
+      }
 
       if (!res.ok) {
         const apiMsg = data?.error?.message || '';
@@ -3118,6 +3214,56 @@
         else if (state.config) showView('login');
       });
 
+      // Diagnóstico directo de conexión y API Key de Gemini
+      els.btnTestGemini.addEventListener('click', async () => {
+        const apiKey = els.cfgGeminiKey.value.trim();
+        const box = els.geminiTestResult;
+        if (!apiKey) {
+          box.classList.remove('hidden');
+          box.style.background = 'var(--expired-soft)';
+          box.style.color = 'var(--expired-text)';
+          box.textContent = 'Introduce primero tu Gemini API Key arriba.';
+          return;
+        }
+
+        els.btnTestGemini.disabled = true;
+        els.btnTestGemini.textContent = 'Probando conexión…';
+        box.classList.remove('hidden');
+        box.style.background = 'var(--surface-subtle)';
+        box.style.color = 'var(--text-secondary)';
+        box.textContent = `Conectando con ${GEMINI_MODEL}…`;
+
+        const t0 = performance.now();
+        try {
+          const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${encodeURIComponent(apiKey)}`;
+          const res = await postJsonResilient(url, {
+            contents: [{ parts: [{ text: 'Responde solo OK' }] }],
+            generationConfig: { maxOutputTokens: 10 }
+          });
+          const ms = Math.round(performance.now() - t0);
+          let data = {};
+          try { data = res.text ? JSON.parse(res.text) : {}; } catch { /* noop */ }
+
+          if (res.ok) {
+            box.style.background = 'var(--ok-soft)';
+            box.style.color = 'var(--ok-text)';
+            box.textContent = `✅ Conexión correcta con ${GEMINI_MODEL} (${ms} ms).`;
+          } else {
+            const msg = data?.error?.message || `HTTP ${res.status}`;
+            box.style.background = 'var(--expired-soft)';
+            box.style.color = 'var(--expired-text)';
+            box.textContent = `❌ Gemini respondió HTTP ${res.status}: ${msg}`;
+          }
+        } catch (err) {
+          box.style.background = 'var(--expired-soft)';
+          box.style.color = 'var(--expired-text)';
+          box.textContent = `❌ ${err.message}`;
+        } finally {
+          els.btnTestGemini.disabled = false;
+          els.btnTestGemini.textContent = '🧪 Probar conexión con Gemini';
+        }
+      });
+
       // Copiar enlace rápido #cfg=...
       els.btnCopyLink.addEventListener('click', async () => {
         const cfg = readSetupFormConfig();
@@ -3370,16 +3516,29 @@
       });
 
       // Captura con cámara IA (Flujo A y Flujo B)
-      els.inputCameraAdd.addEventListener('change', (e) => {
-        const file = e.target.files?.[0];
-        e.target.value = ''; // Permite volver a hacer foto inmediatamente
-        if (file) handlePhotoAdd(file);
+      // Lee el archivo a memoria (Blob seguro) ANTES de limpiar input.value para evitar
+      // que iOS Safari / Android invaliden el descriptor del archivo al volver de la cámara.
+      async function captureSafeBlobFromInput(inputEl) {
+        const file = inputEl.files?.[0];
+        if (!file) return null;
+        try {
+          const buffer = await file.arrayBuffer();
+          return new Blob([buffer], { type: file.type || 'image/jpeg' });
+        } catch {
+          return file;
+        } finally {
+          inputEl.value = '';
+        }
+      }
+
+      els.inputCameraAdd.addEventListener('change', async (e) => {
+        const blob = await captureSafeBlobFromInput(e.target);
+        if (blob) handlePhotoAdd(blob);
       });
 
-      els.inputCameraConsume.addEventListener('change', (e) => {
-        const file = e.target.files?.[0];
-        e.target.value = '';
-        if (file) handlePhotoConsume(file);
+      els.inputCameraConsume.addEventListener('change', async (e) => {
+        const blob = await captureSafeBlobFromInput(e.target);
+        if (blob) handlePhotoConsume(blob);
       });
 
       // Accesibilidad de teclado para labels de cámara
