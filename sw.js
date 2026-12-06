@@ -2,7 +2,7 @@
 // Estrategia: Network-First para el App Shell, Cache-First para módulos versionados de Firebase CDN.
 // Nunca intercepta peticiones a la API de Gemini ni a Firebase Auth / Realtime Database.
 
-const CACHE_NAME = 'mi-despensa-ia-v2';
+const CACHE_NAME = 'mi-despensa-ia-v3';
 const APP_SHELL = [
   './',
   './index.html',
