@@ -1,0 +1,3562 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Mi Despensa IA</title>
+  <meta name="description" content="Gestión doméstica de inventario de despensa y caducidades con IA y sincronización en tiempo real.">
+  <meta name="theme-color" content="#15803d">
+
+  <!-- PWA / iOS Safari Home Screen -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Despensa IA">
+  <link rel="manifest" href="./manifest.json">
+
+  <!-- Iconos embebidos (Zero external assets requeridos) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='36' fill='%2315803d'/%3E%3Crect x='54' y='34' width='72' height='14' rx='6' fill='%23dcfce7'/%3E%3Crect x='60' y='48' width='60' height='8' rx='3' fill='%23ffffff'/%3E%3Crect x='44' y='56' width='92' height='90' rx='22' fill='%23ffffff'/%3E%3Crect x='56' y='68' width='68' height='66' rx='14' fill='%2315803d'/%3E%3Crect x='64' y='96' width='52' height='30' rx='8' fill='%23dcfce7'/%3E%3Crect x='72' y='105' width='36' height='6' rx='3' fill='%2315803d'/%3E%3Crect x='72' y='115' width='26' height='5' rx='2' fill='%2315803d'/%3E%3Cpath d='M122 44 L126 58 L140 62 L126 66 L122 80 L118 66 L104 62 L118 58 Z' fill='%23fbbf24'/%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAMAAAAKE/YAAAAAD1BMVEUVgD0WZTT////c/Of7vyTgHmZdAAAB+UlEQVR42u3b226EMAxF0cTk/7+5Fb1IzLQVsR077uzzTrKEgglgWiOEEEIIIYQQQgghhBBCCPkxhyH1xFnu46inPo6CatClzMHqkmjWdCX0qFioR8Vb4qi4YUpCv0dUOQ8dpcgf7DEG6PVmkTGS1FZzNXVF9BiJ6mY0jyp17ywceWoxn+dotX09h6v9yHFsX3OM2pkcwfb2RsjtN++EMy3iz955a5dVPcScJ7Lsb35Sfz1+haPnDn80S7hZM8iDebHagXwO82CORavHuZqlgvl7Sy0Bajfzp1ri0baxLuYwdHtBdBsSj25F0LIOLaBBLx0u4jpcMB5o0KBBgwYNGjRo70k0fVa5aGV/WCZa3daWiNY344GeQhv6HkH/e7SlL3YHdLvbLrkPut3v8gQNugS65IVYtOSBBv07+v5/A/uXvJ3RM/9o7LM1nTfvsJ+eXh0t75OcT/GI/o7o8uAC+s4nVo83CEFtCPbXYnpzn8kf52b+BeRlsCmGG9q42KLQ4tnEFYYWx265OLT4tSUuRLupTWYrWpz6bGPRulbkWHR3afo2mr3QxixG9w3M8+ieb1age7r5ZdA926xCe7JV0+vQPdWsRfdMsxrtwVZPrUcb3ZZ5TWgd3T6jAzo+oEGDBg0aNGjQoEGDBg0aNGjQoEGDBg0aNOib6Df8ZFu26LBrkQAAAABJRU5ErkJggg==">
+
+  <style>
+    /* =========================================================
+       DESIGN TOKENS & THEME (Mobile-First, Light & Dark)
+       ========================================================= */
+    :root {
+      --bg: #f4f6f4;
+      --surface: #ffffff;
+      --surface-subtle: #f8faf8;
+      --surface-elevated: #ffffff;
+      --border: #e2e8e4;
+      --border-strong: #cbd5cf;
+      --text: #111814;
+      --text-secondary: #4b5b52;
+      --text-muted: #6c7c73;
+
+      --primary: #15803d;
+      --primary-hover: #166534;
+      --primary-soft: #dcfce7;
+      --primary-text: #14532d;
+
+      --expired: #dc2626;
+      --expired-soft: #fee2e2;
+      --expired-text: #991b1b;
+
+      --warn: #d97706;
+      --warn-soft: #fef3c7;
+      --warn-text: #92400e;
+
+      --ok: #16a34a;
+      --ok-soft: #dcfce7;
+      --ok-text: #166534;
+
+      --consume-bg: #1e293b;
+      --consume-hover: #0f172a;
+      --consume-text: #ffffff;
+
+      --shadow-sm: 0 1px 2px rgba(17, 24, 20, 0.06);
+      --shadow-md: 0 6px 20px rgba(17, 24, 20, 0.09);
+      --shadow-lg: 0 16px 40px rgba(17, 24, 20, 0.18);
+
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-pill: 999px;
+
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --bottom-bar-h: 76px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f1411;
+        --surface: #18201b;
+        --surface-subtle: #1f2a23;
+        --surface-elevated: #222e27;
+        --border: #2a3830;
+        --border-strong: #3b4f44;
+        --text: #eef4f0;
+        --text-secondary: #b4c4ba;
+        --text-muted: #84998d;
+
+        --primary: #22c55e;
+        --primary-hover: #16a34a;
+        --primary-soft: rgba(34, 197, 94, 0.16);
+        --primary-text: #86efac;
+
+        --expired: #ef4444;
+        --expired-soft: rgba(239, 68, 68, 0.18);
+        --expired-text: #fca5a5;
+
+        --warn: #f59e0b;
+        --warn-soft: rgba(245, 158, 11, 0.18);
+        --warn-text: #fcd34d;
+
+        --ok: #22c55e;
+        --ok-soft: rgba(34, 197, 94, 0.16);
+        --ok-text: #86efac;
+
+        --consume-bg: #334155;
+        --consume-hover: #475569;
+        --consume-text: #f8fafc;
+
+        --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.25);
+        --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.35);
+        --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.55);
+      }
+    }
+
+    /* =========================================================
+       BASE & RESET
+       ========================================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.45;
+      min-height: 100dvh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    /* Garantiza >= 16px en todos los campos para evitar zoom automático en iOS Safari */
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    input[type="number"],
+    input[type="date"],
+    input[type="search"],
+    select,
+    textarea {
+      font-size: 16px;
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      min-height: 44px;
+      min-width: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      transition: transform 0.1s ease, background-color 0.15s ease, opacity 0.15s ease;
+      user-select: none;
+    }
+
+    button:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    button:focus-visible, a:focus-visible, label:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* =========================================================
+       BUTTON VARIANTS
+       ========================================================= */
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      padding: 0 18px;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface-subtle);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      padding: 0 16px;
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--border);
+    }
+
+    .btn-danger {
+      background: var(--expired-soft);
+      color: var(--expired-text);
+      padding: 0 16px;
+    }
+    .btn-danger:hover:not(:disabled) {
+      filter: brightness(0.95);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 0 12px;
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background: var(--surface-subtle);
+      color: var(--text);
+    }
+
+    .btn-icon {
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      border-radius: var(--radius-sm);
+      background: var(--surface-subtle);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+    }
+    .btn-icon:hover:not(:disabled) {
+      background: var(--border);
+      color: var(--text);
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    /* =========================================================
+       AUTH & SETUP VIEWS (Centered Cards)
+       ========================================================= */
+    .centered-view {
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: calc(20px + var(--safe-top)) 16px calc(24px + var(--safe-bottom));
+    }
+
+    .card-panel {
+      width: 100%;
+      max-width: 460px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      padding: 24px 20px;
+    }
+
+    .brand-hero {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .brand-logo {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: var(--primary);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand-hero h1 {
+      margin: 0;
+      font-size: 1.35rem;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-hero p {
+      margin: 3px 0 0;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .input-with-action {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-with-action input {
+      padding-right: 52px;
+    }
+
+    .input-with-action .input-action-btn {
+      position: absolute;
+      right: 2px;
+      top: 50%;
+      transform: translateY(-50%);
+      min-width: 44px;
+      min-height: 44px;
+      color: var(--text-muted);
+      border-radius: 8px;
+    }
+
+    .form-section-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin: 18px 0 10px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .form-error {
+      background: var(--expired-soft);
+      color: var(--expired-text);
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      margin-bottom: 14px;
+      font-weight: 500;
+    }
+
+    .form-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .setup-transfer-box {
+      margin-top: 18px;
+      padding: 14px;
+      border-radius: var(--radius-md);
+      background: var(--surface-subtle);
+      border: 1px dashed var(--border-strong);
+    }
+
+    .setup-transfer-box h3 {
+      margin: 0 0 6px;
+      font-size: 0.92rem;
+    }
+
+    .setup-transfer-box p {
+      margin: 0 0 12px;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    .transfer-btn-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .transfer-btn-grid .full-span {
+      grid-column: 1 / -1;
+    }
+
+    .import-drawer {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .import-drawer textarea {
+      min-height: 110px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 16px;
+      resize: vertical;
+    }
+
+    .subtle-footer-link {
+      margin-top: 14px;
+      text-align: center;
+    }
+
+    /* =========================================================
+       MAIN APP VIEW (#app-view)
+       ========================================================= */
+    #app-view {
+      max-width: 720px;
+      margin: 0 auto;
+      min-height: 100dvh;
+      padding-bottom: calc(var(--bottom-bar-h) + var(--safe-bottom) + 28px);
+    }
+
+    /* Sticky Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: color-mix(in srgb, var(--surface) 88%, transparent);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: calc(10px + var(--safe-top)) 14px 10px;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .header-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .header-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: var(--primary);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .header-title-wrap {
+      min-width: 0;
+    }
+
+    .header-title {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-subtitle {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      margin-top: 1px;
+    }
+
+    .sync-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--ok);
+      flex-shrink: 0;
+    }
+    .sync-dot.offline {
+      background: var(--warn);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .btn-header-add {
+      background: var(--primary-soft);
+      color: var(--primary-text);
+      padding: 0 12px;
+      font-size: 0.9rem;
+      border-radius: var(--radius-pill);
+    }
+    .btn-header-add:hover {
+      filter: brightness(0.96);
+    }
+
+    /* Offline / Warning Banner */
+    .status-banner {
+      margin: 10px 14px 0;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--warn-soft);
+      color: var(--warn-text);
+      font-size: 0.86rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Search & Filters */
+    .controls-section {
+      padding: 12px 14px 8px;
+    }
+
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      color: var(--text-muted);
+      pointer-events: none;
+      font-size: 1rem;
+    }
+
+    .search-box input {
+      padding-left: 40px;
+      padding-right: 46px;
+      border-radius: var(--radius-pill);
+      background: var(--surface);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .search-clear-btn {
+      position: absolute;
+      right: 2px;
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: 50%;
+      color: var(--text-muted);
+      font-size: 1.15rem;
+    }
+
+    .filter-pills {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .filter-pills::-webkit-scrollbar {
+      display: none;
+    }
+
+    .pill-btn {
+      flex: 0 0 auto;
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: var(--radius-pill);
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      color: var(--text-secondary);
+      font-size: 0.88rem;
+      font-weight: 600;
+      gap: 6px;
+    }
+
+    .pill-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 22px;
+      height: 22px;
+      padding: 0 6px;
+      border-radius: var(--radius-pill);
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: var(--surface-subtle);
+      color: var(--text-secondary);
+    }
+
+    .pill-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+    .pill-btn.active .pill-count {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+
+    .pill-btn[data-filter="soon"].active {
+      background: var(--warn);
+      border-color: var(--warn);
+    }
+
+    .pill-btn[data-filter="expired"].active {
+      background: var(--expired);
+      border-color: var(--expired);
+    }
+
+    /* =========================================================
+       PRODUCT LIST & CARDS
+       ========================================================= */
+    .inventory-list {
+      padding: 6px 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .product-card {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left-width: 5px;
+      border-radius: var(--radius-md);
+      padding: 10px 10px 10px 13px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.12s ease, box-shadow 0.15s ease;
+    }
+
+    .product-card.status-expired {
+      border-left-color: var(--expired);
+    }
+    .product-card.status-warn {
+      border-left-color: var(--warn);
+    }
+    .product-card.status-ok {
+      border-left-color: var(--ok);
+    }
+
+    .product-main {
+      flex: 1 1 auto;
+      min-width: 0;
+      text-align: left;
+      padding: 4px 2px;
+      justify-content: flex-start;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 5px;
+      border-radius: 8px;
+      font-weight: 400;
+    }
+
+    .product-main:hover {
+      background: var(--surface-subtle);
+    }
+
+    .product-name {
+      font-size: 1rem;
+      font-weight: 650;
+      color: var(--text);
+      line-height: 1.25;
+      word-break: break-word;
+    }
+
+    .product-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+    }
+
+    .expiry-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: var(--radius-pill);
+      font-weight: 700;
+      font-size: 0.77rem;
+    }
+
+    .status-expired .expiry-badge {
+      background: var(--expired-soft);
+      color: var(--expired-text);
+    }
+    .status-warn .expiry-badge {
+      background: var(--warn-soft);
+      color: var(--warn-text);
+    }
+    .status-ok .expiry-badge {
+      background: var(--ok-soft);
+      color: var(--ok-text);
+    }
+
+    .date-label {
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .category-chip {
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-size: 0.74rem;
+      font-weight: 500;
+    }
+
+    /* Row Quantity Stepper */
+    .qty-stepper {
+      display: inline-flex;
+      align-items: center;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 2px;
+      flex-shrink: 0;
+    }
+
+    .qty-btn {
+      width: 44px;
+      height: 44px;
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: 8px;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .qty-btn:hover {
+      background: var(--border);
+    }
+
+    .qty-btn.minus {
+      color: var(--expired-text);
+    }
+    .qty-btn.plus {
+      color: var(--primary-text);
+    }
+
+    .qty-value {
+      min-width: 30px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 1rem;
+      font-variant-numeric: tabular-nums;
+      padding: 0 2px;
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 46px 20px;
+      background: var(--surface);
+      border: 1.5px dashed var(--border-strong);
+      border-radius: var(--radius-lg);
+      color: var(--text-secondary);
+      margin-top: 8px;
+    }
+
+    .empty-state-icon {
+      font-size: 2.8rem;
+      margin-bottom: 10px;
+      line-height: 1;
+    }
+
+    .empty-state h3 {
+      margin: 0 0 6px;
+      color: var(--text);
+      font-size: 1.08rem;
+    }
+
+    .empty-state p {
+      margin: 0 auto 16px;
+      max-width: 320px;
+      font-size: 0.9rem;
+    }
+
+    /* =========================================================
+       FIXED BOTTOM AI BAR
+       ========================================================= */
+    .bottom-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 35;
+      background: color-mix(in srgb, var(--surface) 92%, transparent);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border);
+      padding: 10px 12px calc(10px + var(--safe-bottom));
+    }
+
+    .bottom-bar-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .camera-trigger {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 52px;
+      padding: 0 14px;
+      border-radius: var(--radius-md);
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.1s ease, filter 0.15s ease;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .camera-trigger:active {
+      transform: scale(0.97);
+    }
+
+    .camera-trigger.add {
+      background: var(--primary);
+      color: #ffffff;
+    }
+    .camera-trigger.add:hover {
+      background: var(--primary-hover);
+    }
+
+    .camera-trigger.consume {
+      background: var(--consume-bg);
+      color: var(--consume-text);
+    }
+    .camera-trigger.consume:hover {
+      background: var(--consume-hover);
+    }
+
+    .bottom-manual-btn {
+      min-height: 52px;
+      min-width: 52px;
+      padding: 0 12px;
+      border-radius: var(--radius-md);
+      background: var(--surface-subtle);
+      border: 1.5px solid var(--border);
+      color: var(--text);
+      font-size: 0.88rem;
+      flex-direction: column;
+      gap: 1px;
+      line-height: 1.1;
+    }
+
+    .bottom-manual-btn span.plus-sign {
+      font-size: 1.15rem;
+      line-height: 1;
+      color: var(--primary);
+    }
+
+    .bottom-manual-btn span.lbl {
+      font-size: 0.68rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    /* =========================================================
+       MODALS (Mobile Bottom-Sheet -> Desktop Centered)
+       ========================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(10, 15, 12, 0.56);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0;
+      animation: fadeIn 0.15s ease;
+    }
+
+    @media (min-width: 600px) {
+      .modal-backdrop {
+        align-items: center;
+        padding: 20px;
+      }
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 540px;
+      max-height: 92dvh;
+      background: var(--surface);
+      border-radius: 22px 22px 0 0;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      animation: slideUp 0.18s ease-out;
+    }
+
+    @media (min-width: 600px) {
+      .modal-sheet {
+        border-radius: var(--radius-lg);
+      }
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .modal-header h2 {
+      margin: 0;
+      font-size: 1.12rem;
+      letter-spacing: -0.01em;
+    }
+
+    .modal-body {
+      padding: 16px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      flex: 1 1 auto;
+    }
+
+    .modal-footer {
+      padding: 12px 16px calc(12px + var(--safe-bottom));
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    @media (min-width: 600px) {
+      .modal-footer {
+        padding-bottom: 14px;
+      }
+    }
+
+    /* Manual modal stepper & quick date chips */
+    .form-stepper {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .form-stepper button {
+      width: 48px;
+      height: 46px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-subtle);
+      font-size: 1.3rem;
+    }
+
+    .form-stepper input {
+      text-align: center;
+      font-weight: 700;
+      flex: 1;
+    }
+
+    .quick-dates {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .quick-date-btn {
+      min-height: 44px;
+      padding: 0 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border-radius: var(--radius-sm);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+    }
+    .quick-date-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary-text);
+      background: var(--primary-soft);
+    }
+
+    /* AI Review Modal Cards */
+    .ai-preview-strip {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .ai-preview-thumb {
+      width: 56px;
+      height: 56px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .ai-preview-info {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+    .ai-preview-info strong {
+      display: block;
+      color: var(--text);
+      font-size: 0.92rem;
+    }
+
+    .ai-item-card {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .ai-item-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .ai-item-top input {
+      flex: 1;
+    }
+
+    .ai-item-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .ai-item-qty-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .ai-item-qty-row .mini-label {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+      margin-right: auto;
+    }
+
+    .ai-item-qty-row .qty-stepper {
+      background: var(--surface);
+    }
+
+    /* Consume Fallback Picker */
+    .picker-item {
+      width: 100%;
+      justify-content: space-between;
+      text-align: left;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-weight: 500;
+    }
+    .picker-item:hover {
+      border-color: var(--primary);
+    }
+
+    /* =========================================================
+       LOADING OVERLAY (IA Processing)
+       ========================================================= */
+    .loading-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(10, 15, 12, 0.68);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .loading-box {
+      width: 100%;
+      max-width: 320px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px 20px 20px;
+      text-align: center;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .spinner {
+      width: 44px;
+      height: 44px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      border: 4px solid var(--border);
+      border-top-color: var(--primary);
+      animation: spin 0.75s linear infinite;
+    }
+
+    .loading-box h3 {
+      margin: 0 0 6px;
+      font-size: 1.04rem;
+    }
+
+    .loading-box p {
+      margin: 0 0 16px;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    /* =========================================================
+       TOAST (Con soporte Deshacer 5s)
+       ========================================================= */
+    .toast-container {
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      bottom: calc(var(--bottom-bar-h) + var(--safe-bottom) + 12px);
+      z-index: 90;
+      display: flex;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .toast {
+      pointer-events: auto;
+      width: 100%;
+      max-width: 520px;
+      background: #18201b;
+      color: #f8fafc;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      animation: slideUp 0.18s ease-out;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .toast {
+        background: #27352d;
+        border: 1px solid var(--border-strong);
+      }
+    }
+
+    .toast.error {
+      background: #7f1d1d;
+    }
+
+    .toast-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px 10px 14px;
+    }
+
+    .toast-msg {
+      font-size: 0.9rem;
+      line-height: 1.35;
+      flex: 1;
+    }
+
+    .toast-undo-btn {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fde68a;
+      padding: 0 14px;
+      min-height: 44px;
+      border-radius: 9px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .toast-undo-btn:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    .toast-progress {
+      height: 3px;
+      background: rgba(255, 255, 255, 0.25);
+      width: 100%;
+      transform-origin: left;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================
+       PANTALLA 1: CONFIGURACIÓN INICIAL (#setup-view)
+       ========================================================= -->
+  <section id="setup-view" class="centered-view hidden" aria-label="Configuración inicial de claves">
+    <div class="card-panel">
+      <div class="brand-hero">
+        <div class="brand-logo" aria-hidden="true">🫙</div>
+        <div>
+          <h1>Mi Despensa IA</h1>
+          <p>Configura tus claves locales. Nunca salen de este dispositivo salvo para hablar con Firebase y Gemini.</p>
+        </div>
+      </div>
+
+      <div id="setup-error" class="form-error hidden" role="alert"></div>
+
+      <form id="setup-form" novalidate>
+        <div class="form-group">
+          <label for="cfg-gemini-key">Gemini API Key (Google AI Studio)</label>
+          <div class="input-with-action">
+            <input id="cfg-gemini-key" type="password" placeholder="AIza..." autocomplete="off" spellcheck="false" required>
+            <button type="button" id="toggle-gemini-key" class="input-action-btn" aria-label="Mostrar u ocultar clave de Gemini">👁️</button>
+          </div>
+        </div>
+
+        <div class="form-section-title">Configuración de Firebase</div>
+
+        <div class="form-group">
+          <label for="cfg-fb-apikey">Firebase apiKey</label>
+          <input id="cfg-fb-apikey" type="text" placeholder="AIza..." autocomplete="off" spellcheck="false" required>
+        </div>
+
+        <div class="form-group">
+          <label for="cfg-fb-authdomain">Firebase authDomain</label>
+          <input id="cfg-fb-authdomain" type="text" placeholder="mi-despensa.firebaseapp.com" autocomplete="off" spellcheck="false" required>
+        </div>
+
+        <div class="form-group">
+          <label for="cfg-fb-dburl">Firebase databaseURL</label>
+          <input id="cfg-fb-dburl" type="text" placeholder="https://mi-despensa-default-rtdb.europe-west1.firebasedatabase.app" autocomplete="off" spellcheck="false" required>
+        </div>
+
+        <div class="form-group">
+          <label for="cfg-fb-projectid">Firebase projectId</label>
+          <input id="cfg-fb-projectid" type="text" placeholder="mi-despensa" autocomplete="off" spellcheck="false" required>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn-primary btn-block">Guardar configuración</button>
+          <button type="button" id="setup-cancel-btn" class="btn-secondary btn-block hidden">Volver a la aplicación</button>
+        </div>
+      </form>
+
+      <!-- Traspaso rápido entre móviles familiares -->
+      <div class="setup-transfer-box">
+        <h3>📲 Traspasar a otro móvil familiar</h3>
+        <p>Copia un enlace de un solo uso (se borra de la URL al abrirlo) o importa/exporta el JSON sin teclear campo por campo.</p>
+        <div class="transfer-btn-grid">
+          <button type="button" id="btn-copy-link" class="btn-secondary full-span">🔗 Copiar enlace rápido (#cfg=...)</button>
+          <button type="button" id="btn-export-json" class="btn-secondary">📤 Copiar JSON</button>
+          <button type="button" id="btn-toggle-import" class="btn-secondary">📥 Pegar JSON</button>
+        </div>
+
+        <div id="import-drawer" class="import-drawer hidden">
+          <label for="import-json-input" class="sr-only">Pega el JSON de configuración</label>
+          <textarea id="import-json-input" placeholder='Pega aquí el JSON exportado (ej. {"geminiApiKey":"...","firebase":{...}})'></textarea>
+          <button type="button" id="btn-apply-import" class="btn-primary btn-block">Aplicar configuración pegada</button>
+        </div>
+      </div>
+
+      <div id="setup-reset-wrap" class="subtle-footer-link hidden">
+        <button type="button" id="btn-clear-cfg" class="btn-ghost" style="color: var(--expired-text); font-size: 0.85rem;">
+          🗑️ Borrar claves guardadas en este dispositivo
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       PANTALLA 2: AUTENTICACIÓN (#login-view)
+       Sin registro público ni recuperación de contraseña
+       ========================================================= -->
+  <section id="login-view" class="centered-view hidden" aria-label="Inicio de sesión">
+    <div class="card-panel">
+      <div class="brand-hero">
+        <div class="brand-logo" aria-hidden="true">🫙</div>
+        <div>
+          <h1>Mi Despensa IA</h1>
+          <p>Acceso familiar privado</p>
+        </div>
+      </div>
+
+      <div id="login-error" class="form-error hidden" role="alert"></div>
+
+      <form id="login-form" novalidate>
+        <div class="form-group">
+          <label for="login-email">Correo electrónico</label>
+          <input id="login-email" type="email" placeholder="tu@correo.com" autocomplete="email" required>
+        </div>
+
+        <div class="form-group">
+          <label for="login-password">Contraseña</label>
+          <div class="input-with-action">
+            <input id="login-password" type="password" placeholder="••••••••" autocomplete="current-password" required>
+            <button type="button" id="toggle-login-pass" class="input-action-btn" aria-label="Mostrar u ocultar contraseña">👁️</button>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" id="login-submit-btn" class="btn-primary btn-block">Entrar</button>
+        </div>
+      </form>
+
+      <div class="subtle-footer-link">
+        <button type="button" id="login-open-setup" class="btn-ghost" style="font-size: 0.86rem;">
+          ⚙️ Configurar claves
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       PANTALLA 3: INVENTARIO PRINCIPAL (#app-view)
+       ========================================================= -->
+  <main id="app-view" class="hidden" aria-label="Inventario de despensa">
+    <!-- Cabecera fija -->
+    <header class="app-header">
+      <div class="header-top">
+        <div class="header-brand">
+          <div class="header-mark" aria-hidden="true">🫙</div>
+          <div class="header-title-wrap">
+            <h1 class="header-title">Mi Despensa IA</h1>
+            <div class="header-subtitle">
+              <span id="sync-dot" class="sync-dot" title="Conectado en tiempo real"></span>
+              <span id="total-counter">0 artículos</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button type="button" id="btn-header-manual" class="btn-header-add" aria-label="Añadir producto manualmente">
+            + Manual
+          </button>
+          <button type="button" id="btn-header-setup" class="btn-icon" title="Claves y configuración" aria-label="Configurar claves">
+            ⚙️
+          </button>
+          <button type="button" id="btn-header-logout" class="btn-icon" title="Cerrar sesión" aria-label="Cerrar sesión">
+            🚪
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Aviso de estado sin conexión / permisos -->
+    <div id="app-status-banner" class="status-banner hidden" role="status"></div>
+
+    <!-- Buscador y filtros rápidos -->
+    <section class="controls-section" aria-label="Buscar y filtrar productos">
+      <div class="search-box">
+        <span class="search-icon" aria-hidden="true">🔍</span>
+        <input id="search-input" type="search" placeholder="Buscar producto en la despensa..." autocomplete="off" aria-label="Buscar producto por nombre">
+        <button type="button" id="search-clear" class="search-clear-btn hidden" aria-label="Limpiar búsqueda">✕</button>
+      </div>
+
+      <div class="filter-pills" role="tablist" aria-label="Filtrar por estado de caducidad">
+        <button type="button" class="pill-btn active" data-filter="all" role="tab" aria-selected="true">
+          Todos <span class="pill-count" id="count-all">0</span>
+        </button>
+        <button type="button" class="pill-btn" data-filter="soon" role="tab" aria-selected="false">
+          Caducan pronto <span class="pill-count" id="count-soon">0</span>
+        </button>
+        <button type="button" class="pill-btn" data-filter="expired" role="tab" aria-selected="false">
+          Caducados <span class="pill-count" id="count-expired">0</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Listado de productos -->
+    <section id="inventory-list" class="inventory-list" aria-label="Listado de productos"></section>
+
+    <!-- Barra inferior fija: Captura con cámara IA + Entrada manual rápida -->
+    <nav class="bottom-bar" aria-label="Acciones rápidas de captura">
+      <div class="bottom-bar-inner">
+        <label for="input-camera-add" class="camera-trigger add" role="button" tabindex="0">
+          📸 Añadir (Foto)
+        </label>
+        <input id="input-camera-add" type="file" accept="image/*" capture="environment" class="sr-only">
+
+        <label for="input-camera-consume" class="camera-trigger consume" role="button" tabindex="0">
+          📸 Gastar (Foto)
+        </label>
+        <input id="input-camera-consume" type="file" accept="image/*" capture="environment" class="sr-only">
+
+        <button type="button" id="btn-bottom-manual" class="bottom-manual-btn" aria-label="Añadir manualmente">
+          <span class="plus-sign" aria-hidden="true">+</span>
+          <span class="lbl">Manual</span>
+        </button>
+      </div>
+    </nav>
+  </main>
+
+  <!-- =========================================================
+       PANTALLA 4: MODAL DE GESTIÓN MANUAL (Alta y Edición)
+       ========================================================= -->
+  <div id="manual-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="manual-modal-title">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 id="manual-modal-title">Añadir producto</h2>
+        <button type="button" class="btn-icon" data-close-modal="manual-modal" aria-label="Cerrar">✕</button>
+      </div>
+
+      <form id="manual-form" class="modal-body" novalidate>
+        <input type="hidden" id="manual-id">
+
+        <div class="form-group">
+          <label for="manual-nombre">Nombre del producto</label>
+          <input id="manual-nombre" type="text" list="product-suggestions" placeholder="Ej. Leche entera Asturiana" autocomplete="off" required>
+          <datalist id="product-suggestions"></datalist>
+        </div>
+
+        <div class="form-group">
+          <label for="manual-cantidad">Cantidad</label>
+          <div class="form-stepper">
+            <button type="button" id="manual-qty-minus" aria-label="Restar unidad">−</button>
+            <input id="manual-cantidad" type="number" min="1" step="1" value="1" inputmode="numeric" required>
+            <button type="button" id="manual-qty-plus" aria-label="Sumar unidad">+</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="manual-caducidad">Fecha de caducidad</label>
+          <input id="manual-caducidad" type="date" required>
+          <div class="quick-dates" aria-label="Atajos rápidos de caducidad">
+            <button type="button" class="quick-date-btn" data-add-days="3">+3 días</button>
+            <button type="button" class="quick-date-btn" data-add-days="7">+1 sem.</button>
+            <button type="button" class="quick-date-btn" data-add-months="1">+1 mes</button>
+            <button type="button" class="quick-date-btn" data-add-months="6">+6 meses</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="manual-categoria">Categoría</label>
+          <select id="manual-categoria">
+            <option value="Lácteos">Lácteos</option>
+            <option value="Frescos/Carne/Pescado">Frescos/Carne/Pescado</option>
+            <option value="Fruta/Verdura">Fruta/Verdura</option>
+            <option value="Despensa/Secos">Despensa/Secos</option>
+            <option value="Congelados">Congelados</option>
+            <option value="Bebidas">Bebidas</option>
+            <option value="Otros">Otros</option>
+          </select>
+        </div>
+
+        <div id="manual-delete-wrap" class="hidden" style="margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--border);">
+          <button type="button" id="manual-delete-btn" class="btn-danger btn-block">
+            🗑️ Eliminar producto
+          </button>
+        </div>
+      </form>
+
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" style="flex: 0 0 auto;" data-close-modal="manual-modal">Cancelar</button>
+        <button type="submit" form="manual-form" id="manual-save-btn" class="btn-primary" style="flex: 1;">Guardar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL DE REVISIÓN IA (Flujo A: Añadir con Foto)
+       ========================================================= -->
+  <div id="ai-review-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="ai-review-title">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 id="ai-review-title">Revisar productos detectados</h2>
+        <button type="button" class="btn-icon" data-close-modal="ai-review-modal" aria-label="Cerrar">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="ai-preview-strip">
+          <img id="ai-preview-img" class="ai-preview-thumb" alt="Miniatura de foto capturada">
+          <div class="ai-preview-info">
+            <strong id="ai-detected-summary">Detectados 0 productos</strong>
+            Revisa nombres, cantidades y fechas antes de guardar en la despensa.
+          </div>
+        </div>
+
+        <div id="ai-review-list"></div>
+
+        <button type="button" id="btn-ai-add-row" class="btn-secondary btn-block">
+          + Añadir otra línea manualmente
+        </button>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" data-close-modal="ai-review-modal">Descartar</button>
+        <button type="button" id="btn-ai-confirm-save" class="btn-primary" style="flex: 1;">Guardar en despensa</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL DE SELECCIÓN MANUAL (Fallback Flujo B sin coincidencia)
+       ========================================================= -->
+  <div id="consume-picker-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="consume-picker-title">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 id="consume-picker-title">¿Cuál deseas descontar?</h2>
+        <button type="button" class="btn-icon" data-close-modal="consume-picker-modal" aria-label="Cerrar">✕</button>
+      </div>
+      <div class="modal-body">
+        <p id="consume-picker-desc" style="margin-top:0; font-size:0.9rem; color:var(--text-secondary);"></p>
+        <div id="consume-picker-list"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary btn-block" data-close-modal="consume-picker-modal">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       OVERLAY DE CARGA (Compresión + Consulta a Gemini)
+       ========================================================= -->
+  <div id="loading-overlay" class="loading-overlay hidden" role="status" aria-live="polite">
+    <div class="loading-box">
+      <div class="spinner" aria-hidden="true"></div>
+      <h3 id="loading-title">Analizando imagen…</h3>
+      <p id="loading-subtitle">Optimizando foto antes de enviarla a Gemini IA</p>
+      <button type="button" id="btn-cancel-ai" class="btn-secondary btn-block">Cancelar</button>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       CONTENEDOR DE TOASTS (Incluye Deshacer 5s)
+       ========================================================= -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- =========================================================
+       APLICACIÓN JAVASCRIPT (ES MODULES)
+       ========================================================= -->
+  <script type="module">
+    'use strict';
+
+    /* ---------------------------------------------------------
+       1. CONSTANTES Y ESTADO GLOBAL
+       --------------------------------------------------------- */
+    const STORAGE_KEY = 'despensa_cfg';
+    const FIREBASE_CDN_VERSION = '10.14.1';
+    const GEMINI_MODEL = 'gemini-2.5-flash';
+    const IMAGE_MAX_SIDE = 1024;
+    const IMAGE_QUALITY = 0.80;
+    const SOON_DAYS_THRESHOLD = 4;
+    const UNDO_TIMEOUT_MS = 5000;
+
+    const CATEGORIES = [
+      'Lácteos',
+      'Frescos/Carne/Pescado',
+      'Fruta/Verdura',
+      'Despensa/Secos',
+      'Congelados',
+      'Bebidas',
+      'Otros'
+    ];
+
+    const DEFAULT_SUGGESTIONS = [
+      'Leche entera', 'Leche semidesnatada', 'Huevos', 'Yogur natural',
+      'Pan de molde', 'Pechuga de pollo', 'Carne picada', 'Salmón fresco',
+      'Tomate frito', 'Atún en lata', 'Arroz', 'Macarrones', 'Espaguetis',
+      'Aceite de oliva', 'Mantequilla', 'Queso rallado', 'Jamón cocido',
+      'Manzanas', 'Plátanos', 'Tomates', 'Lechuga', 'Patatas', 'Cebollas',
+      'Zumo de naranja', 'Agua mineral', 'Guisantes congelados', 'Garbanzos cocidos'
+    ];
+
+    const SPANISH_STOPWORDS = new Set([
+      'de', 'del', 'la', 'el', 'los', 'las', 'con', 'sin', 'en', 'y', 'a',
+      'para', 'por', 'un', 'una', 'unos', 'unas', 'al', 'lo',
+      'g', 'gr', 'kg', 'ml', 'cl', 'l', 'ud', 'uds', 'pack', 'x'
+    ]);
+
+    const state = {
+      config: null,
+      fb: null,               // { app, auth, db, mods }
+      user: null,
+      products: {},           // { [id]: { nombre, cantidad, caducidad, categoria, actualizadoEn } }
+      productsLoaded: false,
+      unsubscribeProducts: null,
+      unsubscribeConnected: null,
+      unsubscribeAuth: null,
+      filter: 'all',          // 'all' | 'soon' | 'expired'
+      searchQuery: '',
+      aiDraftItems: [],
+      aiAbortController: null,
+      activeToastTimer: null,
+      activeView: null
+    };
+
+    /* ---------------------------------------------------------
+       2. REFERENCIAS DOM
+       --------------------------------------------------------- */
+    const $ = (id) => document.getElementById(id);
+
+    const els = {
+      // Views
+      setupView: $('setup-view'),
+      loginView: $('login-view'),
+      appView: $('app-view'),
+
+      // Setup
+      setupForm: $('setup-form'),
+      setupError: $('setup-error'),
+      cfgGeminiKey: $('cfg-gemini-key'),
+      toggleGeminiKey: $('toggle-gemini-key'),
+      cfgFbApiKey: $('cfg-fb-apikey'),
+      cfgFbAuthDomain: $('cfg-fb-authdomain'),
+      cfgFbDbUrl: $('cfg-fb-dburl'),
+      cfgFbProjectId: $('cfg-fb-projectid'),
+      setupCancelBtn: $('setup-cancel-btn'),
+      btnCopyLink: $('btn-copy-link'),
+      btnExportJson: $('btn-export-json'),
+      btnToggleImport: $('btn-toggle-import'),
+      importDrawer: $('import-drawer'),
+      importJsonInput: $('import-json-input'),
+      btnApplyImport: $('btn-apply-import'),
+      setupResetWrap: $('setup-reset-wrap'),
+      btnClearCfg: $('btn-clear-cfg'),
+
+      // Login
+      loginForm: $('login-form'),
+      loginError: $('login-error'),
+      loginEmail: $('login-email'),
+      loginPassword: $('login-password'),
+      toggleLoginPass: $('toggle-login-pass'),
+      loginSubmitBtn: $('login-submit-btn'),
+      loginOpenSetup: $('login-open-setup'),
+
+      // App header & controls
+      syncDot: $('sync-dot'),
+      totalCounter: $('total-counter'),
+      btnHeaderManual: $('btn-header-manual'),
+      btnHeaderSetup: $('btn-header-setup'),
+      btnHeaderLogout: $('btn-header-logout'),
+      appStatusBanner: $('app-status-banner'),
+      searchInput: $('search-input'),
+      searchClear: $('search-clear'),
+      countAll: $('count-all'),
+      countSoon: $('count-soon'),
+      countExpired: $('count-expired'),
+      inventoryList: $('inventory-list'),
+
+      // Bottom camera bar
+      inputCameraAdd: $('input-camera-add'),
+      inputCameraConsume: $('input-camera-consume'),
+      btnBottomManual: $('btn-bottom-manual'),
+
+      // Manual modal
+      manualModal: $('manual-modal'),
+      manualModalTitle: $('manual-modal-title'),
+      manualForm: $('manual-form'),
+      manualId: $('manual-id'),
+      manualNombre: $('manual-nombre'),
+      productSuggestions: $('product-suggestions'),
+      manualCantidad: $('manual-cantidad'),
+      manualQtyMinus: $('manual-qty-minus'),
+      manualQtyPlus: $('manual-qty-plus'),
+      manualCaducidad: $('manual-caducidad'),
+      manualCategoria: $('manual-categoria'),
+      manualDeleteWrap: $('manual-delete-wrap'),
+      manualDeleteBtn: $('manual-delete-btn'),
+      manualSaveBtn: $('manual-save-btn'),
+
+      // AI Review modal
+      aiReviewModal: $('ai-review-modal'),
+      aiPreviewImg: $('ai-preview-img'),
+      aiDetectedSummary: $('ai-detected-summary'),
+      aiReviewList: $('ai-review-list'),
+      btnAiAddRow: $('btn-ai-add-row'),
+      btnAiConfirmSave: $('btn-ai-confirm-save'),
+
+      // Consume fallback picker
+      consumePickerModal: $('consume-picker-modal'),
+      consumePickerDesc: $('consume-picker-desc'),
+      consumePickerList: $('consume-picker-list'),
+
+      // Loading overlay & Toast
+      loadingOverlay: $('loading-overlay'),
+      loadingTitle: $('loading-title'),
+      loadingSubtitle: $('loading-subtitle'),
+      btnCancelAi: $('btn-cancel-ai'),
+      toastContainer: $('toast-container')
+    };
+
+    /* ---------------------------------------------------------
+       3. UTILIDADES DE FECHA, TEXTO Y SEGURIDAD
+       --------------------------------------------------------- */
+    function pad2(n) {
+      return String(n).padStart(2, '0');
+    }
+
+    /** Fecha local actual en formato YYYY-MM-DD (sin desfase UTC) */
+    function todayISO() {
+      const now = new Date();
+      return `${now.getFullYear()}-${pad2(now.getMonth() + 1)}-${pad2(now.getDate())}`;
+    }
+
+    function isValidISODate(str) {
+      if (typeof str !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(str)) return false;
+      const [y, m, d] = str.split('-').map(Number);
+      const dt = new Date(y, m - 1, d);
+      return dt.getFullYear() === y && dt.getMonth() === m - 1 && dt.getDate() === d;
+    }
+
+    function addDaysISO(baseISO, days) {
+      const [y, m, d] = (isValidISODate(baseISO) ? baseISO : todayISO()).split('-').map(Number);
+      const dt = new Date(y, m - 1, d + days);
+      return `${dt.getFullYear()}-${pad2(dt.getMonth() + 1)}-${pad2(dt.getDate())}`;
+    }
+
+    function addMonthsISO(baseISO, months) {
+      const [y, m, d] = (isValidISODate(baseISO) ? baseISO : todayISO()).split('-').map(Number);
+      const dt = new Date(y, m - 1 + months, d);
+      return `${dt.getFullYear()}-${pad2(dt.getMonth() + 1)}-${pad2(dt.getDate())}`;
+    }
+
+    /** Diferencia exacta en días de calendario respecto a hoy */
+    function diffDaysFromToday(isoDate) {
+      if (!isValidISODate(isoDate)) return 9999;
+      const [y, m, d] = isoDate.split('-').map(Number);
+      const [ty, tm, td] = todayISO().split('-').map(Number);
+      const targetUtc = Date.UTC(y, m - 1, d);
+      const todayUtc = Date.UTC(ty, tm - 1, td);
+      return Math.round((targetUtc - todayUtc) / 86400000);
+    }
+
+    function getExpiryStatus(isoDate) {
+      const diff = diffDaysFromToday(isoDate);
+      if (diff < 0) return { status: 'expired', diff };
+      if (diff <= SOON_DAYS_THRESHOLD) return { status: 'warn', diff };
+      return { status: 'ok', diff };
+    }
+
+    function formatExpiryRelative(diff) {
+      if (diff < -1) return `Caducado hace ${Math.abs(diff)} días`;
+      if (diff === -1) return 'Caducado ayer';
+      if (diff === 0) return 'Caduca hoy';
+      if (diff === 1) return 'Caduca mañana';
+      return `En ${diff} días`;
+    }
+
+    const MONTHS_ES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+    function formatDateES(isoDate) {
+      if (!isValidISODate(isoDate)) return 'Sin fecha';
+      const [y, m, d] = isoDate.split('-').map(Number);
+      return `${d} ${MONTHS_ES[m - 1]} ${y}`;
+    }
+
+    /** Normalización para búsqueda y fuzzy match (sin tildes, minúsculas) */
+    function normalizeText(str) {
+      return String(str || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-z0-9\s]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    /** Clave exacta de agrupación (insensible a mayúsculas y espacios extra) */
+    function normalizeLotKey(nombre, caducidad) {
+      const cleanName = String(nombre || '').trim().replace(/\s+/g, ' ').toLowerCase();
+      return `${cleanName}|${caducidad}`;
+    }
+
+    function sanitizeCategory(cat) {
+      if (CATEGORIES.includes(cat)) return cat;
+      const norm = normalizeText(cat);
+      const match = CATEGORIES.find((c) => normalizeText(c).includes(norm) && norm.length >= 3);
+      return match || 'Otros';
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    /* Base64URL UTF-8 seguro para enlace #cfg=... */
+    function toBase64Url(str) {
+      const bytes = new TextEncoder().encode(str);
+      let binary = '';
+      for (const b of bytes) binary += String.fromCharCode(b);
+      return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+
+    function fromBase64Url(b64url) {
+      let b64 = b64url.replace(/-/g, '+').replace(/_/g, '/');
+      while (b64.length % 4) b64 += '=';
+      const binary = atob(b64);
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+      return new TextDecoder().decode(bytes);
+    }
+
+    /* ---------------------------------------------------------
+       4. TOASTS Y OVERLAY DE CARGA
+       --------------------------------------------------------- */
+    function showToast(message, options = {}) {
+      const { type = 'info', duration = 3400, undoLabel = 'Deshacer', onUndo = null } = options;
+
+      if (state.activeToastTimer) {
+        clearTimeout(state.activeToastTimer);
+        state.activeToastTimer = null;
+      }
+      els.toastContainer.innerHTML = '';
+
+      const effectiveDuration = onUndo ? UNDO_TIMEOUT_MS : duration;
+      const toast = document.createElement('div');
+      toast.className = `toast ${type === 'error' ? 'error' : ''}`;
+      toast.setAttribute('role', type === 'error' ? 'alert' : 'status');
+
+      const content = document.createElement('div');
+      content.className = 'toast-content';
+
+      const msgEl = document.createElement('div');
+      msgEl.className = 'toast-msg';
+      msgEl.textContent = message;
+      content.appendChild(msgEl);
+
+      if (typeof onUndo === 'function') {
+        const undoBtn = document.createElement('button');
+        undoBtn.type = 'button';
+        undoBtn.className = 'toast-undo-btn';
+        undoBtn.textContent = undoLabel;
+        undoBtn.addEventListener('click', async () => {
+          if (state.activeToastTimer) clearTimeout(state.activeToastTimer);
+          els.toastContainer.innerHTML = '';
+          try {
+            await onUndo();
+            showToast('Acción deshecha');
+          } catch (err) {
+            showToast('No se pudo deshacer: ' + err.message, { type: 'error' });
+          }
+        });
+        content.appendChild(undoBtn);
+      }
+
+      toast.appendChild(content);
+
+      if (typeof onUndo === 'function') {
+        const bar = document.createElement('div');
+        bar.className = 'toast-progress';
+        bar.style.transition = `transform ${effectiveDuration}ms linear`;
+        toast.appendChild(bar);
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            bar.style.transform = 'scaleX(0)';
+          });
+        });
+      }
+
+      els.toastContainer.appendChild(toast);
+
+      state.activeToastTimer = setTimeout(() => {
+        els.toastContainer.innerHTML = '';
+        state.activeToastTimer = null;
+      }, effectiveDuration);
+    }
+
+    function showLoading(title, subtitle) {
+      els.loadingTitle.textContent = title;
+      els.loadingSubtitle.textContent = subtitle || '';
+      els.loadingOverlay.classList.remove('hidden');
+    }
+
+    function hideLoading() {
+      els.loadingOverlay.classList.add('hidden');
+    }
+
+    /* ---------------------------------------------------------
+       5. GESTIÓN DE CONFIGURACIÓN (localStorage + #cfg=...)
+       --------------------------------------------------------- */
+    function normalizeConfigInput(raw) {
+      if (!raw || typeof raw !== 'object') return null;
+      const fb = raw.firebase && typeof raw.firebase === 'object' ? raw.firebase : raw;
+      const cfg = {
+        geminiApiKey: String(raw.geminiApiKey ?? raw.geminiKey ?? '').trim(),
+        firebase: {
+          apiKey: String(fb.apiKey ?? '').trim(),
+          authDomain: String(fb.authDomain ?? '').trim(),
+          databaseURL: String(fb.databaseURL ?? '').trim(),
+          projectId: String(fb.projectId ?? '').trim()
+        }
+      };
+      return cfg;
+    }
+
+    function validateConfig(cfg) {
+      if (!cfg || !cfg.firebase) return 'Faltan datos de configuración.';
+      if (!cfg.geminiApiKey) return 'Introduce tu Gemini API Key.';
+      if (!cfg.firebase.apiKey) return 'Introduce Firebase apiKey.';
+      if (!cfg.firebase.authDomain) return 'Introduce Firebase authDomain.';
+      if (!cfg.firebase.databaseURL) return 'Introduce Firebase databaseURL.';
+      if (!/^https:\/\/.+/i.test(cfg.firebase.databaseURL)) {
+        return 'Firebase databaseURL debe empezar por https://';
+      }
+      if (!cfg.firebase.projectId) return 'Introduce Firebase projectId.';
+      return null;
+    }
+
+    function loadStoredConfig() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return null;
+        const parsed = normalizeConfigInput(JSON.parse(raw));
+        return validateConfig(parsed) ? null : parsed;
+      } catch {
+        return null;
+      }
+    }
+
+    function saveStoredConfig(cfg) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(cfg));
+      state.config = cfg;
+    }
+
+    /** Detecta y procesa enlace de un solo uso #cfg=... limpiando la URL inmediatamente */
+    function consumeHashConfigIfPresent() {
+      const hash = window.location.hash || '';
+      if (!hash.startsWith('#cfg=')) return false;
+
+      const encoded = hash.slice(5).trim();
+      // Limpia el hash de la URL inmediatamente para que las claves no queden expuestas
+      try {
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      } catch {
+        window.location.hash = '';
+      }
+
+      if (!encoded) return false;
+      try {
+        const jsonStr = fromBase64Url(encoded);
+        const parsed = normalizeConfigInput(JSON.parse(jsonStr));
+        const err = validateConfig(parsed);
+        if (err) {
+          showToast('Enlace de configuración incompleto: ' + err, { type: 'error', duration: 5000 });
+          return false;
+        }
+        saveStoredConfig(parsed);
+        return true;
+      } catch {
+        showToast('El enlace de configuración no es válido o está dañado.', { type: 'error', duration: 5000 });
+        return false;
+      }
+    }
+
+    function populateSetupForm(cfg) {
+      els.setupError.classList.add('hidden');
+      els.cfgGeminiKey.value = cfg?.geminiApiKey || '';
+      els.cfgFbApiKey.value = cfg?.firebase?.apiKey || '';
+      els.cfgFbAuthDomain.value = cfg?.firebase?.authDomain || '';
+      els.cfgFbDbUrl.value = cfg?.firebase?.databaseURL || '';
+      els.cfgFbProjectId.value = cfg?.firebase?.projectId || '';
+      const hasExisting = Boolean(state.config);
+      els.setupCancelBtn.classList.toggle('hidden', !hasExisting);
+      els.setupResetWrap.classList.toggle('hidden', !hasExisting);
+    }
+
+    function readSetupFormConfig() {
+      return normalizeConfigInput({
+        geminiApiKey: els.cfgGeminiKey.value,
+        firebase: {
+          apiKey: els.cfgFbApiKey.value,
+          authDomain: els.cfgFbAuthDomain.value,
+          databaseURL: els.cfgFbDbUrl.value,
+          projectId: els.cfgFbProjectId.value
+        }
+      });
+    }
+
+    /* ---------------------------------------------------------
+       6. GESTIÓN DE VISTAS Y MODALES
+       --------------------------------------------------------- */
+    function showView(viewName) {
+      state.activeView = viewName;
+      els.setupView.classList.toggle('hidden', viewName !== 'setup');
+      els.loginView.classList.toggle('hidden', viewName !== 'login');
+      els.appView.classList.toggle('hidden', viewName !== 'app');
+      window.scrollTo(0, 0);
+    }
+
+    function openModal(id) {
+      const el = $(id);
+      if (!el) return;
+      el.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal(id) {
+      const el = $(id);
+      if (!el) return;
+      el.classList.add('hidden');
+      const anyOpen = document.querySelector('.modal-backdrop:not(.hidden)');
+      if (!anyOpen) document.body.style.overflow = '';
+    }
+
+    /* ---------------------------------------------------------
+       7. FIREBASE (Carga dinámica desde CDN oficial gstatic.com)
+       --------------------------------------------------------- */
+    async function initFirebase(cfg) {
+      // Limpiar suscripciones previas si existieran
+      cleanupFirebaseListeners();
+      if (state.fb?.app) {
+        try {
+          await state.fb.mods.deleteApp(state.fb.app);
+        } catch { /* noop */ }
+        state.fb = null;
+      }
+
+      const base = `https://www.gstatic.com/firebasejs/${FIREBASE_CDN_VERSION}`;
+      let appMod, authMod, dbMod;
+      try {
+        [appMod, authMod, dbMod] = await Promise.all([
+          import(`${base}/firebase-app.js`),
+          import(`${base}/firebase-auth.js`),
+          import(`${base}/firebase-database.js`)
+        ]);
+      } catch {
+        throw new Error('No se pudo cargar Firebase SDK. Comprueba tu conexión a internet.');
+      }
+
+      const app = appMod.initializeApp({
+        apiKey: cfg.firebase.apiKey,
+        authDomain: cfg.firebase.authDomain,
+        databaseURL: cfg.firebase.databaseURL,
+        projectId: cfg.firebase.projectId
+      });
+
+      const auth = authMod.getAuth(app);
+      const db = dbMod.getDatabase(app);
+
+      state.fb = {
+        app,
+        auth,
+        db,
+        mods: {
+          deleteApp: appMod.deleteApp,
+          signInWithEmailAndPassword: authMod.signInWithEmailAndPassword,
+          signOut: authMod.signOut,
+          onAuthStateChanged: authMod.onAuthStateChanged,
+          ref: dbMod.ref,
+          onValue: dbMod.onValue,
+          push: dbMod.push,
+          update: dbMod.update,
+          remove: dbMod.remove,
+          set: dbMod.set
+        }
+      };
+
+      state.unsubscribeAuth = authMod.onAuthStateChanged(auth, (user) => {
+        state.user = user;
+        if (user) {
+          showView('app');
+          subscribeToDatabase();
+        } else {
+          cleanupDatabaseListeners();
+          state.products = {};
+          state.productsLoaded = false;
+          els.loginError.classList.add('hidden');
+          showView('login');
+        }
+      });
+    }
+
+    function cleanupDatabaseListeners() {
+      if (state.unsubscribeProducts) {
+        state.unsubscribeProducts();
+        state.unsubscribeProducts = null;
+      }
+      if (state.unsubscribeConnected) {
+        state.unsubscribeConnected();
+        state.unsubscribeConnected = null;
+      }
+    }
+
+    function cleanupFirebaseListeners() {
+      cleanupDatabaseListeners();
+      if (state.unsubscribeAuth) {
+        state.unsubscribeAuth();
+        state.unsubscribeAuth = null;
+      }
+    }
+
+    function subscribeToDatabase() {
+      cleanupDatabaseListeners();
+      if (!state.fb) return;
+
+      const { db, mods } = state.fb;
+      renderInventory();
+
+      // Indicador de conexión en tiempo real
+      const connectedRef = mods.ref(db, '.info/connected');
+      state.unsubscribeConnected = mods.onValue(connectedRef, (snap) => {
+        const isOnline = snap.val() === true;
+        els.syncDot.classList.toggle('offline', !isOnline);
+        els.syncDot.title = isOnline ? 'Sincronizado en tiempo real' : 'Sin conexión con Firebase';
+        if (!isOnline && !navigator.onLine) {
+          showStatusBanner('📡 Sin conexión a internet. Los cambios manuales se sincronizarán al reconectar.');
+        } else if (isOnline) {
+          hideStatusBanner();
+        }
+      });
+
+      // Nodo principal /productos
+      const productosRef = mods.ref(db, 'productos');
+      state.unsubscribeProducts = mods.onValue(
+        productosRef,
+        (snapshot) => {
+          state.products = snapshot.val() || {};
+          state.productsLoaded = true;
+          hideStatusBanner();
+          renderInventory();
+          refreshProductSuggestions();
+        },
+        (error) => {
+          console.error('Firebase RTDB error:', error);
+          const code = error?.code || '';
+          if (code.includes('PERMISSION_DENIED') || String(error?.message).includes('permission_denied')) {
+            showStatusBanner('🔒 Permiso denegado en Firebase. Verifica que tu correo está autorizado en las Reglas de Seguridad de Realtime Database.');
+          } else {
+            showStatusBanner('⚠️ Error al sincronizar con la base de datos: ' + (error?.message || 'desconocido'));
+          }
+        }
+      );
+    }
+
+    function showStatusBanner(msg) {
+      els.appStatusBanner.textContent = msg;
+      els.appStatusBanner.classList.remove('hidden');
+    }
+
+    function hideStatusBanner() {
+      els.appStatusBanner.classList.add('hidden');
+    }
+
+    function translateAuthError(code) {
+      switch (code) {
+        case 'auth/invalid-email':
+          return 'El formato del correo electrónico no es válido.';
+        case 'auth/invalid-credential':
+        case 'auth/wrong-password':
+        case 'auth/user-not-found':
+          return 'Correo o contraseña incorrectos.';
+        case 'auth/too-many-requests':
+          return 'Demasiados intentos fallidos. Espera unos minutos e inténtalo de nuevo.';
+        case 'auth/network-request-failed':
+          return 'Sin conexión a internet. Verifica tu red e inténtalo de nuevo.';
+        case 'auth/invalid-api-key':
+          return 'La apiKey de Firebase no es válida. Revísala en ⚙️ Configurar claves.';
+        case 'auth/user-disabled':
+          return 'Esta cuenta ha sido deshabilitada en Firebase.';
+        default:
+          return `No se pudo iniciar sesión (${code || 'error desconocido'}).`;
+      }
+    }
+
+    /* ---------------------------------------------------------
+       8. OPERACIONES CRUD EN REALTIME DATABASE
+       --------------------------------------------------------- */
+    function getProductsArray() {
+      return Object.entries(state.products).map(([id, data]) => ({
+        id,
+        nombre: String(data?.nombre || 'Sin nombre'),
+        cantidad: Math.max(0, Number(data?.cantidad) || 0),
+        caducidad: isValidISODate(data?.caducidad) ? data.caducidad : todayISO(),
+        categoria: sanitizeCategory(data?.categoria),
+        actualizadoEn: data?.actualizadoEn || ''
+      }));
+    }
+
+    /**
+     * Inserta uno o varios productos aplicando agrupación por nombre (case-insensitive) + caducidad.
+     */
+    async function addProductsWithGrouping(items) {
+      if (!state.fb) throw new Error('Firebase no inicializado.');
+      const { db, mods } = state.fb;
+      const nowIso = new Date().toISOString();
+
+      // 1) Agrupar primero posibles duplicados dentro del propio lote entrante
+      const mergedBatch = new Map();
+      for (const raw of items) {
+        const nombre = String(raw.nombre || '').trim().replace(/\s+/g, ' ');
+        const cantidad = Math.max(1, Math.round(Number(raw.cantidad) || 1));
+        const caducidad = isValidISODate(raw.caducidad) ? raw.caducidad : addDaysISO(todayISO(), 7);
+        const categoria = sanitizeCategory(raw.categoria);
+        if (!nombre) continue;
+
+        const key = normalizeLotKey(nombre, caducidad);
+        if (mergedBatch.has(key)) {
+          mergedBatch.get(key).cantidad += cantidad;
+        } else {
+          mergedBatch.set(key, { nombre, cantidad, caducidad, categoria });
+        }
+      }
+
+      if (mergedBatch.size === 0) return 0;
+
+      // 2) Indexar inventario actual por clave de lote
+      const existingByKey = new Map();
+      for (const item of getProductsArray()) {
+        existingByKey.set(normalizeLotKey(item.nombre, item.caducidad), item);
+      }
+
+      // 3) Preparar escritura atómica en /productos
+      const updates = {};
+      let addedCount = 0;
+
+      for (const [key, item] of mergedBatch.entries()) {
+        const existing = existingByKey.get(key);
+        if (existing) {
+          updates[existing.id] = {
+            nombre: existing.nombre,
+            cantidad: existing.cantidad + item.cantidad,
+            caducidad: existing.caducidad,
+            categoria: existing.categoria === 'Otros' && item.categoria !== 'Otros' ? item.categoria : existing.categoria,
+            actualizadoEn: nowIso
+          };
+        } else {
+          const newId = mods.push(mods.ref(db, 'productos')).key;
+          updates[newId] = {
+            nombre: item.nombre,
+            cantidad: item.cantidad,
+            caducidad: item.caducidad,
+            categoria: item.categoria,
+            actualizadoEn: nowIso
+          };
+        }
+        addedCount += 1;
+      }
+
+      await mods.update(mods.ref(db, 'productos'), updates);
+      return addedCount;
+    }
+
+    async function updateProductManual(id, payload) {
+      if (!state.fb) throw new Error('Firebase no inicializado.');
+      const { db, mods } = state.fb;
+      const nowIso = new Date().toISOString();
+
+      const nombre = String(payload.nombre || '').trim().replace(/\s+/g, ' ');
+      const cantidad = Math.max(1, Math.round(Number(payload.cantidad) || 1));
+      const caducidad = isValidISODate(payload.caducidad) ? payload.caducidad : todayISO();
+      const categoria = sanitizeCategory(payload.categoria);
+
+      // Si tras editar coincide nombre+caducidad con OTRO lote existente, fusionar limpio
+      const targetKey = normalizeLotKey(nombre, caducidad);
+      const duplicate = getProductsArray().find(
+        (p) => p.id !== id && normalizeLotKey(p.nombre, p.caducidad) === targetKey
+      );
+
+      if (duplicate) {
+        const updates = {
+          [duplicate.id]: {
+            nombre: duplicate.nombre,
+            cantidad: duplicate.cantidad + cantidad,
+            caducidad: duplicate.caducidad,
+            categoria,
+            actualizadoEn: nowIso
+          },
+          [id]: null
+        };
+        await mods.update(mods.ref(db, 'productos'), updates);
+      } else {
+        await mods.set(mods.ref(db, `productos/${id}`), {
+          nombre,
+          cantidad,
+          caducidad,
+          categoria,
+          actualizadoEn: nowIso
+        });
+      }
+    }
+
+    async function adjustQuantity(id, delta) {
+      const current = state.products[id];
+      if (!current || !state.fb) return;
+
+      const { db, mods } = state.fb;
+      const currentQty = Math.max(0, Number(current.cantidad) || 0);
+      const nextQty = currentQty + delta;
+
+      if (nextQty <= 0) {
+        const snapshot = { ...current };
+        await mods.remove(mods.ref(db, `productos/${id}`));
+        showToast(`Eliminado: ${snapshot.nombre}`, {
+          onUndo: async () => {
+            await mods.set(mods.ref(db, `productos/${id}`), {
+              ...snapshot,
+              cantidad: Math.max(1, currentQty),
+              actualizadoEn: new Date().toISOString()
+            });
+          }
+        });
+      } else {
+        await mods.update(mods.ref(db, `productos/${id}`), {
+          cantidad: nextQty,
+          actualizadoEn: new Date().toISOString()
+        });
+      }
+    }
+
+    async function deleteProductWithUndo(id) {
+      const current = state.products[id];
+      if (!current || !state.fb) return;
+
+      const { db, mods } = state.fb;
+      const snapshot = { ...current };
+      await mods.remove(mods.ref(db, `productos/${id}`));
+      showToast(`Eliminado: ${snapshot.nombre}`, {
+        onUndo: async () => {
+          await mods.set(mods.ref(db, `productos/${id}`), snapshot);
+        }
+      });
+    }
+
+    /* ---------------------------------------------------------
+       9. RENDERIZADO DEL INVENTARIO Y FILTROS
+       --------------------------------------------------------- */
+    function renderInventory() {
+      const allItems = getProductsArray().sort((a, b) => {
+        if (a.caducidad !== b.caducidad) return a.caducidad.localeCompare(b.caducidad);
+        return a.nombre.localeCompare(b.nombre, 'es');
+      });
+
+      // Estadísticas globales
+      let totalUnits = 0;
+      let soonCount = 0;
+      let expiredCount = 0;
+
+      for (const item of allItems) {
+        totalUnits += item.cantidad;
+        const { status } = getExpiryStatus(item.caducidad);
+        if (status === 'expired') expiredCount += 1;
+        else if (status === 'warn') soonCount += 1;
+      }
+
+      const unitWord = totalUnits === 1 ? 'unidad' : 'unidades';
+      const lotWord = allItems.length === 1 ? 'producto' : 'productos';
+      els.totalCounter.textContent = `${totalUnits} ${unitWord} · ${allItems.length} ${lotWord}`;
+      els.countAll.textContent = allItems.length;
+      els.countSoon.textContent = soonCount;
+      els.countExpired.textContent = expiredCount;
+
+      // Aplicar búsqueda y filtro
+      const normQuery = normalizeText(state.searchQuery);
+      const filtered = allItems.filter((item) => {
+        const { status } = getExpiryStatus(item.caducidad);
+        if (state.filter === 'soon' && status !== 'warn') return false;
+        if (state.filter === 'expired' && status !== 'expired') return false;
+        if (normQuery) {
+          const hay = normalizeText(item.nombre);
+          if (!hay.includes(normQuery)) return false;
+        }
+        return true;
+      });
+
+      if (!state.productsLoaded) {
+        els.inventoryList.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-state-icon">⏳</div>
+            <h3>Cargando tu despensa…</h3>
+            <p>Sincronizando inventario en tiempo real con Firebase.</p>
+          </div>`;
+        return;
+      }
+
+      if (allItems.length === 0) {
+        els.inventoryList.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-state-icon">🧺</div>
+            <h3>Tu despensa está vacía</h3>
+            <p>Haz una foto a tus productos o a un ticket de compra, o añade tu primer artículo manualmente.</p>
+            <button type="button" class="btn-primary" id="empty-add-manual-btn">+ Añadir primer producto</button>
+          </div>`;
+        $('empty-add-manual-btn')?.addEventListener('click', () => openManualModal());
+        return;
+      }
+
+      if (filtered.length === 0) {
+        els.inventoryList.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-state-icon">🔍</div>
+            <h3>Sin resultados</h3>
+            <p>No hay productos que coincidan con el filtro o la búsqueda actual.</p>
+            <button type="button" class="btn-secondary" id="empty-reset-filters">Mostrar todos</button>
+          </div>`;
+        $('empty-reset-filters')?.addEventListener('click', () => {
+          state.filter = 'all';
+          state.searchQuery = '';
+          els.searchInput.value = '';
+          els.searchClear.classList.add('hidden');
+          syncFilterPillUI();
+          renderInventory();
+        });
+        return;
+      }
+
+      const frag = document.createDocumentFragment();
+      for (const item of filtered) {
+        const { status, diff } = getExpiryStatus(item.caducidad);
+        const relLabel = formatExpiryRelative(diff);
+
+        const card = document.createElement('article');
+        card.className = `product-card status-${status}`;
+        card.dataset.id = item.id;
+
+        card.innerHTML = `
+          <button type="button" class="product-main" data-action="edit" aria-label="Editar ${escapeHtml(item.nombre)}">
+            <span class="product-name">${escapeHtml(item.nombre)}</span>
+            <span class="product-meta">
+              <span class="expiry-badge">${escapeHtml(relLabel)}</span>
+              <span class="date-label">${escapeHtml(formatDateES(item.caducidad))}</span>
+              <span class="category-chip">${escapeHtml(item.categoria)}</span>
+            </span>
+          </button>
+          <div class="qty-stepper" aria-label="Cantidad de ${escapeHtml(item.nombre)}">
+            <button type="button" class="qty-btn minus" data-action="minus" aria-label="Restar 1 a ${escapeHtml(item.nombre)}">−</button>
+            <span class="qty-value" aria-live="polite">${item.cantidad}</span>
+            <button type="button" class="qty-btn plus" data-action="plus" aria-label="Sumar 1 a ${escapeHtml(item.nombre)}">+</button>
+          </div>
+        `;
+        frag.appendChild(card);
+      }
+
+      els.inventoryList.innerHTML = '';
+      els.inventoryList.appendChild(frag);
+    }
+
+    function syncFilterPillUI() {
+      document.querySelectorAll('.pill-btn').forEach((btn) => {
+        const active = btn.dataset.filter === state.filter;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-selected', String(active));
+      });
+    }
+
+    function refreshProductSuggestions() {
+      const uniqueNames = new Set(DEFAULT_SUGGESTIONS);
+      for (const item of getProductsArray()) {
+        if (item.nombre) uniqueNames.add(item.nombre);
+      }
+      const sorted = Array.from(uniqueNames).sort((a, b) => a.localeCompare(b, 'es'));
+      els.productSuggestions.innerHTML = sorted
+        .map((name) => `<option value="${escapeHtml(name)}"></option>`)
+        .join('');
+    }
+
+    /* ---------------------------------------------------------
+       10. PANTALLA 4: MODAL MANUAL (Alta y Edición)
+       --------------------------------------------------------- */
+    function openManualModal(editId = null) {
+      const existing = editId ? state.products[editId] : null;
+      if (existing) {
+        els.manualModalTitle.textContent = 'Editar producto';
+        els.manualId.value = editId;
+        els.manualNombre.value = existing.nombre || '';
+        els.manualCantidad.value = Math.max(1, Number(existing.cantidad) || 1);
+        els.manualCaducidad.value = isValidISODate(existing.caducidad) ? existing.caducidad : todayISO();
+        els.manualCategoria.value = sanitizeCategory(existing.categoria);
+        els.manualDeleteWrap.classList.remove('hidden');
+        els.manualSaveBtn.textContent = 'Guardar cambios';
+      } else {
+        els.manualModalTitle.textContent = 'Añadir producto';
+        els.manualId.value = '';
+        els.manualNombre.value = '';
+        els.manualCantidad.value = 1;
+        els.manualCaducidad.value = addDaysISO(todayISO(), 7);
+        els.manualCategoria.value = 'Despensa/Secos';
+        els.manualDeleteWrap.classList.add('hidden');
+        els.manualSaveBtn.textContent = 'Añadir a despensa';
+      }
+      openModal('manual-modal');
+      setTimeout(() => els.manualNombre.focus(), 120);
+    }
+
+    /* ---------------------------------------------------------
+       11. OPTIMIZACIÓN DE IMAGEN EN CLIENTE (<canvas>)
+       Máximo 1024px en el lado mayor, JPEG al 80% de calidad
+       --------------------------------------------------------- */
+    async function compressImageToBase64(file) {
+      const objectUrl = URL.createObjectURL(file);
+      try {
+        const img = await new Promise((resolve, reject) => {
+          const el = new Image();
+          el.onload = () => resolve(el);
+          el.onerror = () => reject(new Error('No se pudo leer la imagen seleccionada.'));
+          el.src = objectUrl;
+        });
+
+        let width = img.naturalWidth || img.width;
+        let height = img.naturalHeight || img.height;
+
+        if (!width || !height) {
+          throw new Error('Imagen vacía o formato no compatible.');
+        }
+
+        const longest = Math.max(width, height);
+        if (longest > IMAGE_MAX_SIDE) {
+          const scale = IMAGE_MAX_SIDE / longest;
+          width = Math.max(1, Math.round(width * scale));
+          height = Math.max(1, Math.round(height * scale));
+        }
+
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext('2d');
+        // Fondo blanco por si la imagen trae transparencia (PNG/WebP)
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, width, height);
+        ctx.drawImage(img, 0, 0, width, height);
+
+        const dataUrl = canvas.toDataURL('image/jpeg', IMAGE_QUALITY);
+        const base64 = dataUrl.split(',')[1];
+        return { base64, previewDataUrl: dataUrl };
+      } finally {
+        URL.revokeObjectURL(objectUrl);
+      }
+    }
+
+    /* ---------------------------------------------------------
+       12. MOTOR IA: GOOGLE GEMINI REST API (gemini-2.5-flash)
+       --------------------------------------------------------- */
+    async function callGeminiVision({ base64Jpeg, prompt, responseSchema, signal }) {
+      const apiKey = state.config?.geminiApiKey;
+      if (!apiKey) {
+        throw new Error('Falta la Gemini API Key. Configúrala en ⚙️ Claves.');
+      }
+
+      if (!navigator.onLine) {
+        throw new Error('Sin conexión a internet para consultar Gemini IA. Puedes usar + Manual sin problema.');
+      }
+
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${encodeURIComponent(apiKey)}`;
+
+      const body = {
+        contents: [
+          {
+            parts: [
+              { text: prompt },
+              {
+                inline_data: {
+                  mime_type: 'image/jpeg',
+                  data: base64Jpeg
+                }
+              }
+            ]
+          }
+        ],
+        generationConfig: {
+          temperature: 0.1,
+          responseMimeType: 'application/json',
+          responseSchema
+        }
+      };
+
+      let res;
+      try {
+        res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body),
+          signal
+        });
+      } catch (err) {
+        if (err?.name === 'AbortError') throw err;
+        throw new Error('No se pudo conectar con Gemini IA. Revisa tu conexión o usa + Manual.');
+      }
+
+      const data = await res.json().catch(() => ({}));
+
+      if (!res.ok) {
+        const apiMsg = data?.error?.message || '';
+        if (res.status === 400 || res.status === 401 || res.status === 403) {
+          if (/api key|permission|unauthenticated|invalid/i.test(apiMsg)) {
+            throw new Error('La API Key de Gemini no es válida o está restringida. Revísala en ⚙️ Claves.');
+          }
+        }
+        if (res.status === 429) {
+          throw new Error('Se ha alcanzado el límite temporal gratuito de Gemini. Puedes seguir usando + Manual.');
+        }
+        throw new Error(`Error de Gemini (${res.status}): ${apiMsg || 'Inténtalo de nuevo o usa + Manual.'}`);
+      }
+
+      const parts = data?.candidates?.[0]?.content?.parts || [];
+      const rawText = parts
+        .filter((p) => !p.thought && typeof p.text === 'string')
+        .map((p) => p.text)
+        .join('')
+        .trim();
+
+      if (!rawText) {
+        throw new Error('Gemini no devolvió ningún producto reconocible en la imagen.');
+      }
+
+      // Limpieza defensiva por si viniera envuelto en bloques markdown
+      const cleaned = rawText.replace(/^```json\s*/i, '').replace(/^```\s*/i, '').replace(/\s*```$/i, '').trim();
+      try {
+        const parsed = JSON.parse(cleaned);
+        return Array.isArray(parsed) ? parsed : [parsed];
+      } catch {
+        throw new Error('La respuesta de la IA no tenía un formato JSON válido. Inténtalo con una foto más nítida.');
+      }
+    }
+
+    /* ---------------------------------------------------------
+       13. FLUJO A: 📸 AÑADIR (FOTO) + MODAL DE REVISIÓN
+       --------------------------------------------------------- */
+    async function handlePhotoAdd(file) {
+      if (!file) return;
+      state.aiAbortController = new AbortController();
+
+      try {
+        showLoading('Optimizando foto…', 'Redimensionando imagen en el dispositivo');
+        const { base64, previewDataUrl } = await compressImageToBase64(file);
+
+        showLoading('Analizando con Gemini IA…', 'Identificando productos, cantidades y fechas de caducidad');
+
+        const today = todayISO();
+        const prompt = [
+          `Hoy es ${today}. Eres un asistente experto en inventario doméstico de despensa en España.`,
+          'Analiza la imagen proporcionada: puede ser un producto individual (posiblemente mostrando su fecha de caducidad o consumo preferente), varios productos sobre una encimera o un ticket de supermercado.',
+          'Extrae TODOS los productos alimentarios o bebidas visibles y devuelve EXCLUSIVAMENTE un array JSON con esta estructura por elemento:',
+          '{ "nombre": "Nombre normalizado, claro y en español", "cantidad": 1, "caducidad": "YYYY-MM-DD", "categoria": "Categoría" }',
+          'Reglas estrictas:',
+          '- Si es un ticket, expande las abreviaturas a nombres claros y naturales en español (ej. "LCH ENT AST" -> "Leche entera Asturiana") e ignora líneas que no sean comida/bebida (bolsas, totales, IVA, descuentos).',
+          '- Si la fecha de caducidad es visible en el envase, úsala exactamente en formato YYYY-MM-DD.',
+          `- Si NO es visible la fecha o es un ticket, estima una fecha realista a partir de hoy (${today}) según el tipo de alimento (ej. carne/pescado fresco +3 días, pan fresco +3 días, fruta/verdura +5 días, lácteos refrigerados +10 días, leche UHT +90 días, congelados +90 días, conservas/pasta/arroz/secos +180 días, bebidas +120 días).`,
+          `- La categoría DEBE ser exactamente una de: ${CATEGORIES.join(', ')}.`,
+          '- cantidad debe ser un entero positivo >= 1.',
+          '- Si no detectas ningún producto alimentario, devuelve [].'
+        ].join('\n');
+
+        const schema = {
+          type: 'ARRAY',
+          items: {
+            type: 'OBJECT',
+            properties: {
+              nombre: { type: 'STRING' },
+              cantidad: { type: 'INTEGER' },
+              caducidad: { type: 'STRING' },
+              categoria: { type: 'STRING', enum: CATEGORIES }
+            },
+            required: ['nombre', 'cantidad', 'caducidad', 'categoria']
+          }
+        };
+
+        const rawItems = await callGeminiVision({
+          base64Jpeg: base64,
+          prompt,
+          responseSchema: schema,
+          signal: state.aiAbortController.signal
+        });
+
+        hideLoading();
+
+        const normalized = rawItems
+          .filter((it) => it && String(it.nombre || '').trim())
+          .map((it) => ({
+            nombre: String(it.nombre).trim(),
+            cantidad: Math.max(1, Math.round(Number(it.cantidad) || 1)),
+            caducidad: isValidISODate(it.caducidad) ? it.caducidad : addDaysISO(today, 7),
+            categoria: sanitizeCategory(it.categoria)
+          }));
+
+        if (normalized.length === 0) {
+          showToast('No se detectaron productos en la foto. Puedes probar de nuevo o usar + Manual.', { duration: 4500 });
+          return;
+        }
+
+        state.aiDraftItems = normalized;
+        els.aiPreviewImg.src = previewDataUrl;
+        renderAiReviewList();
+        openModal('ai-review-modal');
+      } catch (err) {
+        hideLoading();
+        if (err?.name === 'AbortError') {
+          showToast('Análisis cancelado');
+          return;
+        }
+        showToast(err.message || 'Error al analizar la imagen.', { type: 'error', duration: 5500 });
+      } finally {
+        state.aiAbortController = null;
+      }
+    }
+
+    function renderAiReviewList() {
+      const count = state.aiDraftItems.length;
+      els.aiDetectedSummary.textContent = count === 1
+        ? '1 producto listo para guardar'
+        : `${count} productos listos para guardar`;
+
+      els.btnAiConfirmSave.disabled = count === 0;
+
+      if (count === 0) {
+        els.aiReviewList.innerHTML = `
+          <div class="empty-state" style="padding: 24px 14px; margin-bottom: 12px;">
+            <p style="margin:0;">Has quitado todas las líneas. Añade una manualmente o cierra este diálogo.</p>
+          </div>`;
+        return;
+      }
+
+      const frag = document.createDocumentFragment();
+      state.aiDraftItems.forEach((item, idx) => {
+        const card = document.createElement('div');
+        card.className = 'ai-item-card';
+        card.dataset.index = idx;
+
+        const catOptions = CATEGORIES.map(
+          (c) => `<option value="${escapeHtml(c)}" ${c === item.categoria ? 'selected' : ''}>${escapeHtml(c)}</option>`
+        ).join('');
+
+        card.innerHTML = `
+          <div class="ai-item-top">
+            <input type="text" class="ai-field-nombre" value="${escapeHtml(item.nombre)}" placeholder="Nombre del producto" aria-label="Nombre del producto">
+            <button type="button" class="btn-icon ai-remove-row" aria-label="Quitar esta línea" title="Quitar línea" style="color: var(--expired-text);">🗑️</button>
+          </div>
+          <div class="ai-item-grid">
+            <div>
+              <label style="display:block; font-size:0.76rem; color:var(--text-muted); margin-bottom:4px;">Caducidad</label>
+              <input type="date" class="ai-field-caducidad" value="${escapeHtml(item.caducidad)}" aria-label="Fecha de caducidad">
+            </div>
+            <div>
+              <label style="display:block; font-size:0.76rem; color:var(--text-muted); margin-bottom:4px;">Categoría</label>
+              <select class="ai-field-categoria" aria-label="Categoría">${catOptions}</select>
+            </div>
+          </div>
+          <div class="ai-item-qty-row">
+            <span class="mini-label">Unidades</span>
+            <div class="qty-stepper">
+              <button type="button" class="qty-btn ai-qty-minus" aria-label="Restar unidad">−</button>
+              <span class="qty-value ai-qty-val">${item.cantidad}</span>
+              <button type="button" class="qty-btn ai-qty-plus" aria-label="Sumar unidad">+</button>
+            </div>
+          </div>
+        `;
+        frag.appendChild(card);
+      });
+
+      els.aiReviewList.innerHTML = '';
+      els.aiReviewList.appendChild(frag);
+    }
+
+    /* ---------------------------------------------------------
+       14. FLUJO B: 📸 GASTAR (FOTO) + FUZZY MATCH + FEFO
+       --------------------------------------------------------- */
+    function tokenizeForMatch(str) {
+      const all = normalizeText(str).split(' ').filter(Boolean);
+      const filtered = all.filter((w) => !SPANISH_STOPWORDS.has(w) && w.length > 1);
+      return filtered.length > 0 ? filtered : all;
+    }
+
+    function levenshtein(a, b) {
+      if (a === b) return 0;
+      if (!a.length) return b.length;
+      if (!b.length) return a.length;
+      const dp = Array.from({ length: b.length + 1 }, (_, i) => i);
+      for (let i = 1; i <= a.length; i++) {
+        let prev = dp[0];
+        dp[0] = i;
+        for (let j = 1; j <= b.length; j++) {
+          const temp = dp[j];
+          const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+          dp[j] = Math.min(dp[j] + 1, dp[j - 1] + 1, prev + cost);
+          prev = temp;
+        }
+      }
+      return dp[b.length];
+    }
+
+    function tokenSimilarity(a, b) {
+      if (a === b) return 1;
+      // Coincidencia de raíz/plural (ej. "yogur" y "yogures", "huevo" y "huevos")
+      if (a.length >= 4 && b.length >= 4 && (a.startsWith(b) || b.startsWith(a))) {
+        return 0.88;
+      }
+      const dist = levenshtein(a, b);
+      const maxLen = Math.max(a.length, b.length);
+      return maxLen > 0 ? Math.max(0, 1 - dist / maxLen) : 0;
+    }
+
+    function computeFuzzyScore(queryName, candidateName) {
+      const nq = normalizeText(queryName);
+      const nc = normalizeText(candidateName);
+      if (!nq || !nc) return 0;
+      if (nq === nc) return 1.0;
+
+      if (nc.includes(nq) || nq.includes(nc)) {
+        const ratio = Math.min(nq.length, nc.length) / Math.max(nq.length, nc.length);
+        return 0.82 + ratio * 0.14;
+      }
+
+      const qTokens = tokenizeForMatch(queryName);
+      const cTokens = tokenizeForMatch(candidateName);
+      if (!qTokens.length || !cTokens.length) return 0;
+
+      // Media bidireccional de mejores coincidencias de tokens (F1 difuso)
+      let qSum = 0;
+      for (const qt of qTokens) {
+        let best = 0;
+        for (const ct of cTokens) best = Math.max(best, tokenSimilarity(qt, ct));
+        if (best >= 0.72) qSum += best;
+      }
+      const precision = qSum / qTokens.length;
+
+      let cSum = 0;
+      for (const ct of cTokens) {
+        let best = 0;
+        for (const qt of qTokens) best = Math.max(best, tokenSimilarity(ct, qt));
+        if (best >= 0.72) cSum += best;
+      }
+      const recall = cSum / cTokens.length;
+
+      if (precision + recall === 0) return 0;
+      return (2 * precision * recall) / (precision + recall);
+    }
+
+    /**
+     * Encuentra los lotes coincidentes ordenados por FEFO (caducidad más próxima primero).
+     */
+    function findFefoMatches(detectedName, inventory) {
+      const scored = inventory
+        .map((item) => ({ item, score: computeFuzzyScore(detectedName, item.nombre) }))
+        .filter((entry) => entry.score >= 0.45)
+        .sort((a, b) => b.score - a.score || a.item.caducidad.localeCompare(b.item.caducidad));
+
+      if (scored.length === 0) return [];
+
+      const topScore = scored[0].score;
+      const topNormName = normalizeText(scored[0].item.nombre);
+
+      // Incluir todos los lotes con el mismo nombre o puntuación prácticamente empatada (FEFO entre lotes)
+      const matchingLots = scored
+        .filter((e) => normalizeText(e.item.nombre) === topNormName || topScore - e.score <= 0.08)
+        .map((e) => e.item)
+        .sort((a, b) => a.caducidad.localeCompare(b.caducidad));
+
+      return matchingLots;
+    }
+
+    async function handlePhotoConsume(file) {
+      if (!file) return;
+      const inventory = getProductsArray();
+      if (inventory.length === 0) {
+        showToast('Tu despensa está vacía, no hay productos que descontar.');
+        return;
+      }
+
+      state.aiAbortController = new AbortController();
+
+      try {
+        showLoading('Optimizando foto…', 'Preparando imagen para identificar el envase');
+        const { base64 } = await compressImageToBase64(file);
+
+        showLoading('Identificando producto…', 'Buscando coincidencia FEFO en tu despensa');
+
+        const existingNames = Array.from(new Set(inventory.map((i) => i.nombre))).slice(0, 80);
+        const prompt = [
+          'Identifica el producto o productos consumidos que aparecen en esta fotografía (envase vacío o usado).',
+          'Devuelve EXCLUSIVAMENTE un array JSON con objetos: [{"nombre": "Nombre del producto", "cantidad": 1}].',
+          existingNames.length > 0
+            ? `Como referencia, estos son los nombres actuales en la despensa del usuario (si coincide claramente con alguno, usa ese nombre exacto): ${existingNames.join(' | ')}`
+            : '',
+          'Si no reconoces ningún producto, devuelve [].'
+        ].filter(Boolean).join('\n');
+
+        const schema = {
+          type: 'ARRAY',
+          items: {
+            type: 'OBJECT',
+            properties: {
+              nombre: { type: 'STRING' },
+              cantidad: { type: 'INTEGER' }
+            },
+            required: ['nombre', 'cantidad']
+          }
+        };
+
+        const detected = await callGeminiVision({
+          base64Jpeg: base64,
+          prompt,
+          responseSchema: schema,
+          signal: state.aiAbortController.signal
+        });
+
+        hideLoading();
+
+        const validDetected = detected
+          .filter((d) => d && String(d.nombre || '').trim())
+          .map((d) => ({
+            nombre: String(d.nombre).trim(),
+            cantidad: Math.max(1, Math.round(Number(d.cantidad) || 1))
+          }));
+
+        if (validDetected.length === 0) {
+          showToast('La IA no pudo identificar el envase. Prueba con otra foto o usa el botón − manualmente.', { duration: 4800 });
+          return;
+        }
+
+        await applyFefoConsumption(validDetected);
+      } catch (err) {
+        hideLoading();
+        if (err?.name === 'AbortError') {
+          showToast('Identificación cancelada');
+          return;
+        }
+        showToast(err.message || 'Error al identificar el producto.', { type: 'error', duration: 5500 });
+      } finally {
+        state.aiAbortController = null;
+      }
+    }
+
+    async function applyFefoConsumption(detectedList) {
+      const { db, mods } = state.fb;
+      // Trabajar sobre copia mutable del inventario para encadenar varios descuentos si los hubiera
+      const workingMap = new Map(
+        getProductsArray().map((item) => [item.id, { ...item }])
+      );
+
+      const forwardUpdates = {};
+      const undoUpdates = {};
+      const summaryParts = [];
+      const unmatched = [];
+      const nowIso = new Date().toISOString();
+
+      for (const req of detectedList) {
+        const availableList = Array.from(workingMap.values()).filter((i) => i.cantidad > 0);
+        const matches = findFefoMatches(req.nombre, availableList);
+
+        if (matches.length === 0) {
+          unmatched.push(req);
+          continue;
+        }
+
+        let remaining = req.cantidad;
+        for (const lot of matches) {
+          if (remaining <= 0) break;
+          const liveLot = workingMap.get(lot.id);
+          if (!liveLot || liveLot.cantidad <= 0) continue;
+
+          // Guardar snapshot original antes de la primera modificación de este lote
+          if (!(lot.id in undoUpdates)) {
+            undoUpdates[lot.id] = { ...state.products[lot.id] };
+          }
+
+          const deduct = Math.min(liveLot.cantidad, remaining);
+          liveLot.cantidad -= deduct;
+          remaining -= deduct;
+
+          if (liveLot.cantidad <= 0) {
+            forwardUpdates[lot.id] = null;
+          } else {
+            forwardUpdates[lot.id] = {
+              nombre: liveLot.nombre,
+              cantidad: liveLot.cantidad,
+              caducidad: liveLot.caducidad,
+              categoria: liveLot.categoria,
+              actualizadoEn: nowIso
+            };
+          }
+
+          summaryParts.push(`${liveLot.nombre} (−${deduct}, cad. ${formatDateES(liveLot.caducidad)})`);
+        }
+      }
+
+      if (Object.keys(forwardUpdates).length > 0) {
+        await mods.update(mods.ref(db, 'productos'), forwardUpdates);
+        const unmatchedNote = unmatched.length > 0
+          ? ` (No encontrado: ${unmatched.map((u) => u.nombre).join(', ')})`
+          : '';
+        const msg = `Descontado: ${summaryParts.join(' · ')}${unmatchedNote}`;
+        showToast(msg, {
+          onUndo: async () => {
+            await mods.update(mods.ref(db, 'productos'), undoUpdates);
+          }
+        });
+      } else if (unmatched.length > 0) {
+        openConsumeFallbackPicker(unmatched[0]);
+      }
+    }
+
+    function openConsumeFallbackPicker(detectedItem) {
+      els.consumePickerDesc.textContent = `Gemini detectó "${detectedItem.nombre}", pero no encontramos una coincidencia segura en tu despensa. Selecciona el producto a descontar o cierra este diálogo:`;
+
+      const sorted = getProductsArray().sort((a, b) => a.caducidad.localeCompare(b.caducidad));
+      els.consumePickerList.innerHTML = '';
+
+      for (const item of sorted) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'picker-item';
+        btn.innerHTML = `
+          <span>
+            <strong>${escapeHtml(item.nombre)}</strong><br>
+            <small style="color:var(--text-muted);">Cad. ${escapeHtml(formatDateES(item.caducidad))}</small>
+          </span>
+          <span class="pill-count">${item.cantidad} ud.</span>
+        `;
+        btn.addEventListener('click', async () => {
+          closeModal('consume-picker-modal');
+          try {
+            await adjustQuantity(item.id, -Math.min(item.cantidad, detectedItem.cantidad || 1));
+          } catch (err) {
+            showToast('Error al descontar: ' + err.message, { type: 'error' });
+          }
+        });
+        els.consumePickerList.appendChild(btn);
+      }
+
+      openModal('consume-picker-modal');
+    }
+
+    /* ---------------------------------------------------------
+       15. EVENTOS DE INTERFAZ
+       --------------------------------------------------------- */
+    function bindEvents() {
+      // Toggle visibilidad contraseñas
+      els.toggleGeminiKey.addEventListener('click', () => {
+        const isPass = els.cfgGeminiKey.type === 'password';
+        els.cfgGeminiKey.type = isPass ? 'text' : 'password';
+        els.toggleGeminiKey.textContent = isPass ? '🙈' : '👁️';
+      });
+
+      els.toggleLoginPass.addEventListener('click', () => {
+        const isPass = els.loginPassword.type === 'password';
+        els.loginPassword.type = isPass ? 'text' : 'password';
+        els.toggleLoginPass.textContent = isPass ? '🙈' : '👁️';
+      });
+
+      // Guardar configuración inicial
+      els.setupForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const cfg = readSetupFormConfig();
+        const err = validateConfig(cfg);
+        if (err) {
+          els.setupError.textContent = err;
+          els.setupError.classList.remove('hidden');
+          return;
+        }
+        els.setupError.classList.add('hidden');
+        saveStoredConfig(cfg);
+        showToast('Configuración guardada en este dispositivo');
+
+        try {
+          await initFirebase(cfg);
+        } catch (fbErr) {
+          els.setupError.textContent = fbErr.message || 'Error al inicializar Firebase con esas claves.';
+          els.setupError.classList.remove('hidden');
+          showView('setup');
+        }
+      });
+
+      els.setupCancelBtn.addEventListener('click', () => {
+        if (state.user) showView('app');
+        else if (state.config) showView('login');
+      });
+
+      // Copiar enlace rápido #cfg=...
+      els.btnCopyLink.addEventListener('click', async () => {
+        const cfg = readSetupFormConfig();
+        const err = validateConfig(cfg);
+        if (err) {
+          els.setupError.textContent = 'Completa los campos antes de generar el enlace: ' + err;
+          els.setupError.classList.remove('hidden');
+          return;
+        }
+        els.setupError.classList.add('hidden');
+        const encoded = toBase64Url(JSON.stringify(cfg));
+        const baseUrl = window.location.origin !== 'null'
+          ? `${window.location.origin}${window.location.pathname}`
+          : window.location.href.split('#')[0];
+        const shareUrl = `${baseUrl}#cfg=${encoded}`;
+
+        try {
+          await navigator.clipboard.writeText(shareUrl);
+          const extra = window.location.protocol === 'file:'
+            ? ' (Nota: al abrir desde archivo local, usa "Copiar JSON" en el otro móvil)'
+            : ' Borra el mensaje tras abrirlo en el otro móvil.';
+          showToast('Enlace #cfg copiado.' + extra, { duration: 4800 });
+        } catch {
+          window.prompt('Copia este enlace de configuración:', shareUrl);
+        }
+      });
+
+      // Exportar JSON
+      els.btnExportJson.addEventListener('click', async () => {
+        const cfg = readSetupFormConfig();
+        const err = validateConfig(cfg);
+        if (err) {
+          els.setupError.textContent = 'Completa los campos antes de copiar el JSON: ' + err;
+          els.setupError.classList.remove('hidden');
+          return;
+        }
+        els.setupError.classList.add('hidden');
+        const json = JSON.stringify(cfg, null, 2);
+        try {
+          await navigator.clipboard.writeText(json);
+          showToast('JSON de configuración copiado al portapapeles');
+        } catch {
+          window.prompt('Copia este JSON:', json);
+        }
+      });
+
+      // Importar JSON
+      els.btnToggleImport.addEventListener('click', () => {
+        els.importDrawer.classList.toggle('hidden');
+        if (!els.importDrawer.classList.contains('hidden')) {
+          els.importJsonInput.focus();
+        }
+      });
+
+      els.btnApplyImport.addEventListener('click', () => {
+        const text = els.importJsonInput.value.trim();
+        if (!text) return;
+        try {
+          const parsed = normalizeConfigInput(JSON.parse(text));
+          const err = validateConfig(parsed);
+          if (err) {
+            els.setupError.textContent = 'JSON incompleto: ' + err;
+            els.setupError.classList.remove('hidden');
+            return;
+          }
+          populateSetupForm(parsed);
+          els.importDrawer.classList.add('hidden');
+          els.importJsonInput.value = '';
+          showToast('Campos rellenados. Pulsa "Guardar configuración".');
+        } catch {
+          els.setupError.textContent = 'El texto pegado no es un JSON válido.';
+          els.setupError.classList.remove('hidden');
+        }
+      });
+
+      // Borrar claves locales
+      els.btnClearCfg.addEventListener('click', async () => {
+        if (!window.confirm('¿Seguro que deseas borrar las claves guardadas en este dispositivo?')) return;
+        localStorage.removeItem(STORAGE_KEY);
+        cleanupFirebaseListeners();
+        if (state.fb?.app) {
+          try { await state.fb.mods.deleteApp(state.fb.app); } catch { /* noop */ }
+          state.fb = null;
+        }
+        state.config = null;
+        state.user = null;
+        state.products = {};
+        state.productsLoaded = false;
+        populateSetupForm(null);
+        showToast('Claves eliminadas de este dispositivo');
+      });
+
+      // Inicio de sesión (Firebase Auth Email/Password)
+      els.loginForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const email = els.loginEmail.value.trim();
+        const pass = els.loginPassword.value;
+        if (!email || !pass) {
+          els.loginError.textContent = 'Introduce correo electrónico y contraseña.';
+          els.loginError.classList.remove('hidden');
+          return;
+        }
+        els.loginError.classList.add('hidden');
+        els.loginSubmitBtn.disabled = true;
+        els.loginSubmitBtn.textContent = 'Entrando…';
+
+        try {
+          await state.fb.mods.signInWithEmailAndPassword(state.fb.auth, email, pass);
+          els.loginPassword.value = '';
+        } catch (err) {
+          els.loginError.textContent = translateAuthError(err?.code);
+          els.loginError.classList.remove('hidden');
+        } finally {
+          els.loginSubmitBtn.disabled = false;
+          els.loginSubmitBtn.textContent = 'Entrar';
+        }
+      });
+
+      els.loginOpenSetup.addEventListener('click', () => {
+        populateSetupForm(state.config);
+        showView('setup');
+      });
+
+      // Cabecera principal
+      els.btnHeaderManual.addEventListener('click', () => openManualModal());
+      els.btnBottomManual.addEventListener('click', () => openManualModal());
+
+      els.btnHeaderSetup.addEventListener('click', () => {
+        populateSetupForm(state.config);
+        showView('setup');
+      });
+
+      els.btnHeaderLogout.addEventListener('click', async () => {
+        if (!state.fb) return;
+        try {
+          await state.fb.mods.signOut(state.fb.auth);
+          showToast('Sesión cerrada');
+        } catch (err) {
+          showToast('Error al cerrar sesión: ' + err.message, { type: 'error' });
+        }
+      });
+
+      // Buscador y filtros
+      els.searchInput.addEventListener('input', (e) => {
+        state.searchQuery = e.target.value;
+        els.searchClear.classList.toggle('hidden', state.searchQuery.length === 0);
+        renderInventory();
+      });
+
+      els.searchClear.addEventListener('click', () => {
+        state.searchQuery = '';
+        els.searchInput.value = '';
+        els.searchClear.classList.add('hidden');
+        els.searchInput.focus();
+        renderInventory();
+      });
+
+      document.querySelectorAll('.pill-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.filter = btn.dataset.filter;
+          syncFilterPillUI();
+          renderInventory();
+        });
+      });
+
+      // Delegación de clics en el listado de productos (-, +, editar)
+      els.inventoryList.addEventListener('click', async (e) => {
+        const actionBtn = e.target.closest('[data-action]');
+        if (!actionBtn) return;
+        const card = actionBtn.closest('.product-card');
+        const id = card?.dataset.id;
+        if (!id) return;
+
+        const action = actionBtn.dataset.action;
+        try {
+          if (action === 'minus') await adjustQuantity(id, -1);
+          else if (action === 'plus') await adjustQuantity(id, +1);
+          else if (action === 'edit') openManualModal(id);
+        } catch (err) {
+          showToast('Error al actualizar: ' + err.message, { type: 'error' });
+        }
+      });
+
+      // Modal Manual: controles de cantidad y atajos de fecha
+      els.manualQtyMinus.addEventListener('click', () => {
+        const cur = parseInt(els.manualCantidad.value, 10) || 1;
+        els.manualCantidad.value = Math.max(1, cur - 1);
+      });
+
+      els.manualQtyPlus.addEventListener('click', () => {
+        const cur = parseInt(els.manualCantidad.value, 10) || 1;
+        els.manualCantidad.value = cur + 1;
+      });
+
+      document.querySelectorAll('.quick-date-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (btn.dataset.addDays) {
+            els.manualCaducidad.value = addDaysISO(todayISO(), Number(btn.dataset.addDays));
+          } else if (btn.dataset.addMonths) {
+            els.manualCaducidad.value = addMonthsISO(todayISO(), Number(btn.dataset.addMonths));
+          }
+        });
+      });
+
+      els.manualForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const nombre = els.manualNombre.value.trim();
+        const cantidad = Math.max(1, parseInt(els.manualCantidad.value, 10) || 1);
+        const caducidad = els.manualCaducidad.value;
+        const categoria = els.manualCategoria.value;
+        const editId = els.manualId.value;
+
+        if (!nombre) {
+          els.manualNombre.focus();
+          showToast('Escribe el nombre del producto', { type: 'error' });
+          return;
+        }
+        if (!isValidISODate(caducidad)) {
+          els.manualCaducidad.focus();
+          showToast('Selecciona una fecha de caducidad válida', { type: 'error' });
+          return;
+        }
+
+        els.manualSaveBtn.disabled = true;
+        try {
+          if (editId) {
+            await updateProductManual(editId, { nombre, cantidad, caducidad, categoria });
+            showToast('Producto actualizado');
+          } else {
+            await addProductsWithGrouping([{ nombre, cantidad, caducidad, categoria }]);
+            showToast(`Añadido: ${nombre} (×${cantidad})`);
+          }
+          closeModal('manual-modal');
+        } catch (err) {
+          showToast('Error al guardar: ' + err.message, { type: 'error' });
+        } finally {
+          els.manualSaveBtn.disabled = false;
+        }
+      });
+
+      els.manualDeleteBtn.addEventListener('click', async () => {
+        const editId = els.manualId.value;
+        if (!editId) return;
+        closeModal('manual-modal');
+        try {
+          await deleteProductWithUndo(editId);
+        } catch (err) {
+          showToast('Error al eliminar: ' + err.message, { type: 'error' });
+        }
+      });
+
+      // Captura con cámara IA (Flujo A y Flujo B)
+      els.inputCameraAdd.addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        e.target.value = ''; // Permite volver a hacer foto inmediatamente
+        if (file) handlePhotoAdd(file);
+      });
+
+      els.inputCameraConsume.addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        e.target.value = '';
+        if (file) handlePhotoConsume(file);
+      });
+
+      // Accesibilidad de teclado para labels de cámara
+      document.querySelectorAll('.camera-trigger').forEach((lbl) => {
+        lbl.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            $(lbl.getAttribute('for'))?.click();
+          }
+        });
+      });
+
+      // Cancelar consulta IA
+      els.btnCancelAi.addEventListener('click', () => {
+        if (state.aiAbortController) {
+          state.aiAbortController.abort();
+        }
+      });
+
+      // Modal Revisión IA: editar / eliminar / sumar líneas (input + change para compatibilidad Safari iOS)
+      const syncAiReviewField = (e) => {
+        const card = e.target.closest('.ai-item-card');
+        if (!card) return;
+        const idx = Number(card.dataset.index);
+        const item = state.aiDraftItems[idx];
+        if (!item) return;
+
+        if (e.target.classList.contains('ai-field-nombre')) item.nombre = e.target.value;
+        else if (e.target.classList.contains('ai-field-caducidad')) item.caducidad = e.target.value;
+        else if (e.target.classList.contains('ai-field-categoria')) item.categoria = e.target.value;
+      };
+      els.aiReviewList.addEventListener('input', syncAiReviewField);
+      els.aiReviewList.addEventListener('change', syncAiReviewField);
+
+      els.aiReviewList.addEventListener('click', (e) => {
+        const card = e.target.closest('.ai-item-card');
+        if (!card) return;
+        const idx = Number(card.dataset.index);
+        const item = state.aiDraftItems[idx];
+        if (!item) return;
+
+        if (e.target.closest('.ai-remove-row')) {
+          state.aiDraftItems.splice(idx, 1);
+          renderAiReviewList();
+        } else if (e.target.closest('.ai-qty-minus')) {
+          item.cantidad = Math.max(1, item.cantidad - 1);
+          card.querySelector('.ai-qty-val').textContent = item.cantidad;
+        } else if (e.target.closest('.ai-qty-plus')) {
+          item.cantidad += 1;
+          card.querySelector('.ai-qty-val').textContent = item.cantidad;
+        }
+      });
+
+      els.btnAiAddRow.addEventListener('click', () => {
+        state.aiDraftItems.push({
+          nombre: '',
+          cantidad: 1,
+          caducidad: addDaysISO(todayISO(), 7),
+          categoria: 'Despensa/Secos'
+        });
+        renderAiReviewList();
+        const inputs = els.aiReviewList.querySelectorAll('.ai-field-nombre');
+        inputs[inputs.length - 1]?.focus();
+      });
+
+      els.btnAiConfirmSave.addEventListener('click', async () => {
+        const valid = state.aiDraftItems.filter((it) => String(it.nombre || '').trim().length > 0);
+        if (valid.length === 0) {
+          showToast('Añade al menos un nombre de producto válido.', { type: 'error' });
+          return;
+        }
+
+        els.btnAiConfirmSave.disabled = true;
+        try {
+          const saved = await addProductsWithGrouping(valid);
+          closeModal('ai-review-modal');
+          showToast(saved === 1 ? '1 producto guardado en la despensa' : `${saved} productos guardados en la despensa`);
+        } catch (err) {
+          showToast('Error al guardar en despensa: ' + err.message, { type: 'error' });
+        } finally {
+          els.btnAiConfirmSave.disabled = false;
+        }
+      });
+
+      // Cierre genérico de modales (botón cerrar, clic en backdrop o tecla Escape)
+      document.querySelectorAll('[data-close-modal]').forEach((btn) => {
+        btn.addEventListener('click', () => closeModal(btn.dataset.closeModal));
+      });
+
+      document.querySelectorAll('.modal-backdrop').forEach((backdrop) => {
+        backdrop.addEventListener('click', (e) => {
+          if (e.target === backdrop) closeModal(backdrop.id);
+        });
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          document.querySelectorAll('.modal-backdrop:not(.hidden)').forEach((m) => closeModal(m.id));
+        }
+      });
+
+      // Estado de red del navegador
+      window.addEventListener('offline', () => {
+        els.syncDot.classList.add('offline');
+        if (state.activeView === 'app') {
+          showStatusBanner('📡 Sin conexión. La IA no está disponible, pero puedes consultar y editar manualmente.');
+        }
+      });
+
+      window.addEventListener('online', () => {
+        els.syncDot.classList.remove('offline');
+        hideStatusBanner();
+      });
+
+      // Permite importar un enlace #cfg=... incluso si la pestaña ya estaba abierta
+      window.addEventListener('hashchange', async () => {
+        if (!consumeHashConfigIfPresent()) return;
+        state.config = loadStoredConfig();
+        if (!state.config) return;
+        showToast('Configuración importada correctamente desde el enlace');
+        try {
+          await initFirebase(state.config);
+        } catch (err) {
+          populateSetupForm(state.config);
+          els.setupError.textContent = err.message || 'Error al inicializar Firebase.';
+          els.setupError.classList.remove('hidden');
+          showView('setup');
+        }
+      });
+    }
+
+    /* ---------------------------------------------------------
+       16. REGISTRO OPCIONAL DE SERVICE WORKER (PWA)
+       --------------------------------------------------------- */
+    function registerServiceWorker() {
+      if (!('serviceWorker' in navigator)) return;
+      if (window.location.protocol !== 'https:' && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') {
+        return;
+      }
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {
+          // Modo archivo único sin sw.js: ignorar silenciosamente
+        });
+      });
+    }
+
+    /* ---------------------------------------------------------
+       17. ARRANQUE DE LA APLICACIÓN
+       --------------------------------------------------------- */
+    async function bootstrap() {
+      bindEvents();
+      registerServiceWorker();
+
+      const importedFromHash = consumeHashConfigIfPresent();
+      state.config = loadStoredConfig();
+
+      if (!state.config) {
+        populateSetupForm(null);
+        showView('setup');
+        return;
+      }
+
+      if (importedFromHash) {
+        showToast('Configuración importada correctamente desde el enlace');
+      }
+
+      try {
+        await initFirebase(state.config);
+      } catch (err) {
+        populateSetupForm(state.config);
+        els.setupError.textContent = err.message || 'Error al inicializar Firebase. Revisa tus claves.';
+        els.setupError.classList.remove('hidden');
+        showView('setup');
+      }
+    }
+
+    bootstrap();
+  </script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+{
+  "name": "Mi Despensa IA",
+  "short_name": "Despensa IA",
+  "description": "Gestión doméstica del inventario de despensa y control de fechas de caducidad con IA.",
+  "lang": "es-ES",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f4f6f4",
+  "theme_color": "#15803d",
+  "icons": [
+    {
+      "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAMAAAAKE/YAAAAAD1BMVEUVgD0WZTT////c/Of7vyTgHmZdAAAB+UlEQVR42u3b226EMAxF0cTk/7+5Fb1IzLQVsR077uzzTrKEgglgWiOEEEIIIYQQQgghhBBCCPkxhyH1xFnu46inPo6CatClzMHqkmjWdCX0qFioR8Vb4qi4YUpCv0dUOQ8dpcgf7DEG6PVmkTGS1FZzNXVF9BiJ6mY0jyp17ywceWoxn+dotX09h6v9yHFsX3OM2pkcwfb2RsjtN++EMy3iz955a5dVPcScJ7Lsb35Sfz1+haPnDn80S7hZM8iDebHagXwO82CORavHuZqlgvl7Sy0Bajfzp1ri0baxLuYwdHtBdBsSj25F0LIOLaBBLx0u4jpcMB5o0KBBgwYNGjRo70k0fVa5aGV/WCZa3daWiNY344GeQhv6HkH/e7SlL3YHdLvbLrkPut3v8gQNugS65IVYtOSBBv07+v5/A/uXvJ3RM/9o7LM1nTfvsJ+eXh0t75OcT/GI/o7o8uAC+s4nVo83CEFtCPbXYnpzn8kf52b+BeRlsCmGG9q42KLQ4tnEFYYWx265OLT4tSUuRLupTWYrWpz6bGPRulbkWHR3afo2mr3QxixG9w3M8+ieb1age7r5ZdA926xCe7JV0+vQPdWsRfdMsxrtwVZPrUcb3ZZ5TWgd3T6jAzo+oEGDBg0aNGjQoEGDBg0aNGjQoEGDBg0aNOib6Df8ZFu26LBrkQAAAABJRU5ErkJggg==",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='96' fill='%2315803d'/%3E%3Crect x='154' y='96' width='204' height='40' rx='16' fill='%23dcfce7'/%3E%3Crect x='170' y='136' width='172' height='22' rx='8' fill='%23ffffff'/%3E%3Crect x='126' y='158' width='260' height='256' rx='62' fill='%23ffffff'/%3E%3Crect x='160' y='192' width='192' height='188' rx='40' fill='%2315803d'/%3E%3Crect x='182' y='272' width='148' height='86' rx='22' fill='%23dcfce7'/%3E%3Crect x='204' y='298' width='104' height='18' rx='9' fill='%2315803d'/%3E%3Crect x='204' y='326' width='74' height='14' rx='7' fill='%2315803d'/%3E%3Cpath d='M348 124 L360 164 L400 176 L360 188 L348 228 L336 188 L296 176 L336 164 Z' fill='%23fbbf24'/%3E%3C/svg%3E",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
