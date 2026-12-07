@@ -1250,12 +1250,12 @@
     }
 
     /* =========================================================
-       PESTAÑAS PRINCIPALES (Despensa / Lista de compra)
+       PESTAÑAS PRINCIPALES (Despensa / Compra / Precios)
        ========================================================= */
     .app-tabs {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
       margin-top: 10px;
       padding: 4px;
       background: var(--surface-subtle);
@@ -1266,11 +1266,12 @@
     .app-tab-btn {
       min-height: 44px;
       border-radius: 10px;
-      font-size: 0.92rem;
+      font-size: 0.84rem;
       font-weight: 700;
       color: var(--text-secondary);
-      padding: 0 10px;
-      gap: 6px;
+      padding: 0 6px;
+      gap: 4px;
+      white-space: nowrap;
     }
 
     .app-tab-btn.active {
@@ -1458,10 +1459,163 @@
     .bottom-bar-shopping {
       max-width: 720px;
       margin: 0 auto;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .bottom-bar-shopping > .camera-trigger,
+    .bottom-bar-prices > .camera-trigger {
+      flex: 1 1 0;
+    }
+
+    .bottom-bar-prices {
+      max-width: 720px;
+      margin: 0 auto;
       display: grid;
       grid-template-columns: 1fr auto;
       gap: 8px;
       align-items: center;
+    }
+
+    .suggested-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      min-height: 30px;
+      min-width: 0;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      background: var(--primary-soft);
+      color: var(--primary-text);
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-align: left;
+      max-width: 100%;
+    }
+    .suggested-btn:hover {
+      filter: brightness(0.95);
+    }
+
+    /* Tarjetas de catálogo de precios (#prices-panel) */
+    .price-catalog-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .price-catalog-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .price-catalog-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.25;
+    }
+
+    .price-savings-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 4px;
+      padding: 3px 8px;
+      border-radius: var(--radius-pill);
+      background: var(--ok-soft);
+      color: var(--ok-text);
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .price-compare-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      gap: 8px;
+    }
+
+    .price-store-pill {
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .price-store-pill.best {
+      background: var(--ok-soft);
+      border-color: var(--ok);
+    }
+
+    .price-store-pill .st-name {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .price-store-pill.best .st-name {
+      color: var(--ok-text);
+    }
+
+    .price-store-pill .st-price {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .price-store-pill.best .st-price {
+      color: var(--ok-text);
+    }
+
+    .price-store-pill .st-meta {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .paste-hint-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    .ai-global-store-box {
+      padding: 12px;
+      border-radius: var(--radius-md);
+      background: var(--primary-soft);
+      border: 1.5px solid var(--primary);
+      margin-bottom: 14px;
+    }
+
+    .ai-global-store-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-top: 6px;
+    }
+
+    .ai-global-store-row input {
+      flex: 1;
+      background: var(--surface);
     }
 
     .price-rank-card {
@@ -1692,13 +1846,16 @@
         </div>
       </div>
 
-      <!-- Pestañas principales: Despensa / Lista de compra -->
-      <div class="app-tabs" role="tablist" aria-label="Secciones principales">
+      <!-- Pestañas principales: Despensa / Lista de compra / Precios -->
+      <div id="app-tabs" class="app-tabs" role="tablist" aria-label="Secciones principales">
         <button type="button" id="tab-btn-pantry" class="app-tab-btn active" data-tab="pantry" role="tab" aria-selected="true">
           🫙 Despensa <span class="tab-badge" id="tab-count-pantry">0</span>
         </button>
         <button type="button" id="tab-btn-shopping" class="app-tab-btn" data-tab="shopping" role="tab" aria-selected="false">
           🛒 Compra <span class="tab-badge" id="tab-count-shopping">0</span>
+        </button>
+        <button type="button" id="tab-btn-prices" class="app-tab-btn" data-tab="prices" role="tab" aria-selected="false">
+          🏷️ Precios <span class="tab-badge" id="tab-count-prices">0</span>
         </button>
       </div>
     </header>
@@ -1748,7 +1905,7 @@
             <span id="shopping-total-price"></span>
           </div>
           <button type="button" id="btn-shopping-open-prices" class="btn-ghost" style="min-height: 36px; padding: 0 10px; font-size: 0.82rem; color: var(--primary-text);">
-            📊 Comparador
+            🏷️ Ver Precios
           </button>
         </div>
 
@@ -1758,8 +1915,31 @@
       <section id="shopping-list" class="inventory-list" aria-label="Artículos de la lista de compra"></section>
     </div>
 
-    <!-- Barra inferior fija: Captura con cámara IA (Despensa) o Acciones de Compra -->
-    <nav class="bottom-bar" aria-label="Acciones rápidas">
+    <!-- ============ PESTAÑA 3: HISTÓRICO Y COMPARADOR DE PRECIOS ============ -->
+    <div id="prices-panel" class="hidden">
+      <section class="controls-section" aria-label="Buscar y gestionar precios">
+        <div class="search-box">
+          <span class="search-icon" aria-hidden="true">🔍</span>
+          <input id="prices-search-input" type="search" placeholder="Buscar producto en tu catálogo de precios..." autocomplete="off" aria-label="Buscar producto por nombre en precios">
+          <button type="button" id="prices-search-clear" class="search-clear-btn hidden" aria-label="Limpiar búsqueda de precios">✕</button>
+        </div>
+
+        <div class="paste-hint-bar">
+          <span>📋 Puedes pegar capturas de webs o folletos con <strong>Ctrl+V</strong> o botón pegar</span>
+          <button type="button" id="btn-prices-paste-clipboard" class="btn-secondary" style="min-height: 38px; padding: 0 12px; font-size: 0.8rem; flex-shrink: 0;">
+            📋 Pegar
+          </button>
+        </div>
+
+        <div id="prices-store-filters" class="filter-pills" role="tablist" aria-label="Filtrar precios por supermercado"></div>
+      </section>
+
+      <section id="prices-catalog-list" class="inventory-list" aria-label="Catálogo histórico de precios"></section>
+    </div>
+
+    <!-- Barra inferior fija contextual por pestaña -->
+    <nav id="bottom-bar" class="bottom-bar" aria-label="Acciones rápidas">
+      <!-- Pestaña Despensa -->
       <div id="bottom-bar-pantry" class="bottom-bar-inner">
         <label for="input-camera-add" class="camera-trigger add" role="button" tabindex="0">
           📸 Añadir (Foto)
@@ -1777,12 +1957,32 @@
         </button>
       </div>
 
+      <!-- Pestaña Compra -->
       <div id="bottom-bar-shopping" class="bottom-bar-shopping hidden">
-        <button type="button" id="btn-shopping-new-detailed" class="btn-primary" style="min-height: 52px; border-radius: var(--radius-md); font-size: 0.95rem;">
-          🛒 Añadir con súper y precio
-        </button>
-        <button type="button" id="btn-shopping-move-stock" class="btn-secondary hidden" style="min-height: 52px; border-radius: var(--radius-md); padding: 0 14px; font-size: 0.88rem;">
+        <label for="input-photo-shopping" class="camera-trigger add" role="button" tabindex="0">
+          📸 Lista / Folleto
+        </label>
+        <input id="input-photo-shopping" type="file" accept="image/*" class="sr-only">
+
+        <button type="button" id="btn-shopping-move-stock" class="btn-secondary hidden" style="min-height: 52px; border-radius: var(--radius-md); padding: 0 12px; font-size: 0.86rem; flex-shrink: 0;">
           📦 A despensa (<span id="shopping-checked-count">0</span>)
+        </button>
+
+        <button type="button" id="btn-shopping-new-detailed" class="bottom-manual-btn" aria-label="Añadir producto a la lista">
+          <span class="plus-sign" aria-hidden="true">+</span>
+          <span class="lbl">Añadir</span>
+        </button>
+      </div>
+
+      <!-- Pestaña Precios -->
+      <div id="bottom-bar-prices" class="bottom-bar-prices hidden">
+        <label for="input-photo-prices" class="camera-trigger add" role="button" tabindex="0">
+          📸 Catálogo / Web (Foto)
+        </label>
+        <input id="input-photo-prices" type="file" accept="image/*" class="sr-only">
+
+        <button type="button" id="btn-prices-new-manual" class="btn-secondary" style="min-height: 52px; border-radius: var(--radius-md); padding: 0 14px; font-size: 0.9rem;">
+          + Nuevo precio
         </button>
       </div>
     </nav>
@@ -2024,6 +2224,92 @@
   </div>
 
   <!-- =========================================================
+       MODAL DE ALTA MANUAL DE PRECIO (Catálogo /historialPrecios)
+       ========================================================= -->
+  <div id="new-price-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="new-price-modal-title">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 id="new-price-modal-title">Registrar precio en catálogo</h2>
+        <button type="button" class="btn-icon" data-close-modal="new-price-modal" aria-label="Cerrar">✕</button>
+      </div>
+
+      <form id="new-price-form" class="modal-body" novalidate>
+        <div class="form-group">
+          <label for="np-nombre">Producto</label>
+          <input id="np-nombre" type="text" list="product-suggestions" placeholder="Ej. Aceite de oliva virgen extra 1L" autocomplete="off" required>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="np-supermercado">Supermercado</label>
+            <input id="np-supermercado" type="text" list="supermarket-suggestions" placeholder="Ej. Mercadona" autocomplete="off" required>
+          </div>
+          <div class="form-group">
+            <label for="np-precio">Precio (€/ud)</label>
+            <input id="np-precio" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="6.95" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="np-fecha">Fecha del precio</label>
+          <input id="np-fecha" type="date" required>
+        </div>
+      </form>
+
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" data-close-modal="new-price-modal">Cancelar</button>
+        <button type="submit" form="new-price-form" id="np-save-btn" class="btn-primary" style="flex: 1;">Guardar precio</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL DE REVISIÓN IA MULTIMODAL (Modo Compra o Modo Precios)
+       ========================================================= -->
+  <div id="ai-catalog-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="ai-catalog-title">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 id="ai-catalog-title">Revisar productos detectados</h2>
+        <button type="button" class="btn-icon" data-close-modal="ai-catalog-modal" aria-label="Cerrar">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="ai-preview-strip">
+          <img id="ai-catalog-preview-img" class="ai-preview-thumb" alt="Miniatura de captura analizada">
+          <div class="ai-preview-info">
+            <strong id="ai-catalog-summary">Detectados 0 productos</strong>
+            <span id="ai-catalog-subtitle">Revisa los precios y supermercado antes de guardar.</span>
+          </div>
+        </div>
+
+        <!-- Selector Global de Supermercado aplicable a todas las filas -->
+        <div class="ai-global-store-box">
+          <label for="ai-catalog-global-store" style="display:block; font-size:0.82rem; font-weight:700; color:var(--primary-text);">
+            🏪 Supermercado detectado (global)
+          </label>
+          <div class="ai-global-store-row">
+            <input id="ai-catalog-global-store" type="text" list="supermarket-suggestions" placeholder="Ej. Lidl, Mercadona, Carrefour..." autocomplete="off">
+            <button type="button" id="btn-ai-apply-global-store" class="btn-primary" style="padding:0 12px; font-size:0.82rem; white-space:nowrap;">
+              Aplicar a todos
+            </button>
+          </div>
+        </div>
+
+        <div id="ai-catalog-list"></div>
+
+        <button type="button" id="btn-ai-catalog-add-row" class="btn-secondary btn-block">
+          + Añadir otra línea manualmente
+        </button>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" data-close-modal="ai-catalog-modal">Descartar</button>
+        <button type="button" id="btn-ai-catalog-confirm" class="btn-primary" style="flex: 1;">Guardar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
        MODAL DE SELECCIÓN MANUAL (Fallback Flujo B sin coincidencia)
        ========================================================= -->
   <div id="consume-picker-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="consume-picker-title">
@@ -2126,17 +2412,22 @@
       shoppingList: {},       // { [id]: { nombre, cantidad, categoria, supermercado, precioEstimado, comprado, notas, actualizadoEn } }
       shoppingLoaded: false,
       priceHistory: {},       // { [productKey]: { [entryId]: { nombre, supermercado, precio, fecha, origen } } }
+      pricesLoaded: false,
       unsubscribeProducts: null,
       unsubscribeShopping: null,
       unsubscribePrices: null,
       unsubscribeConnected: null,
       unsubscribeAuth: null,
-      activeTab: 'pantry',    // 'pantry' | 'shopping'
+      activeTab: 'pantry',    // 'pantry' | 'shopping' | 'prices'
       filter: 'all',          // 'all' | 'soon' | 'expired'
       searchQuery: '',
       shoppingStoreFilter: 'all',
-      priceModalContext: { mode: 'browser', productName: '', shopItemId: null },
+      pricesSearchQuery: '',
+      pricesStoreFilter: 'all',
+      priceModalContext: { mode: 'product', productName: '', shopItemId: null },
       aiDraftItems: [],
+      aiCatalogMode: 'prices', // 'shopping' | 'prices'
+      aiCatalogDraft: [],
       aiAbortController: null,
       activeToastTimer: null,
       activeView: null
@@ -2192,10 +2483,13 @@
       btnHeaderLogout: $('btn-header-logout'),
       tabBtnPantry: $('tab-btn-pantry'),
       tabBtnShopping: $('tab-btn-shopping'),
+      tabBtnPrices: $('tab-btn-prices'),
       tabCountPantry: $('tab-count-pantry'),
       tabCountShopping: $('tab-count-shopping'),
+      tabCountPrices: $('tab-count-prices'),
       pantryPanel: $('pantry-panel'),
       shoppingPanel: $('shopping-panel'),
+      pricesPanel: $('prices-panel'),
       appStatusBanner: $('app-status-banner'),
       searchInput: $('search-input'),
       searchClear: $('search-clear'),
@@ -2215,15 +2509,26 @@
       shoppingList: $('shopping-list'),
       supermarketSuggestions: $('supermarket-suggestions'),
 
+      // Prices tab
+      pricesSearchInput: $('prices-search-input'),
+      pricesSearchClear: $('prices-search-clear'),
+      btnPricesPasteClipboard: $('btn-prices-paste-clipboard'),
+      pricesStoreFilters: $('prices-store-filters'),
+      pricesCatalogList: $('prices-catalog-list'),
+
       // Bottom bars
       bottomBarPantry: $('bottom-bar-pantry'),
       bottomBarShopping: $('bottom-bar-shopping'),
+      bottomBarPrices: $('bottom-bar-prices'),
       inputCameraAdd: $('input-camera-add'),
       inputCameraConsume: $('input-camera-consume'),
+      inputPhotoShopping: $('input-photo-shopping'),
+      inputPhotoPrices: $('input-photo-prices'),
       btnBottomManual: $('btn-bottom-manual'),
       btnShoppingNewDetailed: $('btn-shopping-new-detailed'),
       btnShoppingMoveStock: $('btn-shopping-move-stock'),
       shoppingCheckedCount: $('shopping-checked-count'),
+      btnPricesNewManual: $('btn-prices-new-manual'),
 
       // Manual modal (Despensa)
       manualModal: $('manual-modal'),
@@ -2273,6 +2578,27 @@
       priceAddForm: $('price-add-form'),
       priceAddStore: $('price-add-store'),
       priceAddValue: $('price-add-value'),
+
+      // New manual price modal
+      newPriceModal: $('new-price-modal'),
+      newPriceForm: $('new-price-form'),
+      npNombre: $('np-nombre'),
+      npSupermercado: $('np-supermercado'),
+      npPrecio: $('np-precio'),
+      npFecha: $('np-fecha'),
+      npSaveBtn: $('np-save-btn'),
+
+      // AI Catalog / Shopping review modal
+      aiCatalogModal: $('ai-catalog-modal'),
+      aiCatalogTitle: $('ai-catalog-title'),
+      aiCatalogPreviewImg: $('ai-catalog-preview-img'),
+      aiCatalogSummary: $('ai-catalog-summary'),
+      aiCatalogSubtitle: $('ai-catalog-subtitle'),
+      aiCatalogGlobalStore: $('ai-catalog-global-store'),
+      btnAiApplyGlobalStore: $('btn-ai-apply-global-store'),
+      aiCatalogList: $('ai-catalog-list'),
+      btnAiCatalogAddRow: $('btn-ai-catalog-add-row'),
+      btnAiCatalogConfirm: $('btn-ai-catalog-confirm'),
 
       // AI Review modal
       aiReviewModal: $('ai-review-modal'),
@@ -2707,6 +3033,7 @@
           state.shoppingList = {};
           state.shoppingLoaded = false;
           state.priceHistory = {};
+          state.pricesLoaded = false;
           els.loginError.classList.add('hidden');
           showView('login');
         }
@@ -2747,6 +3074,7 @@
       const { db, mods } = state.fb;
       renderInventory();
       renderShoppingList();
+      renderPricesCatalog();
 
       // Indicador de conexión en tiempo real
       const connectedRef = mods.ref(db, '.info/connected');
@@ -2806,8 +3134,10 @@
         preciosRef,
         (snapshot) => {
           state.priceHistory = snapshot.val() || {};
+          state.pricesLoaded = true;
           renderInventory();
           renderShoppingList();
+          renderPricesCatalog();
           refreshProductSuggestions();
           refreshSupermarketSuggestions();
           if (!els.priceHistoryModal.classList.contains('hidden')) {
@@ -3334,42 +3664,86 @@
     }
 
     /* ---------------------------------------------------------
-       9B. PESTAÑA LISTA DE COMPRA Y COMPARATIVA DE PRECIOS
+       9B. PESTAÑAS, LISTA DE COMPRA DESACOPLADA Y CATÁLOGO DE PRECIOS
        --------------------------------------------------------- */
     function switchAppTab(tabName) {
-      state.activeTab = tabName === 'shopping' ? 'shopping' : 'pantry';
-      const isShopping = state.activeTab === 'shopping';
+      const valid = ['pantry', 'shopping', 'prices'].includes(tabName) ? tabName : 'pantry';
+      state.activeTab = valid;
 
-      els.pantryPanel.classList.toggle('hidden', isShopping);
+      const isPantry = valid === 'pantry';
+      const isShopping = valid === 'shopping';
+      const isPrices = valid === 'prices';
+
+      els.pantryPanel.classList.toggle('hidden', !isPantry);
       els.shoppingPanel.classList.toggle('hidden', !isShopping);
-      els.bottomBarPantry.classList.toggle('hidden', isShopping);
-      els.bottomBarShopping.classList.toggle('hidden', !isShopping);
+      els.pricesPanel.classList.toggle('hidden', !isPrices);
 
-      els.tabBtnPantry.classList.toggle('active', !isShopping);
-      els.tabBtnPantry.setAttribute('aria-selected', String(!isShopping));
+      els.bottomBarPantry.classList.toggle('hidden', !isPantry);
+      els.bottomBarShopping.classList.toggle('hidden', !isShopping);
+      els.bottomBarPrices.classList.toggle('hidden', !isPrices);
+
+      els.tabBtnPantry.classList.toggle('active', isPantry);
+      els.tabBtnPantry.setAttribute('aria-selected', String(isPantry));
       els.tabBtnShopping.classList.toggle('active', isShopping);
       els.tabBtnShopping.setAttribute('aria-selected', String(isShopping));
+      els.tabBtnPrices.classList.toggle('active', isPrices);
+      els.tabBtnPrices.setAttribute('aria-selected', String(isPrices));
 
-      els.btnHeaderManual.textContent = isShopping ? '+ Lista' : '+ Manual';
+      els.btnHeaderManual.textContent = isShopping ? '+ Lista' : (isPrices ? '+ Precio' : '+ Manual');
+
       if (isShopping) renderShoppingList();
+      else if (isPrices) renderPricesCatalog();
       else renderInventory();
     }
 
-    async function addShoppingItem(payload) {
+    /**
+     * Calcula en tiempo real el supermercado y precio efectivos de un artículo de /listaCompra.
+     * Si el artículo no tiene override manual, sugiere dinámicamente el más barato en /historialPrecios.
+     */
+    function getEffectiveShoppingPricing(item) {
+      const stats = getPriceStatsForProduct(item.nombre);
+      const cheapest = stats?.cheapest || null;
+
+      const hasExplicitStore = Boolean(item.supermercado);
+      const hasExplicitPrice = item.precioEstimado !== null;
+
+      const effectiveStore = hasExplicitStore
+        ? item.supermercado
+        : (cheapest?.supermercado || '');
+
+      let effectivePrice = null;
+      if (hasExplicitPrice) {
+        effectivePrice = item.precioEstimado;
+      } else if (hasExplicitStore && stats?.byStore) {
+        const storeMatch = stats.byStore.find((s) => normalizeText(s.supermercado) === normalizeText(item.supermercado));
+        effectivePrice = storeMatch?.lastPrice ?? cheapest?.lastPrice ?? null;
+      } else if (cheapest) {
+        effectivePrice = cheapest.lastPrice;
+      }
+
+      return {
+        stats,
+        cheapest,
+        effectiveStore,
+        effectivePrice,
+        isStoreSuggested: !hasExplicitStore && Boolean(effectiveStore),
+        isPriceSuggested: !hasExplicitPrice && effectivePrice !== null
+      };
+    }
+
+    /**
+     * Inserta un artículo en /listaCompra manteniendo desacoplamiento puro:
+     * NO fija supermercado ni precioEstimado a menos que el usuario los indique explícitamente.
+     */
+    async function addShoppingItem(payload, priceOrigin = 'compra') {
       if (!state.fb) throw new Error('Firebase no inicializado.');
       const { db, mods } = state.fb;
       const nombre = String(payload.nombre || '').trim().replace(/\s+/g, ' ');
       if (!nombre) return null;
 
       const cantidad = Math.max(1, Math.round(Number(payload.cantidad) || 1));
-      const stats = getPriceStatsForProduct(nombre);
-
-      // Si no se indicó supermercado/precio, proponer automáticamente el más barato registrado
-      const supermercado = cleanStoreName(payload.supermercado) || stats?.cheapest?.supermercado || '';
-      const precioEstimado = parsePriceValue(payload.precioEstimado ?? payload.precio)
-        ?? (supermercado && stats?.byStore?.find((s) => normalizeText(s.supermercado) === normalizeText(supermercado))?.lastPrice)
-        ?? stats?.cheapest?.lastPrice
-        ?? null;
+      const supermercado = cleanStoreName(payload.supermercado); // vacío por defecto (override opcional)
+      const precioEstimado = parsePriceValue(payload.precioEstimado ?? payload.precio); // null por defecto
 
       // Inferir categoría si ya existía en despensa
       let categoria = payload.categoria ? sanitizeCategory(payload.categoria) : null;
@@ -3381,7 +3755,7 @@
       const notas = String(payload.notas || '').trim();
       const nowIso = new Date().toISOString();
 
-      // Si ya existe pendiente en la lista con el mismo nombre y supermercado, sumar unidades
+      // Si ya existe pendiente en la lista con el mismo nombre y mismo override de súper, sumar unidades
       const existing = getShoppingArray().find(
         (it) => !it.comprado && normalizeText(it.nombre) === normalizeText(nombre) && normalizeText(it.supermercado) === normalizeText(supermercado)
       );
@@ -3397,7 +3771,8 @@
           creadoEn: existing.creadoEn || nowIso,
           actualizadoEn: nowIso
         };
-        if (precioEstimado !== null) updated.precioEstimado = precioEstimado;
+        const finalPrice = precioEstimado !== null ? precioEstimado : existing.precioEstimado;
+        if (finalPrice !== null) updated.precioEstimado = finalPrice;
         await mods.set(mods.ref(db, `listaCompra/${existing.id}`), updated);
       } else {
         const newRef = mods.push(mods.ref(db, 'listaCompra'));
@@ -3415,11 +3790,9 @@
         await mods.set(newRef, record);
       }
 
-      // Si el usuario introdujo explícitamente precio + súper, guardar en el historial de precios
-      const explicitPrice = parsePriceValue(payload.precioEstimado ?? payload.precio);
-      const explicitStore = cleanStoreName(payload.supermercado);
-      if (explicitPrice !== null && explicitStore) {
-        await recordPriceEntry({ nombre, supermercado: explicitStore, precio: explicitPrice, origen: 'compra' }).catch(() => {});
+      // Solo si se indicaron explícitamente supermercado + precio, alimentar /historialPrecios
+      if (precioEstimado !== null && supermercado) {
+        await recordPriceEntry({ nombre, supermercado, precio: precioEstimado, origen: priceOrigin }).catch(() => {});
       }
       return true;
     }
@@ -3560,8 +3933,9 @@
       let noStoreCount = 0;
 
       for (const it of allItems) {
-        if (it.supermercado) {
-          storeCounts.set(it.supermercado, (storeCounts.get(it.supermercado) || 0) + 1);
+        const { effectiveStore } = getEffectiveShoppingPricing(it);
+        if (effectiveStore) {
+          storeCounts.set(effectiveStore, (storeCounts.get(effectiveStore) || 0) + 1);
         } else {
           noStoreCount += 1;
         }
@@ -3603,8 +3977,7 @@
     }
 
     function renderShoppingCard(item) {
-      const stats = getPriceStatsForProduct(item.nombre);
-      const cheapest = stats?.cheapest || null;
+      const { stats, cheapest, isStoreSuggested, isPriceSuggested } = getEffectiveShoppingPricing(item);
       const storeCount = stats?.byStore?.length || 0;
 
       const storeHtml = item.supermercado
@@ -3619,13 +3992,21 @@
         ? `<span class="date-label">· ${escapeHtml(item.notas)}</span>`
         : '';
 
-      let cheapestBtnHtml = '';
+      // Badge reactivo no intrusivo calculado al vuelo desde /historialPrecios
+      let priceBadgeHtml = '';
       if (cheapest) {
-        const multiHint = storeCount > 1 ? ` (entre ${storeCount} súpers)` : '';
-        cheapestBtnHtml = `
-          <button type="button" class="cheapest-btn" data-shop-action="prices" aria-label="Ver comparativa de precios de ${escapeHtml(item.nombre)}">
-            🏆 Más barato: ${escapeHtml(formatPriceES(cheapest.lastPrice))} en ${escapeHtml(cheapest.supermercado)}${multiHint}
-          </button>`;
+        const multiHint = storeCount > 1 ? ` (de ${storeCount} súpers)` : '';
+        if (isStoreSuggested && isPriceSuggested) {
+          priceBadgeHtml = `
+            <button type="button" class="suggested-btn" data-shop-action="prices" aria-label="Ver comparativa de precios de ${escapeHtml(item.nombre)}">
+              💡 Sugerido: ${escapeHtml(formatPriceES(cheapest.lastPrice))} en ${escapeHtml(cheapest.supermercado)}${multiHint}
+            </button>`;
+        } else {
+          priceBadgeHtml = `
+            <button type="button" class="cheapest-btn" data-shop-action="prices" aria-label="Ver comparativa de precios de ${escapeHtml(item.nombre)}">
+              🏆 Más barato: ${escapeHtml(formatPriceES(cheapest.lastPrice))} en ${escapeHtml(cheapest.supermercado)}${multiHint}
+            </button>`;
+        }
       }
 
       const card = document.createElement('article');
@@ -3646,7 +4027,7 @@
               ${notesHtml}
             </span>
           </button>
-          ${cheapestBtnHtml ? `<div style="padding-left:2px;">${cheapestBtnHtml}</div>` : ''}
+          ${priceBadgeHtml ? `<div style="padding-left:2px;">${priceBadgeHtml}</div>` : ''}
         </div>
         <div class="shop-card-right">
           <div class="qty-stepper" aria-label="Cantidad de ${escapeHtml(item.nombre)}">
@@ -3670,21 +4051,26 @@
 
       renderShoppingStoreFilters(allItems);
 
-      // Aplicar filtro por supermercado
+      // Aplicar filtro por supermercado (incluyendo asignado y sugerido dinámicamente)
       const filtered = allItems.filter((it) => {
+        const { effectiveStore } = getEffectiveShoppingPricing(it);
         if (state.shoppingStoreFilter === 'all') return true;
-        if (state.shoppingStoreFilter === '__none__') return !it.supermercado;
-        return it.supermercado === state.shoppingStoreFilter;
+        if (state.shoppingStoreFilter === '__none__') return !effectiveStore;
+        return effectiveStore === state.shoppingStoreFilter;
       });
 
       const pending = filtered
         .filter((it) => !it.comprado)
-        .sort((a, b) => a.supermercado.localeCompare(b.supermercado, 'es') || a.nombre.localeCompare(b.nombre, 'es'));
+        .sort((a, b) => {
+          const sa = getEffectiveShoppingPricing(a).effectiveStore;
+          const sb = getEffectiveShoppingPricing(b).effectiveStore;
+          return sa.localeCompare(sb, 'es') || a.nombre.localeCompare(b.nombre, 'es');
+        });
       const checked = filtered
         .filter((it) => it.comprado)
         .sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
 
-      // Resumen estimado
+      // Resumen estimado (incluyendo precios sugeridos desde /historialPrecios)
       const hasHistory = Object.keys(state.priceHistory).length > 0;
       els.shoppingSummaryCard.classList.toggle('hidden', allItems.length === 0 && !hasHistory);
       els.shoppingPendingSummary.innerHTML = `<strong>${pending.length}</strong> por coger · <strong>${checked.length}</strong> cogidos`;
@@ -3692,8 +4078,9 @@
       let estTotal = 0;
       let pricedItems = 0;
       for (const it of filtered) {
-        if (it.precioEstimado !== null) {
-          estTotal += it.precioEstimado * it.cantidad;
+        const { effectivePrice } = getEffectiveShoppingPricing(it);
+        if (effectivePrice !== null) {
+          estTotal += effectivePrice * it.cantidad;
           pricedItems += 1;
         }
       }
@@ -3761,6 +4148,166 @@
       els.shoppingList.innerHTML = '';
       els.shoppingList.appendChild(frag);
       $('btn-clear-checked-inline')?.addEventListener('click', () => clearCheckedShoppingItems());
+    }
+
+    /* ---------------------------------------------------------
+       9D. PESTAÑA DEDICADA 🏷️ PRECIOS (/historialPrecios)
+       --------------------------------------------------------- */
+    function getAllPriceCatalogGroups() {
+      return Object.keys(state.priceHistory)
+        .map((key) => {
+          const first = Object.values(state.priceHistory[key] || {})[0];
+          return getPriceStatsForProduct(first?.nombre || key.replace(/_/g, ' '));
+        })
+        .filter(Boolean)
+        .sort((a, b) => a.displayName.localeCompare(b.displayName, 'es'));
+    }
+
+    function renderPricesStoreFilters(allGroups) {
+      const storeCounts = new Map();
+      for (const g of allGroups) {
+        for (const st of g.byStore) {
+          storeCounts.set(st.supermercado, (storeCounts.get(st.supermercado) || 0) + 1);
+        }
+      }
+
+      if (state.pricesStoreFilter !== 'all' && !storeCounts.has(state.pricesStoreFilter)) {
+        state.pricesStoreFilter = 'all';
+      }
+
+      if (allGroups.length === 0) {
+        els.pricesStoreFilters.innerHTML = '';
+        return;
+      }
+
+      const pills = [{ key: 'all', label: 'Todos', count: allGroups.length }];
+      for (const [store, count] of Array.from(storeCounts.entries()).sort((a, b) => a[0].localeCompare(b[0], 'es'))) {
+        pills.push({ key: store, label: `🏪 ${store}`, count });
+      }
+
+      els.pricesStoreFilters.innerHTML = pills.map((p) => {
+        const active = state.pricesStoreFilter === p.key;
+        return `<button type="button" class="pill-btn ${active ? 'active' : ''}" data-prices-store-filter="${escapeHtml(p.key)}" role="tab" aria-selected="${active}">
+          ${escapeHtml(p.label)} <span class="pill-count">${p.count}</span>
+        </button>`;
+      }).join('');
+    }
+
+    function renderPricesCatalog() {
+      const allGroups = getAllPriceCatalogGroups();
+      els.tabCountPrices.textContent = allGroups.length;
+      renderPricesStoreFilters(allGroups);
+
+      if (!state.pricesLoaded) {
+        els.pricesCatalogList.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-state-icon">⏳</div>
+            <h3>Cargando catálogo de precios…</h3>
+            <p>Sincronizando histórico en tiempo real con Firebase.</p>
+          </div>`;
+        return;
+      }
+
+      if (allGroups.length === 0) {
+        els.pricesCatalogList.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-state-icon">🏷️</div>
+            <h3>Tu catálogo de precios está vacío</h3>
+            <p>Escanea una captura web de un supermercado, un folleto o añade tu primer precio manualmente para comparar dónde sale más barato.</p>
+            <button type="button" class="btn-primary" id="empty-prices-add-btn">+ Registrar primer precio</button>
+          </div>`;
+        $('empty-prices-add-btn')?.addEventListener('click', () => openNewPriceModal());
+        return;
+      }
+
+      const normQuery = normalizeText(state.pricesSearchQuery);
+      const filtered = allGroups.filter((g) => {
+        if (state.pricesStoreFilter !== 'all') {
+          const hasStore = g.byStore.some((s) => s.supermercado === state.pricesStoreFilter);
+          if (!hasStore) return false;
+        }
+        if (normQuery && !normalizeText(g.displayName).includes(normQuery)) return false;
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        els.pricesCatalogList.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-state-icon">🔍</div>
+            <h3>Sin coincidencias</h3>
+            <p>No hay productos registrados que coincidan con la búsqueda o el supermercado elegido.</p>
+            <button type="button" class="btn-secondary" id="empty-prices-reset">Mostrar todos</button>
+          </div>`;
+        $('empty-prices-reset')?.addEventListener('click', () => {
+          state.pricesSearchQuery = '';
+          state.pricesStoreFilter = 'all';
+          els.pricesSearchInput.value = '';
+          els.pricesSearchClear.classList.add('hidden');
+          renderPricesCatalog();
+        });
+        return;
+      }
+
+      const frag = document.createDocumentFragment();
+      for (const g of filtered) {
+        const cheapest = g.byStore[0];
+        const mostExpensive = g.byStore[g.byStore.length - 1];
+        let savingsHtml = '';
+
+        if (g.byStore.length >= 2 && mostExpensive.lastPrice > cheapest.lastPrice) {
+          const saveEur = mostExpensive.lastPrice - cheapest.lastPrice;
+          const savePct = Math.round((saveEur / mostExpensive.lastPrice) * 100);
+          savingsHtml = `<div class="price-savings-badge">🏆 Ahorras ${escapeHtml(formatPriceES(saveEur))} (−${savePct}%) en ${escapeHtml(cheapest.supermercado)}</div>`;
+        }
+
+        const storesGridHtml = g.byStore.map((st, idx) => {
+          const isBest = idx === 0;
+          const diff = st.lastPrice - cheapest.lastPrice;
+          const pct = cheapest.lastPrice > 0 ? Math.round((diff / cheapest.lastPrice) * 100) : 0;
+          const metaLine = isBest
+            ? `🏆 Más barato · ${formatDateES(st.lastDate)}`
+            : `+${formatPriceES(diff)} (+${pct}%) · ${formatDateES(st.lastDate)}`;
+
+          return `
+            <div class="price-store-pill ${isBest ? 'best' : ''}">
+              <span class="st-name">${escapeHtml(st.supermercado)}</span>
+              <span class="st-price">${escapeHtml(formatPriceES(st.lastPrice))}</span>
+              <span class="st-meta">${escapeHtml(metaLine)}</span>
+            </div>`;
+        }).join('');
+
+        const card = document.createElement('article');
+        card.className = 'price-catalog-card';
+        card.dataset.productName = g.displayName;
+        card.innerHTML = `
+          <div class="price-catalog-head">
+            <div style="min-width:0;">
+              <div class="price-catalog-title">${escapeHtml(g.displayName)}</div>
+              ${savingsHtml}
+            </div>
+            <div style="display:flex; gap:6px; flex-shrink:0;">
+              <button type="button" class="btn-icon" data-price-card-action="to-shopping" title="Añadir a lista de compra" aria-label="Añadir ${escapeHtml(g.displayName)} a la lista de compra">🛒</button>
+              <button type="button" class="btn-icon" data-price-card-action="detail" title="Ver historial y editar" aria-label="Ver historial de ${escapeHtml(g.displayName)}">📊</button>
+            </div>
+          </div>
+          <div class="price-compare-grid">
+            ${storesGridHtml}
+          </div>
+        `;
+        frag.appendChild(card);
+      }
+
+      els.pricesCatalogList.innerHTML = '';
+      els.pricesCatalogList.appendChild(frag);
+    }
+
+    function openNewPriceModal(prefillName = '') {
+      els.npNombre.value = prefillName || '';
+      els.npSupermercado.value = '';
+      els.npPrecio.value = '';
+      els.npFecha.value = todayISO();
+      openModal('new-price-modal');
+      setTimeout(() => els.npNombre.focus(), 120);
     }
 
     /* ---------------------------------------------------------
@@ -3930,7 +4477,13 @@
         `;
       }).join('');
 
-      const originLabel = { compra: 'Compra', stock: 'Stock', ticket: 'Ticket IA' };
+      const originLabel = {
+        compra: 'Compra',
+        stock: 'Stock',
+        ticket: 'Ticket IA',
+        catalogo_ia: 'Catálogo IA',
+        manual: 'Manual'
+      };
       const historyRowsHtml = stats.entries.slice(0, 20).map((e) => `
         <div class="price-history-row">
           <div>
@@ -4266,9 +4819,224 @@
       const cleaned = rawText.replace(/^```json\s*/i, '').replace(/^```\s*/i, '').replace(/\s*```$/i, '').trim();
       try {
         const parsed = JSON.parse(cleaned);
+        if (responseSchema?.type === 'OBJECT') {
+          return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : { productos: Array.isArray(parsed) ? parsed : [] };
+        }
         return Array.isArray(parsed) ? parsed : [parsed];
       } catch {
         throw new Error('La respuesta de la IA no tenía un formato JSON válido. Inténtalo con una foto más nítida.');
+      }
+    }
+
+    /* ---------------------------------------------------------
+       12B. CAPTURA IA MULTIMODAL (MODO 'shopping' | 'prices')
+       Folletos, capturas web de supermercados, tickets o listas
+       --------------------------------------------------------- */
+    async function handlePhotoShoppingOrPrices(file, targetMode = 'prices') {
+      if (!file) return;
+      const mode = targetMode === 'shopping' ? 'shopping' : 'prices';
+      state.aiAbortController = new AbortController();
+
+      try {
+        showLoading('Optimizando captura…', 'Redimensionando imagen en el dispositivo');
+        const { base64, previewDataUrl } = await compressImageToBase64(file);
+
+        showLoading(
+          mode === 'prices' ? 'Extrayendo precios con Gemini IA…' : 'Analizando lista con Gemini IA…',
+          mode === 'prices'
+            ? 'Leyendo supermercado, productos y precios unitarios'
+            : 'Detectando productos, cantidades y precios si aparecen'
+        );
+
+        const prompt = mode === 'prices'
+          ? [
+              'Eres un experto en OCR comercial de supermercados en España (Mercadona, Carrefour, Lidl, Alcampo, Dia, Aldi, Consum, Eroski, Ahorramas, Hipercor).',
+              'Analiza la imagen proporcionada: puede ser una captura de pantalla de la web/app de un supermercado, un folleto promocional, catálogo o etiquetas de lineal.',
+              'Devuelve EXCLUSIVAMENTE un objeto JSON con:',
+              '{ "supermercadoDetectado": "Nombre del supermercado si aparece logo/cabecera o vacío", "productos": [ { "nombre": "...", "cantidad": 1, "precio": 1.25, "categoria": "..." } ] }',
+              'Reglas estrictas de OCR comercial:',
+              '1. Detecta el logotipo, URL o cabecera del supermercado en "supermercadoDetectado" (normalizado, ej. "Mercadona", "Lidl", "Carrefour"). Si no aparece, devuelve "".',
+              '2. Extrae el precio real de venta del envase/producto en euros (número decimal). IGNORA siempre los precios secundarios por kilo/litro/unidad (€/kg, €/L, €/ud) cuando coexistan con el precio principal del envase.',
+              '3. Normaliza cada nombre en español limpio y legible (ej. "ACEITE OLIVA VIRGEN EXT 1L" -> "Aceite de oliva virgen extra 1L").',
+              `4. La categoría DEBE ser exactamente una de: ${CATEGORIES.join(', ')}.`,
+              '5. cantidad debe ser 1 (entero positivo) salvo que sea un pack indivisible cuyo precio corresponda a varias unidades explícitas.',
+              '6. Si un producto no tiene precio legible, pon precio: 0. Si no hay productos alimentarios, devuelve productos: [].'
+            ].join('\n')
+          : [
+              'Eres un asistente doméstico experto en compras de supermercado en España.',
+              'Analiza la imagen proporcionada: puede ser una lista de compra escrita a mano o en papel, una foto de nevera/despensa, un folleto promocional o una captura web de un supermercado.',
+              'Devuelve EXCLUSIVAMENTE un objeto JSON con:',
+              '{ "supermercadoDetectado": "Nombre del supermercado si aparece o vacío", "productos": [ { "nombre": "...", "cantidad": 1, "precio": 0, "categoria": "..." } ] }',
+              'Reglas estrictas:',
+              '1. Extrae TODOS los productos a comprar con su nombre limpio en español y cantidad (entero >= 1).',
+              '2. Si la imagen es un folleto, web o ticket con precios, extrae el precio unitario de venta en euros (ignorando precios por €/kg o €/L) y el nombre del supermercado en "supermercadoDetectado". Si es una lista manuscrita sin precios, devuelve precio: 0 y supermercadoDetectado: "".',
+              `3. La categoría DEBE ser exactamente una de: ${CATEGORIES.join(', ')}.`,
+              '4. Si no detectas ningún producto, devuelve productos: [].'
+            ].join('\n');
+
+        const schema = {
+          type: 'OBJECT',
+          properties: {
+            supermercadoDetectado: { type: 'STRING' },
+            productos: {
+              type: 'ARRAY',
+              items: {
+                type: 'OBJECT',
+                properties: {
+                  nombre: { type: 'STRING' },
+                  cantidad: { type: 'INTEGER' },
+                  precio: { type: 'NUMBER' },
+                  categoria: { type: 'STRING', enum: CATEGORIES }
+                },
+                required: ['nombre', 'cantidad', 'precio', 'categoria']
+              }
+            }
+          },
+          required: ['supermercadoDetectado', 'productos']
+        };
+
+        const result = await callGeminiVision({
+          base64Jpeg: base64,
+          prompt,
+          responseSchema: schema,
+          signal: state.aiAbortController.signal
+        });
+
+        hideLoading();
+
+        const detectedStore = cleanStoreName(result?.supermercadoDetectado);
+        const rawList = Array.isArray(result?.productos) ? result.productos : [];
+
+        const normalized = rawList
+          .filter((it) => it && String(it.nombre || '').trim())
+          .map((it) => ({
+            nombre: String(it.nombre).trim(),
+            cantidad: Math.max(1, Math.round(Number(it.cantidad) || 1)),
+            precio: parsePriceValue(it.precio),
+            supermercado: detectedStore,
+            categoria: sanitizeCategory(it.categoria)
+          }));
+
+        if (normalized.length === 0) {
+          showToast('No se detectaron productos en la imagen. Prueba con una captura más nítida.', { duration: 4500 });
+          return;
+        }
+
+        state.aiCatalogMode = mode;
+        state.aiCatalogDraft = normalized;
+        els.aiCatalogPreviewImg.src = previewDataUrl;
+        els.aiCatalogGlobalStore.value = detectedStore;
+
+        if (mode === 'prices') {
+          els.aiCatalogTitle.textContent = 'Revisar precios detectados';
+          els.aiCatalogSubtitle.textContent = 'Se guardarán solo en tu catálogo de Precios (sin modificar despensa ni lista).';
+          els.btnAiCatalogConfirm.textContent = 'Guardar en catálogo de Precios';
+        } else {
+          els.aiCatalogTitle.textContent = 'Revisar lista de compra IA';
+          els.aiCatalogSubtitle.textContent = 'Se añadirán a tu Lista de compra (y los precios válidos al histórico).';
+          els.btnAiCatalogConfirm.textContent = 'Añadir a la lista de compra';
+        }
+
+        renderAiCatalogReviewList();
+        openModal('ai-catalog-modal');
+      } catch (err) {
+        hideLoading();
+        if (err?.name === 'AbortError') {
+          showToast('Análisis cancelado');
+          return;
+        }
+        showToast(err.message || 'Error al analizar la imagen.', { type: 'error', duration: 5500 });
+      } finally {
+        state.aiAbortController = null;
+      }
+    }
+
+    function renderAiCatalogReviewList() {
+      const mode = state.aiCatalogMode;
+      const count = state.aiCatalogDraft.length;
+      els.aiCatalogSummary.textContent = count === 1
+        ? '1 producto detectado'
+        : `${count} productos detectados`;
+
+      els.btnAiCatalogConfirm.disabled = count === 0;
+
+      if (count === 0) {
+        els.aiCatalogList.innerHTML = `
+          <div class="empty-state" style="padding: 24px 14px; margin-bottom: 12px;">
+            <p style="margin:0;">Has quitado todas las líneas. Añade una manualmente o descarta este diálogo.</p>
+          </div>`;
+        return;
+      }
+
+      const frag = document.createDocumentFragment();
+      state.aiCatalogDraft.forEach((item, idx) => {
+        const card = document.createElement('div');
+        card.className = 'ai-item-card';
+        card.dataset.index = idx;
+
+        const catOptions = CATEGORIES.map(
+          (c) => `<option value="${escapeHtml(c)}" ${c === item.categoria ? 'selected' : ''}>${escapeHtml(c)}</option>`
+        ).join('');
+
+        // En modo shopping, si la foto no traía precio/súper, mostrar sugerencia reactiva del historial
+        let suggestionNote = '';
+        if (mode === 'shopping' && item.precio === null && !item.supermercado) {
+          const stats = getPriceStatsForProduct(item.nombre);
+          if (stats?.cheapest) {
+            suggestionNote = `<div style="margin-top:6px; font-size:0.78rem; color:var(--primary-text); font-weight:600;">💡 En tu histórico: ${escapeHtml(formatPriceES(stats.cheapest.lastPrice))} en ${escapeHtml(stats.cheapest.supermercado)}</div>`;
+          }
+        }
+
+        const qtyBlock = mode === 'shopping'
+          ? `
+          <div class="ai-item-qty-row">
+            <span class="mini-label">Unidades</span>
+            <div class="qty-stepper">
+              <button type="button" class="qty-btn aicat-qty-minus" aria-label="Restar unidad">−</button>
+              <span class="qty-value aicat-qty-val">${item.cantidad}</span>
+              <button type="button" class="qty-btn aicat-qty-plus" aria-label="Sumar unidad">+</button>
+            </div>
+          </div>`
+          : '';
+
+        card.innerHTML = `
+          <div class="ai-item-top">
+            <input type="text" class="aicat-field-nombre" value="${escapeHtml(item.nombre)}" placeholder="Nombre del producto" aria-label="Nombre del producto">
+            <button type="button" class="btn-icon aicat-remove-row" aria-label="Quitar esta línea" title="Quitar línea" style="color: var(--expired-text);">🗑️</button>
+          </div>
+          <div class="ai-item-grid">
+            <div>
+              <label style="display:block; font-size:0.76rem; color:var(--text-muted); margin-bottom:4px;">Supermercado</label>
+              <input type="text" list="supermarket-suggestions" class="aicat-field-supermercado" value="${escapeHtml(item.supermercado || '')}" placeholder="Ej. Lidl, Mercadona..." aria-label="Supermercado">
+            </div>
+            <div>
+              <label style="display:block; font-size:0.76rem; color:var(--text-muted); margin-bottom:4px;">Precio €/ud</label>
+              <input type="number" min="0" step="0.01" inputmode="decimal" class="aicat-field-precio" value="${item.precio !== null && item.precio !== undefined ? Number(item.precio).toFixed(2) : ''}" placeholder="0.00" aria-label="Precio unitario">
+            </div>
+          </div>
+          ${mode === 'shopping' ? `
+          <div style="margin-top:8px;">
+            <label style="display:block; font-size:0.76rem; color:var(--text-muted); margin-bottom:4px;">Categoría</label>
+            <select class="aicat-field-categoria" aria-label="Categoría">${catOptions}</select>
+          </div>` : ''}
+          ${qtyBlock}
+          ${suggestionNote}
+        `;
+        frag.appendChild(card);
+      });
+
+      els.aiCatalogList.innerHTML = '';
+      els.aiCatalogList.appendChild(frag);
+    }
+
+    async function handleClipboardImageBlob(blob) {
+      if (!blob) return;
+      if (state.activeTab === 'prices') {
+        await handlePhotoShoppingOrPrices(blob, 'prices');
+      } else if (state.activeTab === 'shopping') {
+        await handlePhotoShoppingOrPrices(blob, 'shopping');
+      } else {
+        await handlePhotoAdd(blob);
       }
     }
 
@@ -4884,6 +5652,7 @@
         state.shoppingList = {};
         state.shoppingLoaded = false;
         state.priceHistory = {};
+        state.pricesLoaded = false;
         populateSetupForm(null);
         showToast('Claves eliminadas de este dispositivo');
       });
@@ -4919,15 +5688,147 @@
         showView('setup');
       });
 
-      // Cabecera principal y pestañas (Despensa / Compra)
+      // Cabecera principal y pestañas (Despensa / Compra / Precios)
       els.btnHeaderManual.addEventListener('click', () => {
         if (state.activeTab === 'shopping') openShoppingModal();
+        else if (state.activeTab === 'prices') openNewPriceModal();
         else openManualModal();
       });
       els.btnBottomManual.addEventListener('click', () => openManualModal());
 
       els.tabBtnPantry.addEventListener('click', () => switchAppTab('pantry'));
       els.tabBtnShopping.addEventListener('click', () => switchAppTab('shopping'));
+      els.tabBtnPrices.addEventListener('click', () => switchAppTab('prices'));
+
+      // Pestaña Precios: buscador, filtros por súper, alta manual y pegar portapapeles
+      els.pricesSearchInput.addEventListener('input', (e) => {
+        state.pricesSearchQuery = e.target.value;
+        els.pricesSearchClear.classList.toggle('hidden', state.pricesSearchQuery.length === 0);
+        renderPricesCatalog();
+      });
+
+      els.pricesSearchClear.addEventListener('click', () => {
+        state.pricesSearchQuery = '';
+        els.pricesSearchInput.value = '';
+        els.pricesSearchClear.classList.add('hidden');
+        els.pricesSearchInput.focus();
+        renderPricesCatalog();
+      });
+
+      els.pricesStoreFilters.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-prices-store-filter]');
+        if (!btn) return;
+        state.pricesStoreFilter = btn.dataset.pricesStoreFilter;
+        renderPricesCatalog();
+      });
+
+      els.pricesCatalogList.addEventListener('click', async (e) => {
+        const actionBtn = e.target.closest('[data-price-card-action]');
+        if (!actionBtn) return;
+        const card = actionBtn.closest('.price-catalog-card');
+        const productName = card?.dataset.productName;
+        if (!productName) return;
+
+        const action = actionBtn.dataset.priceCardAction;
+        if (action === 'detail') {
+          openPriceHistoryModal({ mode: 'product', productName });
+        } else if (action === 'to-shopping') {
+          try {
+            await addShoppingItem({ nombre: productName, cantidad: 1 });
+            showToast(`Añadido a la compra: ${productName}`);
+          } catch (err) {
+            showToast('Error al añadir a la lista: ' + err.message, { type: 'error' });
+          }
+        }
+      });
+
+      els.btnPricesNewManual.addEventListener('click', () => openNewPriceModal());
+
+      els.newPriceForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const nombre = els.npNombre.value.trim();
+        const supermercado = cleanStoreName(els.npSupermercado.value);
+        const precio = parsePriceValue(els.npPrecio.value);
+        const fecha = els.npFecha.value || todayISO();
+
+        if (!nombre) {
+          els.npNombre.focus();
+          showToast('Escribe el nombre del producto', { type: 'error' });
+          return;
+        }
+        if (!supermercado) {
+          els.npSupermercado.focus();
+          showToast('Indica el supermercado', { type: 'error' });
+          return;
+        }
+        if (precio === null) {
+          els.npPrecio.focus();
+          showToast('Introduce un precio válido mayor que 0', { type: 'error' });
+          return;
+        }
+
+        els.npSaveBtn.disabled = true;
+        try {
+          const inserted = await recordPriceEntry({
+            nombre,
+            supermercado,
+            precio,
+            fecha,
+            origen: 'manual'
+          });
+          closeModal('new-price-modal');
+          showToast(
+            inserted
+              ? `Precio guardado: ${nombre} · ${formatPriceES(precio)} (${supermercado})`
+              : 'Ese mismo precio ya estaba registrado hoy en ese supermercado'
+          );
+        } catch (err) {
+          showToast('Error al guardar precio: ' + err.message, { type: 'error' });
+        } finally {
+          els.npSaveBtn.disabled = false;
+        }
+      });
+
+      els.btnPricesPasteClipboard.addEventListener('click', async () => {
+        if (!navigator.clipboard?.read) {
+          showToast('Pulsa Ctrl+V (o pega en la pantalla) para analizar una captura del portapapeles.', { duration: 4200 });
+          return;
+        }
+        try {
+          const items = await navigator.clipboard.read();
+          for (const clipItem of items) {
+            const imgType = clipItem.types.find((t) => t.startsWith('image/'));
+            if (imgType) {
+              const blob = await clipItem.getType(imgType);
+              await handleClipboardImageBlob(blob);
+              return;
+            }
+          }
+          showToast('No hay ninguna imagen en el portapapeles. Haz una captura o copia una imagen primero.', { duration: 4000 });
+        } catch {
+          showToast('Permiso de portapapeles no disponible. Usa Ctrl+V o el botón 📸 Catálogo / Web.', { duration: 4200 });
+        }
+      });
+
+      // Evento global paste (Ctrl+V / Cmd+V) para pegar capturas de webs o folletos directamente
+      document.addEventListener('paste', async (e) => {
+        if (state.activeView !== 'app') return;
+        const anyModalOpen = document.querySelector('.modal-backdrop:not(.hidden)');
+        if (anyModalOpen || !els.loadingOverlay.classList.contains('hidden')) return;
+
+        const clipItems = e.clipboardData?.items;
+        if (!clipItems) return;
+        for (const item of clipItems) {
+          if (item.type && item.type.startsWith('image/')) {
+            const file = item.getAsFile();
+            if (file) {
+              e.preventDefault();
+              await handleClipboardImageBlob(file);
+              return;
+            }
+          }
+        }
+      });
 
       // Lista de compra: añadir rápido, filtros por súper, checklist, modales
       els.shoppingQuickForm.addEventListener('submit', async (e) => {
@@ -4951,7 +5852,7 @@
       });
 
       els.btnShoppingNewDetailed.addEventListener('click', () => openShoppingModal());
-      els.btnShoppingOpenPrices.addEventListener('click', () => openPriceHistoryModal({ mode: 'browser' }));
+      els.btnShoppingOpenPrices.addEventListener('click', () => switchAppTab('prices'));
       els.btnShoppingMoveStock.addEventListener('click', async () => {
         els.btnShoppingMoveStock.disabled = true;
         try {
@@ -5082,7 +5983,7 @@
           return;
         }
         try {
-          await recordPriceEntry({ nombre: productName, supermercado: store, precio: price, origen: 'compra' });
+          await recordPriceEntry({ nombre: productName, supermercado: store, precio: price, origen: 'manual' });
           els.priceAddStore.value = '';
           els.priceAddValue.value = '';
           showToast(`Precio guardado: ${formatPriceES(price)} en ${store}`);
@@ -5216,11 +6117,10 @@
       els.manualToShoppingBtn.addEventListener('click', async () => {
         const nombre = els.manualNombre.value.trim();
         const categoria = els.manualCategoria.value;
-        const supermercado = els.manualSupermercado.value.trim();
-        const precio = parsePriceValue(els.manualPrecio.value);
         if (!nombre) return;
         try {
-          await addShoppingItem({ nombre, cantidad: 1, categoria, supermercado, precioEstimado: precio });
+          // Desacoplado: se añade a /listaCompra sin fijar súper/precio, para sugerir dinámicamente el más barato
+          await addShoppingItem({ nombre, cantidad: 1, categoria });
           closeModal('manual-modal');
           showToast(`Añadido a la lista de compra: ${nombre}`);
         } catch (err) {
@@ -5263,6 +6163,150 @@
       els.inputCameraConsume.addEventListener('change', async (e) => {
         const blob = await captureSafeBlobFromInput(e.target);
         if (blob) handlePhotoConsume(blob);
+      });
+
+      // Captura IA multimodal desde 🛒 Compra y 🏷️ Precios (cámara, galería o capturas web)
+      els.inputPhotoShopping.addEventListener('change', async (e) => {
+        const blob = await captureSafeBlobFromInput(e.target);
+        if (blob) handlePhotoShoppingOrPrices(blob, 'shopping');
+      });
+
+      els.inputPhotoPrices.addEventListener('change', async (e) => {
+        const blob = await captureSafeBlobFromInput(e.target);
+        if (blob) handlePhotoShoppingOrPrices(blob, 'prices');
+      });
+
+      // Modal Revisión IA Multimodal (#ai-catalog-modal): selector global + edición de filas + guardado
+      els.btnAiApplyGlobalStore.addEventListener('click', () => {
+        const store = cleanStoreName(els.aiCatalogGlobalStore.value);
+        if (!store) {
+          els.aiCatalogGlobalStore.focus();
+          showToast('Escribe primero el nombre del supermercado', { type: 'error' });
+          return;
+        }
+        for (const item of state.aiCatalogDraft) {
+          item.supermercado = store;
+        }
+        renderAiCatalogReviewList();
+        showToast(`Supermercado "${store}" aplicado a todas las filas`);
+      });
+
+      const syncAiCatalogField = (e) => {
+        const card = e.target.closest('.ai-item-card');
+        if (!card) return;
+        const idx = Number(card.dataset.index);
+        const item = state.aiCatalogDraft[idx];
+        if (!item) return;
+
+        if (e.target.classList.contains('aicat-field-nombre')) item.nombre = e.target.value;
+        else if (e.target.classList.contains('aicat-field-supermercado')) item.supermercado = e.target.value;
+        else if (e.target.classList.contains('aicat-field-precio')) item.precio = parsePriceValue(e.target.value);
+        else if (e.target.classList.contains('aicat-field-categoria')) item.categoria = e.target.value;
+      };
+      els.aiCatalogList.addEventListener('input', syncAiCatalogField);
+      els.aiCatalogList.addEventListener('change', syncAiCatalogField);
+
+      els.aiCatalogList.addEventListener('click', (e) => {
+        const card = e.target.closest('.ai-item-card');
+        if (!card) return;
+        const idx = Number(card.dataset.index);
+        const item = state.aiCatalogDraft[idx];
+        if (!item) return;
+
+        if (e.target.closest('.aicat-remove-row')) {
+          state.aiCatalogDraft.splice(idx, 1);
+          renderAiCatalogReviewList();
+        } else if (e.target.closest('.aicat-qty-minus')) {
+          item.cantidad = Math.max(1, item.cantidad - 1);
+          card.querySelector('.aicat-qty-val').textContent = item.cantidad;
+        } else if (e.target.closest('.aicat-qty-plus')) {
+          item.cantidad += 1;
+          card.querySelector('.aicat-qty-val').textContent = item.cantidad;
+        }
+      });
+
+      els.btnAiCatalogAddRow.addEventListener('click', () => {
+        state.aiCatalogDraft.push({
+          nombre: '',
+          cantidad: 1,
+          precio: null,
+          supermercado: cleanStoreName(els.aiCatalogGlobalStore.value),
+          categoria: 'Despensa/Secos'
+        });
+        renderAiCatalogReviewList();
+        const inputs = els.aiCatalogList.querySelectorAll('.aicat-field-nombre');
+        inputs[inputs.length - 1]?.focus();
+      });
+
+      els.btnAiCatalogConfirm.addEventListener('click', async () => {
+        const mode = state.aiCatalogMode;
+        const globalStore = cleanStoreName(els.aiCatalogGlobalStore.value);
+        const valid = state.aiCatalogDraft
+          .map((it) => ({
+            ...it,
+            nombre: String(it.nombre || '').trim(),
+            supermercado: cleanStoreName(it.supermercado) || globalStore,
+            precio: parsePriceValue(it.precio)
+          }))
+          .filter((it) => it.nombre.length > 0);
+
+        if (valid.length === 0) {
+          showToast('Añade al menos un nombre de producto válido.', { type: 'error' });
+          return;
+        }
+
+        els.btnAiCatalogConfirm.disabled = true;
+        try {
+          if (mode === 'prices') {
+            // Modo Precios: inserta EXCLUSIVAMENTE en /historialPrecios (sin tocar despensa ni lista)
+            const withPriceAndStore = valid.filter((it) => it.supermercado && it.precio !== null);
+            if (withPriceAndStore.length === 0) {
+              showToast('Indica supermercado (arriba) y al menos un precio > 0 para guardar en el catálogo.', { type: 'error', duration: 4500 });
+              return;
+            }
+            let savedNew = 0;
+            for (const it of withPriceAndStore) {
+              const added = await recordPriceEntry({
+                nombre: it.nombre,
+                supermercado: it.supermercado,
+                precio: it.precio,
+                origen: 'catalogo_ia'
+              });
+              if (added) savedNew += 1;
+            }
+            closeModal('ai-catalog-modal');
+            showToast(
+              savedNew > 0
+                ? `${savedNew} ${savedNew === 1 ? 'precio guardado' : 'precios guardados'} en el catálogo`
+                : 'Esos precios ya estaban registrados hoy (sin duplicados)'
+            );
+          } else {
+            // Modo Compra: inserta en /listaCompra y guarda en /historialPrecios si trae precio + súper
+            let pricesSaved = 0;
+            for (const it of valid) {
+              const hasPriceAndStore = Boolean(it.supermercado && it.precio !== null);
+              await addShoppingItem(
+                {
+                  nombre: it.nombre,
+                  cantidad: it.cantidad,
+                  categoria: it.categoria,
+                  // Si la foto incluía súper+precio, los guarda en historialPrecios y opcionalmente como override
+                  supermercado: it.supermercado,
+                  precioEstimado: it.precio
+                },
+                'catalogo_ia'
+              );
+              if (hasPriceAndStore) pricesSaved += 1;
+            }
+            closeModal('ai-catalog-modal');
+            const extra = pricesSaved > 0 ? ` y ${pricesSaved} precios en histórico` : '';
+            showToast(`${valid.length} ${valid.length === 1 ? 'artículo añadido' : 'artículos añadidos'} a la compra${extra}`);
+          }
+        } catch (err) {
+          showToast('Error al guardar: ' + err.message, { type: 'error' });
+        } finally {
+          els.btnAiCatalogConfirm.disabled = false;
+        }
       });
 
       // Accesibilidad de teclado para labels de cámara
