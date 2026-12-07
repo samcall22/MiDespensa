@@ -1248,6 +1248,283 @@
       from { opacity: 0; transform: translateY(16px); }
       to { opacity: 1; transform: translateY(0); }
     }
+
+    /* =========================================================
+       PESTAÑAS PRINCIPALES (Despensa / Lista de compra)
+       ========================================================= */
+    .app-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-top: 10px;
+      padding: 4px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+
+    .app-tab-btn {
+      min-height: 44px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      padding: 0 10px;
+      gap: 6px;
+    }
+
+    .app-tab-btn.active {
+      background: var(--surface);
+      color: var(--primary-text);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tab-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 22px;
+      height: 22px;
+      padding: 0 6px;
+      border-radius: var(--radius-pill);
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: var(--border);
+      color: var(--text-secondary);
+    }
+
+    .app-tab-btn.active .tab-badge {
+      background: var(--primary-soft);
+      color: var(--primary-text);
+    }
+
+    /* =========================================================
+       LISTA DE COMPRA & COMPARATIVA DE PRECIOS
+       ========================================================= */
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 10px;
+    }
+
+    .shopping-quick-add {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .shopping-quick-add input {
+      flex: 1;
+      border-radius: var(--radius-pill);
+      background: var(--surface);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .shopping-summary-card {
+      margin: 10px 0 0;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    .shopping-summary-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .shopping-summary-stats strong {
+      color: var(--text);
+    }
+
+    .shopping-section-divider {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 10px 0 2px;
+      padding: 4px 2px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+
+    .shopping-card {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 8px 10px 8px 8px;
+      box-shadow: var(--shadow-sm);
+      transition: opacity 0.15s ease, background-color 0.15s ease;
+    }
+
+    .shopping-card.checked {
+      opacity: 0.68;
+      background: var(--surface-subtle);
+    }
+
+    .shop-check-btn {
+      width: 44px;
+      height: 44px;
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: 12px;
+      border: 2px solid var(--border-strong);
+      background: var(--surface);
+      color: transparent;
+      font-size: 1.15rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .shopping-card.checked .shop-check-btn {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .shopping-card.checked .product-name {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .store-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+
+    .price-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 3px 8px;
+      border-radius: var(--radius-pill);
+      background: var(--warn-soft);
+      color: var(--warn-text);
+      font-size: 0.76rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cheapest-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      min-height: 30px;
+      min-width: 0;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      background: var(--ok-soft);
+      color: var(--ok-text);
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-align: left;
+      max-width: 100%;
+    }
+    .cheapest-btn:hover {
+      filter: brightness(0.95);
+    }
+
+    .shop-card-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .bottom-bar-shopping {
+      max-width: 720px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .price-rank-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px;
+      border-radius: var(--radius-md);
+      background: var(--surface-subtle);
+      border: 1.5px solid var(--border);
+      margin-bottom: 8px;
+    }
+
+    .price-rank-card.best {
+      background: var(--ok-soft);
+      border-color: var(--ok);
+    }
+
+    .price-rank-title {
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: var(--text);
+    }
+
+    .price-rank-sub {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .price-rank-price {
+      font-size: 1.1rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+      text-align: right;
+    }
+
+    .price-rank-card.best .price-rank-price {
+      color: var(--ok-text);
+    }
+
+    .price-history-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.86rem;
+    }
+    .price-history-row:last-child {
+      border-bottom: none;
+    }
+
+    .inline-price-box {
+      padding: 12px;
+      border-radius: var(--radius-md);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
   </style>
 </head>
 <body>
@@ -1414,38 +1691,76 @@
           </button>
         </div>
       </div>
+
+      <!-- Pestañas principales: Despensa / Lista de compra -->
+      <div class="app-tabs" role="tablist" aria-label="Secciones principales">
+        <button type="button" id="tab-btn-pantry" class="app-tab-btn active" data-tab="pantry" role="tab" aria-selected="true">
+          🫙 Despensa <span class="tab-badge" id="tab-count-pantry">0</span>
+        </button>
+        <button type="button" id="tab-btn-shopping" class="app-tab-btn" data-tab="shopping" role="tab" aria-selected="false">
+          🛒 Compra <span class="tab-badge" id="tab-count-shopping">0</span>
+        </button>
+      </div>
     </header>
 
     <!-- Aviso de estado sin conexión / permisos -->
     <div id="app-status-banner" class="status-banner hidden" role="status"></div>
 
-    <!-- Buscador y filtros rápidos -->
-    <section class="controls-section" aria-label="Buscar y filtrar productos">
-      <div class="search-box">
-        <span class="search-icon" aria-hidden="true">🔍</span>
-        <input id="search-input" type="search" placeholder="Buscar producto en la despensa..." autocomplete="off" aria-label="Buscar producto por nombre">
-        <button type="button" id="search-clear" class="search-clear-btn hidden" aria-label="Limpiar búsqueda">✕</button>
-      </div>
+    <!-- ============ PESTAÑA 1: DESPENSA ============ -->
+    <div id="pantry-panel">
+      <!-- Buscador y filtros rápidos -->
+      <section class="controls-section" aria-label="Buscar y filtrar productos">
+        <div class="search-box">
+          <span class="search-icon" aria-hidden="true">🔍</span>
+          <input id="search-input" type="search" placeholder="Buscar producto en la despensa..." autocomplete="off" aria-label="Buscar producto por nombre">
+          <button type="button" id="search-clear" class="search-clear-btn hidden" aria-label="Limpiar búsqueda">✕</button>
+        </div>
 
-      <div class="filter-pills" role="tablist" aria-label="Filtrar por estado de caducidad">
-        <button type="button" class="pill-btn active" data-filter="all" role="tab" aria-selected="true">
-          Todos <span class="pill-count" id="count-all">0</span>
-        </button>
-        <button type="button" class="pill-btn" data-filter="soon" role="tab" aria-selected="false">
-          Caducan pronto <span class="pill-count" id="count-soon">0</span>
-        </button>
-        <button type="button" class="pill-btn" data-filter="expired" role="tab" aria-selected="false">
-          Caducados <span class="pill-count" id="count-expired">0</span>
-        </button>
-      </div>
-    </section>
+        <div class="filter-pills" role="tablist" aria-label="Filtrar por estado de caducidad">
+          <button type="button" class="pill-btn active" data-filter="all" role="tab" aria-selected="true">
+            Todos <span class="pill-count" id="count-all">0</span>
+          </button>
+          <button type="button" class="pill-btn" data-filter="soon" role="tab" aria-selected="false">
+            Caducan pronto <span class="pill-count" id="count-soon">0</span>
+          </button>
+          <button type="button" class="pill-btn" data-filter="expired" role="tab" aria-selected="false">
+            Caducados <span class="pill-count" id="count-expired">0</span>
+          </button>
+        </div>
+      </section>
 
-    <!-- Listado de productos -->
-    <section id="inventory-list" class="inventory-list" aria-label="Listado de productos"></section>
+      <!-- Listado de productos -->
+      <section id="inventory-list" class="inventory-list" aria-label="Listado de productos"></section>
+    </div>
 
-    <!-- Barra inferior fija: Captura con cámara IA + Entrada manual rápida -->
-    <nav class="bottom-bar" aria-label="Acciones rápidas de captura">
-      <div class="bottom-bar-inner">
+    <!-- ============ PESTAÑA 2: LISTA DE COMPRA ============ -->
+    <div id="shopping-panel" class="hidden">
+      <section class="controls-section" aria-label="Añadir y filtrar lista de compra">
+        <form id="shopping-quick-form" class="shopping-quick-add" novalidate>
+          <input id="shopping-quick-input" type="text" list="product-suggestions" placeholder="Añadir rápido a la lista (ej. Huevos)..." autocomplete="off" aria-label="Añadir producto rápido a la lista de compra">
+          <button type="submit" class="btn-primary" style="border-radius: var(--radius-pill); padding: 0 16px;" aria-label="Añadir a la lista">+ Añadir</button>
+        </form>
+
+        <!-- Resumen de lista y filtros por supermercado -->
+        <div id="shopping-summary-card" class="shopping-summary-card hidden">
+          <div class="shopping-summary-stats">
+            <span id="shopping-pending-summary">0 pendientes</span>
+            <span id="shopping-total-price"></span>
+          </div>
+          <button type="button" id="btn-shopping-open-prices" class="btn-ghost" style="min-height: 36px; padding: 0 10px; font-size: 0.82rem; color: var(--primary-text);">
+            📊 Comparador
+          </button>
+        </div>
+
+        <div id="shopping-store-filters" class="filter-pills" role="tablist" aria-label="Filtrar lista por supermercado"></div>
+      </section>
+
+      <section id="shopping-list" class="inventory-list" aria-label="Artículos de la lista de compra"></section>
+    </div>
+
+    <!-- Barra inferior fija: Captura con cámara IA (Despensa) o Acciones de Compra -->
+    <nav class="bottom-bar" aria-label="Acciones rápidas">
+      <div id="bottom-bar-pantry" class="bottom-bar-inner">
         <label for="input-camera-add" class="camera-trigger add" role="button" tabindex="0">
           📸 Añadir (Foto)
         </label>
@@ -1461,8 +1776,20 @@
           <span class="lbl">Manual</span>
         </button>
       </div>
+
+      <div id="bottom-bar-shopping" class="bottom-bar-shopping hidden">
+        <button type="button" id="btn-shopping-new-detailed" class="btn-primary" style="min-height: 52px; border-radius: var(--radius-md); font-size: 0.95rem;">
+          🛒 Añadir con súper y precio
+        </button>
+        <button type="button" id="btn-shopping-move-stock" class="btn-secondary hidden" style="min-height: 52px; border-radius: var(--radius-md); padding: 0 14px; font-size: 0.88rem;">
+          📦 A despensa (<span id="shopping-checked-count">0</span>)
+        </button>
+      </div>
     </nav>
   </main>
+
+  <!-- Sugerencias globales de supermercados -->
+  <datalist id="supermarket-suggestions"></datalist>
 
   <!-- =========================================================
        PANTALLA 4: MODAL DE GESTIÓN MANUAL (Alta y Edición)
@@ -1516,7 +1843,24 @@
           </select>
         </div>
 
-        <div id="manual-delete-wrap" class="hidden" style="margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--border);">
+        <div class="form-section-title">Precio y supermercado (opcional, guarda historial)</div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="manual-supermercado">Supermercado</label>
+            <input id="manual-supermercado" type="text" list="supermarket-suggestions" placeholder="Ej. Mercadona" autocomplete="off">
+          </div>
+          <div class="form-group">
+            <label for="manual-precio">Precio (€/ud)</label>
+            <input id="manual-precio" type="number" min="0" step="0.01" inputmode="decimal" placeholder="1.15">
+          </div>
+        </div>
+
+        <div id="manual-cheapest-hint" class="hidden" style="margin-bottom: 12px;"></div>
+
+        <div id="manual-delete-wrap" class="hidden" style="margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px;">
+          <button type="button" id="manual-to-shopping-btn" class="btn-secondary btn-block">
+            🛒 Añadir a la lista de compra
+          </button>
           <button type="button" id="manual-delete-btn" class="btn-danger btn-block">
             🗑️ Eliminar producto
           </button>
@@ -1559,6 +1903,122 @@
       <div class="modal-footer">
         <button type="button" class="btn-secondary" data-close-modal="ai-review-modal">Descartar</button>
         <button type="button" id="btn-ai-confirm-save" class="btn-primary" style="flex: 1;">Guardar en despensa</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL DE ARTÍCULO DE LISTA DE COMPRA (Alta / Edición)
+       ========================================================= -->
+  <div id="shopping-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="shopping-modal-title">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 id="shopping-modal-title">Añadir a la lista de compra</h2>
+        <button type="button" class="btn-icon" data-close-modal="shopping-modal" aria-label="Cerrar">✕</button>
+      </div>
+
+      <form id="shopping-form" class="modal-body" novalidate>
+        <input type="hidden" id="shop-id">
+
+        <div class="form-group">
+          <label for="shop-nombre">Producto</label>
+          <input id="shop-nombre" type="text" list="product-suggestions" placeholder="Ej. Aceite de oliva virgen extra" autocomplete="off" required>
+        </div>
+
+        <div id="shop-cheapest-banner" class="hidden" style="margin-bottom: 12px;"></div>
+
+        <div class="form-group">
+          <label for="shop-cantidad">Cantidad</label>
+          <div class="form-stepper">
+            <button type="button" id="shop-qty-minus" aria-label="Restar unidad">−</button>
+            <input id="shop-cantidad" type="number" min="1" step="1" value="1" inputmode="numeric" required>
+            <button type="button" id="shop-qty-plus" aria-label="Sumar unidad">+</button>
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="shop-supermercado">Supermercado</label>
+            <input id="shop-supermercado" type="text" list="supermarket-suggestions" placeholder="Ej. Lidl, Mercadona..." autocomplete="off">
+          </div>
+          <div class="form-group">
+            <label for="shop-precio">Precio (€/ud)</label>
+            <input id="shop-precio" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="shop-categoria">Categoría</label>
+          <select id="shop-categoria">
+            <option value="Lácteos">Lácteos</option>
+            <option value="Frescos/Carne/Pescado">Frescos/Carne/Pescado</option>
+            <option value="Fruta/Verdura">Fruta/Verdura</option>
+            <option value="Despensa/Secos">Despensa/Secos</option>
+            <option value="Congelados">Congelados</option>
+            <option value="Bebidas">Bebidas</option>
+            <option value="Otros">Otros</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="shop-notas">Notas (opcional)</label>
+          <input id="shop-notas" type="text" placeholder="Ej. Pack de 6, marca blanca, sin lactosa...">
+        </div>
+
+        <div id="shop-edit-actions" class="hidden" style="margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px;">
+          <button type="button" id="shop-open-history-btn" class="btn-secondary btn-block">
+            📊 Ver comparativa e historial de precios
+          </button>
+          <button type="button" id="shop-delete-btn" class="btn-danger btn-block">
+            🗑️ Quitar de la lista de compra
+          </button>
+        </div>
+      </form>
+
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" data-close-modal="shopping-modal">Cancelar</button>
+        <button type="submit" form="shopping-form" id="shop-save-btn" class="btn-primary" style="flex: 1;">Guardar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL DE COMPARATIVA E HISTORIAL DE PRECIOS POR SUPERMERCADO
+       ========================================================= -->
+  <div id="price-history-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="price-history-title">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 id="price-history-title">Comparativa de precios</h2>
+        <button type="button" class="btn-icon" data-close-modal="price-history-modal" aria-label="Cerrar">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div id="price-product-selector-wrap" class="form-group hidden">
+          <label for="price-product-search">Buscar producto en tu historial</label>
+          <input id="price-product-search" type="search" placeholder="Filtrar producto por nombre..." autocomplete="off">
+        </div>
+
+        <div id="price-history-content"></div>
+
+        <!-- Formulario rápido para apuntar un precio nuevo -->
+        <form id="price-add-form" class="inline-price-box hidden" novalidate>
+          <div style="font-size:0.84rem; font-weight:700; margin-bottom:8px;">➕ Registrar precio manualmente</div>
+          <div class="form-row-2">
+            <div class="form-group" style="margin-bottom:8px;">
+              <label for="price-add-store">Supermercado</label>
+              <input id="price-add-store" type="text" list="supermarket-suggestions" placeholder="Mercadona" required>
+            </div>
+            <div class="form-group" style="margin-bottom:8px;">
+              <label for="price-add-value">Precio (€)</label>
+              <input id="price-add-value" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="1.25" required>
+            </div>
+          </div>
+          <button type="submit" class="btn-primary btn-block">Guardar precio en historial</button>
+        </form>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary btn-block" data-close-modal="price-history-modal">Cerrar</button>
       </div>
     </div>
   </div>
@@ -1635,6 +2095,22 @@
       'Zumo de naranja', 'Agua mineral', 'Guisantes congelados', 'Garbanzos cocidos'
     ];
 
+    const DEFAULT_SUPERMARKETS = [
+      'Mercadona', 'Lidl', 'Carrefour', 'Aldi', 'Dia', 'Alcampo',
+      'Eroski', 'Consum', 'Ahorramas', 'Hipercor', 'Supercor',
+      'Gadis', 'Bonpreu', 'Frutería / Mercado'
+    ];
+
+    const DEFAULT_EXPIRY_DAYS_BY_CATEGORY = {
+      'Frescos/Carne/Pescado': 3,
+      'Fruta/Verdura': 5,
+      'Lácteos': 10,
+      'Congelados': 90,
+      'Bebidas': 120,
+      'Despensa/Secos': 180,
+      'Otros': 30
+    };
+
     const SPANISH_STOPWORDS = new Set([
       'de', 'del', 'la', 'el', 'los', 'las', 'con', 'sin', 'en', 'y', 'a',
       'para', 'por', 'un', 'una', 'unos', 'unas', 'al', 'lo',
@@ -1645,13 +2121,21 @@
       config: null,
       fb: null,               // { app, auth, db, mods }
       user: null,
-      products: {},           // { [id]: { nombre, cantidad, caducidad, categoria, actualizadoEn } }
+      products: {},           // { [id]: { nombre, cantidad, caducidad, categoria, actualizadoEn, ultimoPrecio?, ultimoSupermercado? } }
       productsLoaded: false,
+      shoppingList: {},       // { [id]: { nombre, cantidad, categoria, supermercado, precioEstimado, comprado, notas, actualizadoEn } }
+      shoppingLoaded: false,
+      priceHistory: {},       // { [productKey]: { [entryId]: { nombre, supermercado, precio, fecha, origen } } }
       unsubscribeProducts: null,
+      unsubscribeShopping: null,
+      unsubscribePrices: null,
       unsubscribeConnected: null,
       unsubscribeAuth: null,
+      activeTab: 'pantry',    // 'pantry' | 'shopping'
       filter: 'all',          // 'all' | 'soon' | 'expired'
       searchQuery: '',
+      shoppingStoreFilter: 'all',
+      priceModalContext: { mode: 'browser', productName: '', shopItemId: null },
       aiDraftItems: [],
       aiAbortController: null,
       activeToastTimer: null,
@@ -1700,12 +2184,18 @@
       loginSubmitBtn: $('login-submit-btn'),
       loginOpenSetup: $('login-open-setup'),
 
-      // App header & controls
+      // App header & tabs
       syncDot: $('sync-dot'),
       totalCounter: $('total-counter'),
       btnHeaderManual: $('btn-header-manual'),
       btnHeaderSetup: $('btn-header-setup'),
       btnHeaderLogout: $('btn-header-logout'),
+      tabBtnPantry: $('tab-btn-pantry'),
+      tabBtnShopping: $('tab-btn-shopping'),
+      tabCountPantry: $('tab-count-pantry'),
+      tabCountShopping: $('tab-count-shopping'),
+      pantryPanel: $('pantry-panel'),
+      shoppingPanel: $('shopping-panel'),
       appStatusBanner: $('app-status-banner'),
       searchInput: $('search-input'),
       searchClear: $('search-clear'),
@@ -1714,12 +2204,28 @@
       countExpired: $('count-expired'),
       inventoryList: $('inventory-list'),
 
-      // Bottom camera bar
+      // Shopping tab
+      shoppingQuickForm: $('shopping-quick-form'),
+      shoppingQuickInput: $('shopping-quick-input'),
+      shoppingSummaryCard: $('shopping-summary-card'),
+      shoppingPendingSummary: $('shopping-pending-summary'),
+      shoppingTotalPrice: $('shopping-total-price'),
+      btnShoppingOpenPrices: $('btn-shopping-open-prices'),
+      shoppingStoreFilters: $('shopping-store-filters'),
+      shoppingList: $('shopping-list'),
+      supermarketSuggestions: $('supermarket-suggestions'),
+
+      // Bottom bars
+      bottomBarPantry: $('bottom-bar-pantry'),
+      bottomBarShopping: $('bottom-bar-shopping'),
       inputCameraAdd: $('input-camera-add'),
       inputCameraConsume: $('input-camera-consume'),
       btnBottomManual: $('btn-bottom-manual'),
+      btnShoppingNewDetailed: $('btn-shopping-new-detailed'),
+      btnShoppingMoveStock: $('btn-shopping-move-stock'),
+      shoppingCheckedCount: $('shopping-checked-count'),
 
-      // Manual modal
+      // Manual modal (Despensa)
       manualModal: $('manual-modal'),
       manualModalTitle: $('manual-modal-title'),
       manualForm: $('manual-form'),
@@ -1731,9 +2237,42 @@
       manualQtyPlus: $('manual-qty-plus'),
       manualCaducidad: $('manual-caducidad'),
       manualCategoria: $('manual-categoria'),
+      manualSupermercado: $('manual-supermercado'),
+      manualPrecio: $('manual-precio'),
+      manualCheapestHint: $('manual-cheapest-hint'),
       manualDeleteWrap: $('manual-delete-wrap'),
+      manualToShoppingBtn: $('manual-to-shopping-btn'),
       manualDeleteBtn: $('manual-delete-btn'),
       manualSaveBtn: $('manual-save-btn'),
+
+      // Shopping modal
+      shoppingModal: $('shopping-modal'),
+      shoppingModalTitle: $('shopping-modal-title'),
+      shoppingForm: $('shopping-form'),
+      shopId: $('shop-id'),
+      shopNombre: $('shop-nombre'),
+      shopCheapestBanner: $('shop-cheapest-banner'),
+      shopCantidad: $('shop-cantidad'),
+      shopQtyMinus: $('shop-qty-minus'),
+      shopQtyPlus: $('shop-qty-plus'),
+      shopSupermercado: $('shop-supermercado'),
+      shopPrecio: $('shop-precio'),
+      shopCategoria: $('shop-categoria'),
+      shopNotas: $('shop-notas'),
+      shopEditActions: $('shop-edit-actions'),
+      shopOpenHistoryBtn: $('shop-open-history-btn'),
+      shopDeleteBtn: $('shop-delete-btn'),
+      shopSaveBtn: $('shop-save-btn'),
+
+      // Price History / Comparator modal
+      priceHistoryModal: $('price-history-modal'),
+      priceHistoryTitle: $('price-history-title'),
+      priceProductSelectorWrap: $('price-product-selector-wrap'),
+      priceProductSearch: $('price-product-search'),
+      priceHistoryContent: $('price-history-content'),
+      priceAddForm: $('price-add-form'),
+      priceAddStore: $('price-add-store'),
+      priceAddValue: $('price-add-value'),
 
       // AI Review modal
       aiReviewModal: $('ai-review-modal'),
@@ -1835,6 +2374,28 @@
     function normalizeLotKey(nombre, caducidad) {
       const cleanName = String(nombre || '').trim().replace(/\s+/g, ' ').toLowerCase();
       return `${cleanName}|${caducidad}`;
+    }
+
+    /** Clave segura para nodos de Firebase RTDB (sin . # $ [ ] /) */
+    function toFirebaseProductKey(nombre) {
+      return normalizeText(nombre).replace(/\s+/g, '_').slice(0, 80);
+    }
+
+    function parsePriceValue(val) {
+      if (val === null || val === undefined || val === '') return null;
+      const num = Number(String(val).replace(',', '.').replace(/[^0-9.-]/g, ''));
+      if (!Number.isFinite(num) || num <= 0) return null;
+      return Math.round(num * 100) / 100;
+    }
+
+    function formatPriceES(val) {
+      const num = parsePriceValue(val);
+      if (num === null) return '';
+      return `${num.toFixed(2).replace('.', ',')} €`;
+    }
+
+    function cleanStoreName(val) {
+      return String(val || '').trim().replace(/\s+/g, ' ');
     }
 
     function sanitizeCategory(cat) {
@@ -2143,6 +2704,9 @@
           cleanupDatabaseListeners();
           state.products = {};
           state.productsLoaded = false;
+          state.shoppingList = {};
+          state.shoppingLoaded = false;
+          state.priceHistory = {};
           els.loginError.classList.add('hidden');
           showView('login');
         }
@@ -2153,6 +2717,14 @@
       if (state.unsubscribeProducts) {
         state.unsubscribeProducts();
         state.unsubscribeProducts = null;
+      }
+      if (state.unsubscribeShopping) {
+        state.unsubscribeShopping();
+        state.unsubscribeShopping = null;
+      }
+      if (state.unsubscribePrices) {
+        state.unsubscribePrices();
+        state.unsubscribePrices = null;
       }
       if (state.unsubscribeConnected) {
         state.unsubscribeConnected();
@@ -2174,6 +2746,7 @@
 
       const { db, mods } = state.fb;
       renderInventory();
+      renderShoppingList();
 
       // Indicador de conexión en tiempo real
       const connectedRef = mods.ref(db, '.info/connected');
@@ -2188,6 +2761,16 @@
         }
       });
 
+      const handleDbError = (error) => {
+        console.error('Firebase RTDB error:', error);
+        const code = error?.code || '';
+        if (code.includes('PERMISSION_DENIED') || String(error?.message).includes('permission_denied')) {
+          showStatusBanner('🔒 Permiso denegado en Firebase. Verifica que tu correo está autorizado en las Reglas de Seguridad de Realtime Database.');
+        } else {
+          showStatusBanner('⚠️ Error al sincronizar con la base de datos: ' + (error?.message || 'desconocido'));
+        }
+      };
+
       // Nodo principal /productos
       const productosRef = mods.ref(db, 'productos');
       state.unsubscribeProducts = mods.onValue(
@@ -2198,16 +2781,40 @@
           hideStatusBanner();
           renderInventory();
           refreshProductSuggestions();
+          refreshSupermarketSuggestions();
         },
-        (error) => {
-          console.error('Firebase RTDB error:', error);
-          const code = error?.code || '';
-          if (code.includes('PERMISSION_DENIED') || String(error?.message).includes('permission_denied')) {
-            showStatusBanner('🔒 Permiso denegado en Firebase. Verifica que tu correo está autorizado en las Reglas de Seguridad de Realtime Database.');
-          } else {
-            showStatusBanner('⚠️ Error al sincronizar con la base de datos: ' + (error?.message || 'desconocido'));
+        handleDbError
+      );
+
+      // Nodo /listaCompra
+      const listaRef = mods.ref(db, 'listaCompra');
+      state.unsubscribeShopping = mods.onValue(
+        listaRef,
+        (snapshot) => {
+          state.shoppingList = snapshot.val() || {};
+          state.shoppingLoaded = true;
+          renderShoppingList();
+          refreshProductSuggestions();
+          refreshSupermarketSuggestions();
+        },
+        handleDbError
+      );
+
+      // Nodo /historialPrecios
+      const preciosRef = mods.ref(db, 'historialPrecios');
+      state.unsubscribePrices = mods.onValue(
+        preciosRef,
+        (snapshot) => {
+          state.priceHistory = snapshot.val() || {};
+          renderInventory();
+          renderShoppingList();
+          refreshProductSuggestions();
+          refreshSupermarketSuggestions();
+          if (!els.priceHistoryModal.classList.contains('hidden')) {
+            renderPriceHistoryModal();
           }
-        }
+        },
+        handleDbError
       );
     }
 
@@ -2251,32 +2858,165 @@
         cantidad: Math.max(0, Number(data?.cantidad) || 0),
         caducidad: isValidISODate(data?.caducidad) ? data.caducidad : todayISO(),
         categoria: sanitizeCategory(data?.categoria),
+        ultimoPrecio: parsePriceValue(data?.ultimoPrecio),
+        ultimoSupermercado: cleanStoreName(data?.ultimoSupermercado),
         actualizadoEn: data?.actualizadoEn || ''
       }));
     }
 
+    function getShoppingArray() {
+      return Object.entries(state.shoppingList).map(([id, data]) => ({
+        id,
+        nombre: String(data?.nombre || 'Sin nombre'),
+        cantidad: Math.max(1, Math.round(Number(data?.cantidad) || 1)),
+        categoria: sanitizeCategory(data?.categoria),
+        supermercado: cleanStoreName(data?.supermercado),
+        precioEstimado: parsePriceValue(data?.precioEstimado),
+        comprado: Boolean(data?.comprado),
+        notas: String(data?.notas || '').trim(),
+        creadoEn: data?.creadoEn || '',
+        actualizadoEn: data?.actualizadoEn || ''
+      }));
+    }
+
+    /* ---------------------------------------------------------
+       8B. HISTORIAL Y COMPARATIVA DE PRECIOS (/historialPrecios)
+       --------------------------------------------------------- */
+    function getPriceStatsForProduct(nombre) {
+      const productKey = toFirebaseProductKey(nombre);
+      if (!productKey) return null;
+
+      const rawMap = state.priceHistory[productKey];
+      if (!rawMap || typeof rawMap !== 'object') return null;
+
+      const entries = Object.entries(rawMap)
+        .map(([entryId, e]) => ({
+          entryId,
+          productKey,
+          nombre: String(e?.nombre || nombre),
+          supermercado: cleanStoreName(e?.supermercado) || 'Sin especificar',
+          precio: parsePriceValue(e?.precio),
+          fecha: isValidISODate(e?.fecha) ? e.fecha : todayISO(),
+          origen: e?.origen || 'compra',
+          creadoEn: e?.creadoEn || ''
+        }))
+        .filter((e) => e.precio !== null)
+        .sort((a, b) => (b.fecha + b.creadoEn).localeCompare(a.fecha + a.creadoEn));
+
+      if (entries.length === 0) return null;
+
+      const storeMap = new Map();
+      for (const entry of entries) {
+        const sKey = normalizeText(entry.supermercado) || 'sin_especificar';
+        if (!storeMap.has(sKey)) {
+          storeMap.set(sKey, {
+            supermercado: entry.supermercado,
+            lastPrice: entry.precio,
+            lastDate: entry.fecha,
+            minPrice: entry.precio,
+            minDate: entry.fecha,
+            count: 1
+          });
+        } else {
+          const st = storeMap.get(sKey);
+          st.count += 1;
+          if (entry.precio < st.minPrice) {
+            st.minPrice = entry.precio;
+            st.minDate = entry.fecha;
+          }
+        }
+      }
+
+      const byStore = Array.from(storeMap.values()).sort((a, b) => a.lastPrice - b.lastPrice);
+      return {
+        productKey,
+        displayName: entries[0].nombre,
+        entries,
+        byStore,
+        cheapest: byStore[0] || null,
+        latest: entries[0] || null
+      };
+    }
+
+    async function recordPriceEntry({ nombre, supermercado, precio, origen = 'compra', fecha = todayISO() }) {
+      if (!state.fb) return false;
+      const cleanName = String(nombre || '').trim().replace(/\s+/g, ' ');
+      const cleanPrice = parsePriceValue(precio);
+      const cleanStore = cleanStoreName(supermercado);
+      const productKey = toFirebaseProductKey(cleanName);
+      if (!cleanName || !productKey || cleanPrice === null || !cleanStore) return false;
+
+      // Evitar duplicado exacto en el mismo día (mismo producto, súper y precio)
+      const existing = state.priceHistory[productKey] || {};
+      const normStore = normalizeText(cleanStore);
+      const alreadyExists = Object.values(existing).some(
+        (e) =>
+          normalizeText(e?.supermercado) === normStore &&
+          parsePriceValue(e?.precio) === cleanPrice &&
+          e?.fecha === fecha
+      );
+      if (alreadyExists) return false;
+
+      const { db, mods } = state.fb;
+      const newRef = mods.push(mods.ref(db, `historialPrecios/${productKey}`));
+      await mods.set(newRef, {
+        nombre: cleanName,
+        supermercado: cleanStore,
+        precio: cleanPrice,
+        fecha: isValidISODate(fecha) ? fecha : todayISO(),
+        origen,
+        creadoEn: new Date().toISOString()
+      });
+      return true;
+    }
+
+    async function deletePriceEntry(productKey, entryId) {
+      if (!state.fb || !productKey || !entryId) return;
+      const { db, mods } = state.fb;
+      await mods.remove(mods.ref(db, `historialPrecios/${productKey}/${entryId}`));
+    }
+
     /**
      * Inserta uno o varios productos aplicando agrupación por nombre (case-insensitive) + caducidad.
+     * También registra en /historialPrecios cualquier elemento que incluya supermercado y precio.
      */
-    async function addProductsWithGrouping(items) {
+    async function addProductsWithGrouping(items, priceOrigin = 'stock') {
       if (!state.fb) throw new Error('Firebase no inicializado.');
       const { db, mods } = state.fb;
       const nowIso = new Date().toISOString();
 
       // 1) Agrupar primero posibles duplicados dentro del propio lote entrante
       const mergedBatch = new Map();
+      const priceRecords = [];
+
       for (const raw of items) {
         const nombre = String(raw.nombre || '').trim().replace(/\s+/g, ' ');
         const cantidad = Math.max(1, Math.round(Number(raw.cantidad) || 1));
         const caducidad = isValidISODate(raw.caducidad) ? raw.caducidad : addDaysISO(todayISO(), 7);
         const categoria = sanitizeCategory(raw.categoria);
+        const supermercado = cleanStoreName(raw.supermercado ?? raw.ultimoSupermercado);
+        const precio = parsePriceValue(raw.precio ?? raw.ultimoPrecio);
         if (!nombre) continue;
+
+        if (supermercado && precio !== null) {
+          priceRecords.push({ nombre, supermercado, precio, origen: priceOrigin });
+        }
 
         const key = normalizeLotKey(nombre, caducidad);
         if (mergedBatch.has(key)) {
-          mergedBatch.get(key).cantidad += cantidad;
+          const prev = mergedBatch.get(key);
+          prev.cantidad += cantidad;
+          if (supermercado) prev.ultimoSupermercado = supermercado;
+          if (precio !== null) prev.ultimoPrecio = precio;
         } else {
-          mergedBatch.set(key, { nombre, cantidad, caducidad, categoria });
+          mergedBatch.set(key, {
+            nombre,
+            cantidad,
+            caducidad,
+            categoria,
+            ultimoSupermercado: supermercado || '',
+            ultimoPrecio: precio
+          });
         }
       }
 
@@ -2295,27 +3035,41 @@
       for (const [key, item] of mergedBatch.entries()) {
         const existing = existingByKey.get(key);
         if (existing) {
-          updates[existing.id] = {
+          const record = {
             nombre: existing.nombre,
             cantidad: existing.cantidad + item.cantidad,
             caducidad: existing.caducidad,
             categoria: existing.categoria === 'Otros' && item.categoria !== 'Otros' ? item.categoria : existing.categoria,
             actualizadoEn: nowIso
           };
+          const store = item.ultimoSupermercado || existing.ultimoSupermercado;
+          const price = item.ultimoPrecio !== null ? item.ultimoPrecio : existing.ultimoPrecio;
+          if (store) record.ultimoSupermercado = store;
+          if (price !== null) record.ultimoPrecio = price;
+          updates[existing.id] = record;
         } else {
           const newId = mods.push(mods.ref(db, 'productos')).key;
-          updates[newId] = {
+          const record = {
             nombre: item.nombre,
             cantidad: item.cantidad,
             caducidad: item.caducidad,
             categoria: item.categoria,
             actualizadoEn: nowIso
           };
+          if (item.ultimoSupermercado) record.ultimoSupermercado = item.ultimoSupermercado;
+          if (item.ultimoPrecio !== null) record.ultimoPrecio = item.ultimoPrecio;
+          updates[newId] = record;
         }
         addedCount += 1;
       }
 
       await mods.update(mods.ref(db, 'productos'), updates);
+
+      // 4) Registrar historial de precios (en paralelo, sin bloquear el guardado principal)
+      for (const pr of priceRecords) {
+        await recordPriceEntry(pr).catch(() => {});
+      }
+
       return addedCount;
     }
 
@@ -2328,6 +3082,18 @@
       const cantidad = Math.max(1, Math.round(Number(payload.cantidad) || 1));
       const caducidad = isValidISODate(payload.caducidad) ? payload.caducidad : todayISO();
       const categoria = sanitizeCategory(payload.categoria);
+      const ultimoSupermercado = cleanStoreName(payload.supermercado);
+      const ultimoPrecio = parsePriceValue(payload.precio);
+
+      const baseRecord = {
+        nombre,
+        cantidad,
+        caducidad,
+        categoria,
+        actualizadoEn: nowIso
+      };
+      if (ultimoSupermercado) baseRecord.ultimoSupermercado = ultimoSupermercado;
+      if (ultimoPrecio !== null) baseRecord.ultimoPrecio = ultimoPrecio;
 
       // Si tras editar coincide nombre+caducidad con OTRO lote existente, fusionar limpio
       const targetKey = normalizeLotKey(nombre, caducidad);
@@ -2338,23 +3104,20 @@
       if (duplicate) {
         const updates = {
           [duplicate.id]: {
+            ...baseRecord,
             nombre: duplicate.nombre,
             cantidad: duplicate.cantidad + cantidad,
-            caducidad: duplicate.caducidad,
-            categoria,
-            actualizadoEn: nowIso
+            caducidad: duplicate.caducidad
           },
           [id]: null
         };
         await mods.update(mods.ref(db, 'productos'), updates);
       } else {
-        await mods.set(mods.ref(db, `productos/${id}`), {
-          nombre,
-          cantidad,
-          caducidad,
-          categoria,
-          actualizadoEn: nowIso
-        });
+        await mods.set(mods.ref(db, `productos/${id}`), baseRecord);
+      }
+
+      if (ultimoSupermercado && ultimoPrecio !== null) {
+        await recordPriceEntry({ nombre, supermercado: ultimoSupermercado, precio: ultimoPrecio, origen: 'stock' }).catch(() => {});
       }
     }
 
@@ -2424,6 +3187,7 @@
       const unitWord = totalUnits === 1 ? 'unidad' : 'unidades';
       const lotWord = allItems.length === 1 ? 'producto' : 'productos';
       els.totalCounter.textContent = `${totalUnits} ${unitWord} · ${allItems.length} ${lotWord}`;
+      els.tabCountPantry.textContent = allItems.length;
       els.countAll.textContent = allItems.length;
       els.countSoon.textContent = soonCount;
       els.countExpired.textContent = expiredCount;
@@ -2486,6 +3250,10 @@
       for (const item of filtered) {
         const { status, diff } = getExpiryStatus(item.caducidad);
         const relLabel = formatExpiryRelative(diff);
+        const stats = getPriceStatsForProduct(item.nombre);
+        const priceChipHtml = item.ultimoPrecio !== null
+          ? `<span class="store-chip">${escapeHtml(formatPriceES(item.ultimoPrecio))}${item.ultimoSupermercado ? ' · ' + escapeHtml(item.ultimoSupermercado) : ''}</span>`
+          : (stats?.cheapest ? `<span class="store-chip">🏆 ${escapeHtml(formatPriceES(stats.cheapest.lastPrice))} · ${escapeHtml(stats.cheapest.supermercado)}</span>` : '');
 
         const card = document.createElement('article');
         card.className = `product-card status-${status}`;
@@ -2498,6 +3266,7 @@
               <span class="expiry-badge">${escapeHtml(relLabel)}</span>
               <span class="date-label">${escapeHtml(formatDateES(item.caducidad))}</span>
               <span class="category-chip">${escapeHtml(item.categoria)}</span>
+              ${priceChipHtml}
             </span>
           </button>
           <div class="qty-stepper" aria-label="Cantidad de ${escapeHtml(item.nombre)}">
@@ -2514,7 +3283,7 @@
     }
 
     function syncFilterPillUI() {
-      document.querySelectorAll('.pill-btn').forEach((btn) => {
+      els.pantryPanel.querySelectorAll('.pill-btn').forEach((btn) => {
         const active = btn.dataset.filter === state.filter;
         btn.classList.toggle('active', active);
         btn.setAttribute('aria-selected', String(active));
@@ -2526,10 +3295,699 @@
       for (const item of getProductsArray()) {
         if (item.nombre) uniqueNames.add(item.nombre);
       }
+      for (const item of getShoppingArray()) {
+        if (item.nombre) uniqueNames.add(item.nombre);
+      }
+      for (const group of Object.values(state.priceHistory)) {
+        if (group && typeof group === 'object') {
+          for (const entry of Object.values(group)) {
+            if (entry?.nombre) uniqueNames.add(entry.nombre);
+          }
+        }
+      }
       const sorted = Array.from(uniqueNames).sort((a, b) => a.localeCompare(b, 'es'));
       els.productSuggestions.innerHTML = sorted
         .map((name) => `<option value="${escapeHtml(name)}"></option>`)
         .join('');
+    }
+
+    function refreshSupermarketSuggestions() {
+      const stores = new Set(DEFAULT_SUPERMARKETS);
+      for (const item of getProductsArray()) {
+        if (item.ultimoSupermercado) stores.add(item.ultimoSupermercado);
+      }
+      for (const item of getShoppingArray()) {
+        if (item.supermercado) stores.add(item.supermercado);
+      }
+      for (const group of Object.values(state.priceHistory)) {
+        if (group && typeof group === 'object') {
+          for (const entry of Object.values(group)) {
+            const st = cleanStoreName(entry?.supermercado);
+            if (st) stores.add(st);
+          }
+        }
+      }
+      const sorted = Array.from(stores).sort((a, b) => a.localeCompare(b, 'es'));
+      els.supermarketSuggestions.innerHTML = sorted
+        .map((s) => `<option value="${escapeHtml(s)}"></option>`)
+        .join('');
+    }
+
+    /* ---------------------------------------------------------
+       9B. PESTAÑA LISTA DE COMPRA Y COMPARATIVA DE PRECIOS
+       --------------------------------------------------------- */
+    function switchAppTab(tabName) {
+      state.activeTab = tabName === 'shopping' ? 'shopping' : 'pantry';
+      const isShopping = state.activeTab === 'shopping';
+
+      els.pantryPanel.classList.toggle('hidden', isShopping);
+      els.shoppingPanel.classList.toggle('hidden', !isShopping);
+      els.bottomBarPantry.classList.toggle('hidden', isShopping);
+      els.bottomBarShopping.classList.toggle('hidden', !isShopping);
+
+      els.tabBtnPantry.classList.toggle('active', !isShopping);
+      els.tabBtnPantry.setAttribute('aria-selected', String(!isShopping));
+      els.tabBtnShopping.classList.toggle('active', isShopping);
+      els.tabBtnShopping.setAttribute('aria-selected', String(isShopping));
+
+      els.btnHeaderManual.textContent = isShopping ? '+ Lista' : '+ Manual';
+      if (isShopping) renderShoppingList();
+      else renderInventory();
+    }
+
+    async function addShoppingItem(payload) {
+      if (!state.fb) throw new Error('Firebase no inicializado.');
+      const { db, mods } = state.fb;
+      const nombre = String(payload.nombre || '').trim().replace(/\s+/g, ' ');
+      if (!nombre) return null;
+
+      const cantidad = Math.max(1, Math.round(Number(payload.cantidad) || 1));
+      const stats = getPriceStatsForProduct(nombre);
+
+      // Si no se indicó supermercado/precio, proponer automáticamente el más barato registrado
+      const supermercado = cleanStoreName(payload.supermercado) || stats?.cheapest?.supermercado || '';
+      const precioEstimado = parsePriceValue(payload.precioEstimado ?? payload.precio)
+        ?? (supermercado && stats?.byStore?.find((s) => normalizeText(s.supermercado) === normalizeText(supermercado))?.lastPrice)
+        ?? stats?.cheapest?.lastPrice
+        ?? null;
+
+      // Inferir categoría si ya existía en despensa
+      let categoria = payload.categoria ? sanitizeCategory(payload.categoria) : null;
+      if (!categoria) {
+        const matchStock = getProductsArray().find((p) => normalizeText(p.nombre) === normalizeText(nombre));
+        categoria = matchStock ? matchStock.categoria : 'Despensa/Secos';
+      }
+
+      const notas = String(payload.notas || '').trim();
+      const nowIso = new Date().toISOString();
+
+      // Si ya existe pendiente en la lista con el mismo nombre y supermercado, sumar unidades
+      const existing = getShoppingArray().find(
+        (it) => !it.comprado && normalizeText(it.nombre) === normalizeText(nombre) && normalizeText(it.supermercado) === normalizeText(supermercado)
+      );
+
+      if (existing) {
+        const updated = {
+          nombre: existing.nombre,
+          cantidad: existing.cantidad + cantidad,
+          categoria: existing.categoria,
+          supermercado: existing.supermercado,
+          comprado: false,
+          notas: notas || existing.notas,
+          creadoEn: existing.creadoEn || nowIso,
+          actualizadoEn: nowIso
+        };
+        if (precioEstimado !== null) updated.precioEstimado = precioEstimado;
+        await mods.set(mods.ref(db, `listaCompra/${existing.id}`), updated);
+      } else {
+        const newRef = mods.push(mods.ref(db, 'listaCompra'));
+        const record = {
+          nombre,
+          cantidad,
+          categoria,
+          supermercado,
+          comprado: false,
+          notas,
+          creadoEn: nowIso,
+          actualizadoEn: nowIso
+        };
+        if (precioEstimado !== null) record.precioEstimado = precioEstimado;
+        await mods.set(newRef, record);
+      }
+
+      // Si el usuario introdujo explícitamente precio + súper, guardar en el historial de precios
+      const explicitPrice = parsePriceValue(payload.precioEstimado ?? payload.precio);
+      const explicitStore = cleanStoreName(payload.supermercado);
+      if (explicitPrice !== null && explicitStore) {
+        await recordPriceEntry({ nombre, supermercado: explicitStore, precio: explicitPrice, origen: 'compra' }).catch(() => {});
+      }
+      return true;
+    }
+
+    async function updateShoppingItem(id, payload) {
+      if (!state.fb) throw new Error('Firebase no inicializado.');
+      const { db, mods } = state.fb;
+      const current = state.shoppingList[id];
+      const nombre = String(payload.nombre || '').trim().replace(/\s+/g, ' ');
+      const cantidad = Math.max(1, Math.round(Number(payload.cantidad) || 1));
+      const categoria = sanitizeCategory(payload.categoria);
+      const supermercado = cleanStoreName(payload.supermercado);
+      const precioEstimado = parsePriceValue(payload.precioEstimado ?? payload.precio);
+      const notas = String(payload.notas || '').trim();
+
+      const record = {
+        nombre,
+        cantidad,
+        categoria,
+        supermercado,
+        comprado: Boolean(current?.comprado),
+        notas,
+        creadoEn: current?.creadoEn || new Date().toISOString(),
+        actualizadoEn: new Date().toISOString()
+      };
+      if (precioEstimado !== null) record.precioEstimado = precioEstimado;
+
+      await mods.set(mods.ref(db, `listaCompra/${id}`), record);
+
+      if (supermercado && precioEstimado !== null) {
+        await recordPriceEntry({ nombre, supermercado, precio: precioEstimado, origen: 'compra' }).catch(() => {});
+      }
+    }
+
+    async function toggleShoppingChecked(id) {
+      const current = state.shoppingList[id];
+      if (!current || !state.fb) return;
+      const { db, mods } = state.fb;
+      const nextChecked = !Boolean(current.comprado);
+      await mods.update(mods.ref(db, `listaCompra/${id}`), {
+        comprado: nextChecked,
+        actualizadoEn: new Date().toISOString()
+      });
+
+      // Al marcar como cogido, si tiene precio y supermercado apuntados, registrar en historial
+      if (nextChecked && cleanStoreName(current.supermercado) && parsePriceValue(current.precioEstimado) !== null) {
+        await recordPriceEntry({
+          nombre: current.nombre,
+          supermercado: current.supermercado,
+          precio: current.precioEstimado,
+          origen: 'compra'
+        }).catch(() => {});
+      }
+    }
+
+    async function adjustShoppingQty(id, delta) {
+      const current = state.shoppingList[id];
+      if (!current || !state.fb) return;
+      const { db, mods } = state.fb;
+      const currentQty = Math.max(1, Number(current.cantidad) || 1);
+      const nextQty = currentQty + delta;
+
+      if (nextQty <= 0) {
+        await deleteShoppingItemWithUndo(id);
+      } else {
+        await mods.update(mods.ref(db, `listaCompra/${id}`), {
+          cantidad: nextQty,
+          actualizadoEn: new Date().toISOString()
+        });
+      }
+    }
+
+    async function deleteShoppingItemWithUndo(id) {
+      const current = state.shoppingList[id];
+      if (!current || !state.fb) return;
+      const { db, mods } = state.fb;
+      const snapshot = { ...current };
+      await mods.remove(mods.ref(db, `listaCompra/${id}`));
+      showToast(`Quitado de la lista: ${snapshot.nombre}`, {
+        onUndo: async () => {
+          await mods.set(mods.ref(db, `listaCompra/${id}`), snapshot);
+        }
+      });
+    }
+
+    async function clearCheckedShoppingItems() {
+      const checked = getShoppingArray().filter((it) => it.comprado);
+      if (checked.length === 0 || !state.fb) return;
+      const { db, mods } = state.fb;
+      const forward = {};
+      const undo = {};
+      for (const it of checked) {
+        forward[it.id] = null;
+        undo[it.id] = { ...state.shoppingList[it.id] };
+      }
+      await mods.update(mods.ref(db, 'listaCompra'), forward);
+      showToast(`Limpiados ${checked.length} artículos cogidos`, {
+        onUndo: async () => {
+          await mods.update(mods.ref(db, 'listaCompra'), undo);
+        }
+      });
+    }
+
+    async function moveCheckedShoppingToStock() {
+      const checked = getShoppingArray().filter((it) => it.comprado);
+      if (checked.length === 0 || !state.fb) return;
+
+      const today = todayISO();
+      const stockPayload = checked.map((it) => {
+        const estDays = DEFAULT_EXPIRY_DAYS_BY_CATEGORY[it.categoria] || 30;
+        return {
+          nombre: it.nombre,
+          cantidad: it.cantidad,
+          caducidad: addDaysISO(today, estDays),
+          categoria: it.categoria,
+          supermercado: it.supermercado,
+          precio: it.precioEstimado
+        };
+      });
+
+      await addProductsWithGrouping(stockPayload, 'compra');
+
+      const { db, mods } = state.fb;
+      const clearUpdates = {};
+      for (const it of checked) clearUpdates[it.id] = null;
+      await mods.update(mods.ref(db, 'listaCompra'), clearUpdates);
+
+      showToast(
+        checked.length === 1
+          ? '1 producto pasado a la despensa y precios guardados'
+          : `${checked.length} productos pasados a la despensa y precios guardados`,
+        { duration: 4200 }
+      );
+    }
+
+    function renderShoppingStoreFilters(allItems) {
+      const storeCounts = new Map();
+      let noStoreCount = 0;
+
+      for (const it of allItems) {
+        if (it.supermercado) {
+          storeCounts.set(it.supermercado, (storeCounts.get(it.supermercado) || 0) + 1);
+        } else {
+          noStoreCount += 1;
+        }
+      }
+
+      // Resetear filtro si el supermercado ya no existe en la lista
+      if (
+        state.shoppingStoreFilter !== 'all' &&
+        state.shoppingStoreFilter !== '__none__' &&
+        !storeCounts.has(state.shoppingStoreFilter)
+      ) {
+        state.shoppingStoreFilter = 'all';
+      }
+      if (state.shoppingStoreFilter === '__none__' && noStoreCount === 0) {
+        state.shoppingStoreFilter = 'all';
+      }
+
+      if (allItems.length === 0) {
+        els.shoppingStoreFilters.innerHTML = '';
+        return;
+      }
+
+      const pills = [
+        { key: 'all', label: 'Todos', count: allItems.length }
+      ];
+      for (const [store, count] of Array.from(storeCounts.entries()).sort((a, b) => a[0].localeCompare(b[0], 'es'))) {
+        pills.push({ key: store, label: `🏪 ${store}`, count });
+      }
+      if (noStoreCount > 0) {
+        pills.push({ key: '__none__', label: 'Sin súper', count: noStoreCount });
+      }
+
+      els.shoppingStoreFilters.innerHTML = pills.map((p) => {
+        const active = state.shoppingStoreFilter === p.key;
+        return `<button type="button" class="pill-btn ${active ? 'active' : ''}" data-store-filter="${escapeHtml(p.key)}" role="tab" aria-selected="${active}">
+          ${escapeHtml(p.label)} <span class="pill-count">${p.count}</span>
+        </button>`;
+      }).join('');
+    }
+
+    function renderShoppingCard(item) {
+      const stats = getPriceStatsForProduct(item.nombre);
+      const cheapest = stats?.cheapest || null;
+      const storeCount = stats?.byStore?.length || 0;
+
+      const storeHtml = item.supermercado
+        ? `<span class="store-chip">🏪 ${escapeHtml(item.supermercado)}</span>`
+        : '';
+
+      const priceHtml = item.precioEstimado !== null
+        ? `<span class="price-chip">${escapeHtml(formatPriceES(item.precioEstimado))}${item.cantidad > 1 ? ` · tot. ${escapeHtml(formatPriceES(item.precioEstimado * item.cantidad))}` : ''}</span>`
+        : '';
+
+      const notesHtml = item.notas
+        ? `<span class="date-label">· ${escapeHtml(item.notas)}</span>`
+        : '';
+
+      let cheapestBtnHtml = '';
+      if (cheapest) {
+        const multiHint = storeCount > 1 ? ` (entre ${storeCount} súpers)` : '';
+        cheapestBtnHtml = `
+          <button type="button" class="cheapest-btn" data-shop-action="prices" aria-label="Ver comparativa de precios de ${escapeHtml(item.nombre)}">
+            🏆 Más barato: ${escapeHtml(formatPriceES(cheapest.lastPrice))} en ${escapeHtml(cheapest.supermercado)}${multiHint}
+          </button>`;
+      }
+
+      const card = document.createElement('article');
+      card.className = `shopping-card ${item.comprado ? 'checked' : ''}`;
+      card.dataset.id = item.id;
+
+      card.innerHTML = `
+        <button type="button" class="shop-check-btn" data-shop-action="toggle" aria-label="${item.comprado ? 'Desmarcar' : 'Marcar como cogido'} ${escapeHtml(item.nombre)}" aria-pressed="${item.comprado}">
+          ✓
+        </button>
+        <div style="flex:1; min-width:0; display:flex; flex-direction:column; gap:5px;">
+          <button type="button" class="product-main" data-shop-action="edit" style="width:100%;" aria-label="Editar ${escapeHtml(item.nombre)}">
+            <span class="product-name">${escapeHtml(item.nombre)}</span>
+            <span class="product-meta">
+              ${storeHtml}
+              ${priceHtml}
+              <span class="category-chip">${escapeHtml(item.categoria)}</span>
+              ${notesHtml}
+            </span>
+          </button>
+          ${cheapestBtnHtml ? `<div style="padding-left:2px;">${cheapestBtnHtml}</div>` : ''}
+        </div>
+        <div class="shop-card-right">
+          <div class="qty-stepper" aria-label="Cantidad de ${escapeHtml(item.nombre)}">
+            <button type="button" class="qty-btn minus" data-shop-action="minus" aria-label="Restar 1">−</button>
+            <span class="qty-value">${item.cantidad}</span>
+            <button type="button" class="qty-btn plus" data-shop-action="plus" aria-label="Sumar 1">+</button>
+          </div>
+        </div>
+      `;
+      return card;
+    }
+
+    function renderShoppingList() {
+      const allItems = getShoppingArray();
+      const pendingAll = allItems.filter((it) => !it.comprado);
+      const checkedAll = allItems.filter((it) => it.comprado);
+
+      els.tabCountShopping.textContent = pendingAll.length;
+      els.shoppingCheckedCount.textContent = checkedAll.length;
+      els.btnShoppingMoveStock.classList.toggle('hidden', checkedAll.length === 0);
+
+      renderShoppingStoreFilters(allItems);
+
+      // Aplicar filtro por supermercado
+      const filtered = allItems.filter((it) => {
+        if (state.shoppingStoreFilter === 'all') return true;
+        if (state.shoppingStoreFilter === '__none__') return !it.supermercado;
+        return it.supermercado === state.shoppingStoreFilter;
+      });
+
+      const pending = filtered
+        .filter((it) => !it.comprado)
+        .sort((a, b) => a.supermercado.localeCompare(b.supermercado, 'es') || a.nombre.localeCompare(b.nombre, 'es'));
+      const checked = filtered
+        .filter((it) => it.comprado)
+        .sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
+
+      // Resumen estimado
+      const hasHistory = Object.keys(state.priceHistory).length > 0;
+      els.shoppingSummaryCard.classList.toggle('hidden', allItems.length === 0 && !hasHistory);
+      els.shoppingPendingSummary.innerHTML = `<strong>${pending.length}</strong> por coger · <strong>${checked.length}</strong> cogidos`;
+
+      let estTotal = 0;
+      let pricedItems = 0;
+      for (const it of filtered) {
+        if (it.precioEstimado !== null) {
+          estTotal += it.precioEstimado * it.cantidad;
+          pricedItems += 1;
+        }
+      }
+      els.shoppingTotalPrice.innerHTML = pricedItems > 0
+        ? `Est.: <strong>${escapeHtml(formatPriceES(estTotal))}</strong>`
+        : '';
+
+      if (!state.shoppingLoaded) {
+        els.shoppingList.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-state-icon">⏳</div>
+            <h3>Cargando lista de compra…</h3>
+            <p>Sincronizando en tiempo real con Firebase.</p>
+          </div>`;
+        return;
+      }
+
+      if (allItems.length === 0) {
+        els.shoppingList.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-state-icon">🛒</div>
+            <h3>Tu lista de compra está vacía</h3>
+            <p>Añade productos arriba o desde tu despensa, apunta el supermercado y compara dónde salen más baratos.</p>
+            <button type="button" class="btn-primary" id="empty-shop-add-btn">+ Añadir primer artículo</button>
+          </div>`;
+        $('empty-shop-add-btn')?.addEventListener('click', () => openShoppingModal());
+        return;
+      }
+
+      const frag = document.createDocumentFragment();
+
+      if (pending.length > 0) {
+        for (const item of pending) {
+          frag.appendChild(renderShoppingCard(item));
+        }
+      } else if (checked.length > 0) {
+        const doneBanner = document.createElement('div');
+        doneBanner.className = 'empty-state';
+        doneBanner.style.padding = '22px 16px';
+        doneBanner.style.marginTop = '0';
+        doneBanner.innerHTML = `
+          <div style="font-size:1.8rem; margin-bottom:6px;">🎉</div>
+          <h3 style="margin-bottom:4px;">¡Todo cogido!</h3>
+          <p style="margin-bottom:12px;">Pulsa <strong>📦 A despensa</strong> abajo para sumar los productos al stock y guardar sus precios.</p>
+        `;
+        frag.appendChild(doneBanner);
+      }
+
+      if (checked.length > 0) {
+        const divider = document.createElement('div');
+        divider.className = 'shopping-section-divider';
+        divider.innerHTML = `
+          <span>Ya cogidos (${checked.length})</span>
+          <button type="button" id="btn-clear-checked-inline" class="btn-ghost" style="min-height:36px; padding:0 10px; font-size:0.78rem; color:var(--expired-text);">
+            🗑️ Vaciar cogidos
+          </button>
+        `;
+        frag.appendChild(divider);
+
+        for (const item of checked) {
+          frag.appendChild(renderShoppingCard(item));
+        }
+      }
+
+      els.shoppingList.innerHTML = '';
+      els.shoppingList.appendChild(frag);
+      $('btn-clear-checked-inline')?.addEventListener('click', () => clearCheckedShoppingItems());
+    }
+
+    /* ---------------------------------------------------------
+       9C. MODALES DE LISTA DE COMPRA Y COMPARATIVA DE PRECIOS
+       --------------------------------------------------------- */
+    function updateCheapestBanner(containerEl, productName, onPickStore) {
+      const stats = getPriceStatsForProduct(productName);
+      if (!stats || !stats.cheapest) {
+        containerEl.classList.add('hidden');
+        containerEl.innerHTML = '';
+        return;
+      }
+      const best = stats.cheapest;
+      containerEl.classList.remove('hidden');
+      containerEl.innerHTML = `
+        <div class="price-rank-card best" style="margin-bottom:0; padding:10px 12px;">
+          <div>
+            <div class="price-rank-title" style="font-size:0.86rem;">🏆 Más barato en ${escapeHtml(best.supermercado)}: ${escapeHtml(formatPriceES(best.lastPrice))}</div>
+            <div class="price-rank-sub">${stats.byStore.length} ${stats.byStore.length === 1 ? 'supermercado' : 'supermercados'} · Última vez ${escapeHtml(formatDateES(best.lastDate))}</div>
+          </div>
+          <button type="button" class="btn-secondary" style="min-height:38px; padding:0 10px; font-size:0.8rem; background:var(--surface);" data-inline-action="view-prices">
+            Comparar
+          </button>
+        </div>
+      `;
+      containerEl.querySelector('[data-inline-action="view-prices"]')?.addEventListener('click', () => {
+        openPriceHistoryModal({ mode: 'product', productName, onPickStore });
+      });
+    }
+
+    function openShoppingModal(editId = null, prefill = null) {
+      const existing = editId ? state.shoppingList[editId] : null;
+      if (existing) {
+        els.shoppingModalTitle.textContent = 'Editar artículo de compra';
+        els.shopId.value = editId;
+        els.shopNombre.value = existing.nombre || '';
+        els.shopCantidad.value = Math.max(1, Number(existing.cantidad) || 1);
+        els.shopSupermercado.value = cleanStoreName(existing.supermercado);
+        const pVal = parsePriceValue(existing.precioEstimado);
+        els.shopPrecio.value = pVal !== null ? pVal.toFixed(2) : '';
+        els.shopCategoria.value = sanitizeCategory(existing.categoria);
+        els.shopNotas.value = existing.notas || '';
+        els.shopEditActions.classList.remove('hidden');
+        els.shopSaveBtn.textContent = 'Guardar cambios';
+      } else {
+        els.shoppingModalTitle.textContent = 'Añadir a la lista de compra';
+        els.shopId.value = '';
+        els.shopNombre.value = prefill?.nombre || '';
+        els.shopCantidad.value = prefill?.cantidad || 1;
+        els.shopSupermercado.value = prefill?.supermercado || '';
+        els.shopPrecio.value = prefill?.precio != null ? Number(prefill.precio).toFixed(2) : '';
+        els.shopCategoria.value = prefill?.categoria ? sanitizeCategory(prefill.categoria) : 'Despensa/Secos';
+        els.shopNotas.value = prefill?.notas || '';
+        els.shopEditActions.classList.add('hidden');
+        els.shopSaveBtn.textContent = 'Añadir a la lista';
+      }
+
+      updateCheapestBanner(els.shopCheapestBanner, els.shopNombre.value, (store, price) => {
+        els.shopSupermercado.value = store;
+        if (price !== null) els.shopPrecio.value = price.toFixed(2);
+      });
+
+      openModal('shopping-modal');
+      setTimeout(() => els.shopNombre.focus(), 120);
+    }
+
+    function openPriceHistoryModal({ mode = 'product', productName = '', shopItemId = null, onPickStore = null } = {}) {
+      state.priceModalContext = { mode, productName, shopItemId, onPickStore };
+      els.priceProductSearch.value = '';
+      renderPriceHistoryModal();
+      openModal('price-history-modal');
+    }
+
+    function renderPriceHistoryModal() {
+      const ctx = state.priceModalContext;
+
+      // Modo explorador global de todos los productos con historial de precios
+      if (ctx.mode === 'browser' || !ctx.productName) {
+        els.priceHistoryTitle.textContent = 'Comparador de precios';
+        els.priceProductSelectorWrap.classList.remove('hidden');
+        els.priceAddForm.classList.add('hidden');
+
+        const query = normalizeText(els.priceProductSearch.value);
+        const groups = Object.keys(state.priceHistory)
+          .map((key) => {
+            const first = Object.values(state.priceHistory[key] || {})[0];
+            return getPriceStatsForProduct(first?.nombre || key.replace(/_/g, ' '));
+          })
+          .filter(Boolean)
+          .filter((g) => !query || normalizeText(g.displayName).includes(query))
+          .sort((a, b) => a.displayName.localeCompare(b.displayName, 'es'));
+
+        if (groups.length === 0) {
+          els.priceHistoryContent.innerHTML = `
+            <div class="empty-state" style="padding:26px 16px; margin-top:0;">
+              <div class="empty-state-icon">📊</div>
+              <h3>Aún no hay precios registrados</h3>
+              <p>Apunta el supermercado y precio al añadir a tu despensa, al editar tu lista de compra o escaneando un ticket con IA.</p>
+            </div>`;
+          return;
+        }
+
+        const frag = document.createDocumentFragment();
+        for (const g of groups) {
+          const best = g.cheapest;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'picker-item';
+          btn.innerHTML = `
+            <span style="min-width:0;">
+              <strong>${escapeHtml(g.displayName)}</strong><br>
+              <small style="color:var(--ok-text); font-weight:600;">🏆 ${escapeHtml(formatPriceES(best.lastPrice))} en ${escapeHtml(best.supermercado)}</small>
+              <small style="color:var(--text-muted);"> · ${g.byStore.length} ${g.byStore.length === 1 ? 'súper' : 'súpers'} (${g.entries.length} reg.)</small>
+            </span>
+            <span aria-hidden="true" style="color:var(--text-muted);">›</span>
+          `;
+          btn.addEventListener('click', () => {
+            state.priceModalContext = { mode: 'product', productName: g.displayName, shopItemId: null, onPickStore: null };
+            renderPriceHistoryModal();
+          });
+          frag.appendChild(btn);
+        }
+        els.priceHistoryContent.innerHTML = '';
+        els.priceHistoryContent.appendChild(frag);
+        return;
+      }
+
+      // Modo detalle de un producto concreto
+      els.priceHistoryTitle.textContent = ctx.productName;
+      els.priceProductSelectorWrap.classList.add('hidden');
+      els.priceAddForm.classList.remove('hidden');
+
+      const stats = getPriceStatsForProduct(ctx.productName);
+      if (!stats) {
+        els.priceHistoryContent.innerHTML = `
+          <div class="empty-state" style="padding:22px 14px; margin:0 0 14px;">
+            <p style="margin:0;">Todavía no hay precios guardados para <strong>${escapeHtml(ctx.productName)}</strong>. Añade el primero abajo.</p>
+          </div>`;
+        return;
+      }
+
+      const bestPrice = stats.cheapest.lastPrice;
+      const canAssign = Boolean(ctx.shopItemId || ctx.onPickStore);
+
+      const rankingHtml = stats.byStore.map((st, idx) => {
+        const isBest = idx === 0;
+        const diff = st.lastPrice - bestPrice;
+        const pct = bestPrice > 0 ? Math.round((diff / bestPrice) * 100) : 0;
+        const diffText = isBest
+          ? '🏆 Más barato'
+          : `+${formatPriceES(diff)} (+${pct}%)`;
+        const minHistNote = st.minPrice < st.lastPrice
+          ? ` · Mín. hist.: ${formatPriceES(st.minPrice)}`
+          : '';
+
+        return `
+          <div class="price-rank-card ${isBest ? 'best' : ''}">
+            <div style="min-width:0;">
+              <div class="price-rank-title">${escapeHtml(st.supermercado)}</div>
+              <div class="price-rank-sub">${escapeHtml(diffText)} · Últ. ${escapeHtml(formatDateES(st.lastDate))}${escapeHtml(minHistNote)}</div>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px; flex-shrink:0;">
+              <div class="price-rank-price">${escapeHtml(formatPriceES(st.lastPrice))}</div>
+              ${canAssign ? `<button type="button" class="btn-secondary" style="min-height:38px; padding:0 10px; font-size:0.8rem; background:var(--surface);" data-pick-store="${escapeHtml(st.supermercado)}" data-pick-price="${st.lastPrice}">Elegir</button>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const originLabel = { compra: 'Compra', stock: 'Stock', ticket: 'Ticket IA' };
+      const historyRowsHtml = stats.entries.slice(0, 20).map((e) => `
+        <div class="price-history-row">
+          <div>
+            <strong>${escapeHtml(e.supermercado)}</strong> · ${escapeHtml(formatPriceES(e.precio))}<br>
+            <small style="color:var(--text-muted);">${escapeHtml(formatDateES(e.fecha))} · ${escapeHtml(originLabel[e.origen] || e.origen)}</small>
+          </div>
+          <button type="button" class="btn-icon" data-del-price-key="${escapeHtml(e.productKey)}" data-del-price-id="${escapeHtml(e.entryId)}" aria-label="Eliminar registro" style="color:var(--expired-text);">🗑️</button>
+        </div>
+      `).join('');
+
+      els.priceHistoryContent.innerHTML = `
+        <div style="margin-bottom:14px;">
+          <div style="font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); margin-bottom:8px;">
+            Ranking por supermercado (último precio)
+          </div>
+          ${rankingHtml}
+        </div>
+        <div style="margin-bottom:14px;">
+          <div style="font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); margin-bottom:6px;">
+            Últimos precios registrados (${stats.entries.length})
+          </div>
+          <div style="background:var(--surface-subtle); border:1px solid var(--border); border-radius:var(--radius-md);">
+            ${historyRowsHtml}
+          </div>
+        </div>
+      `;
+
+      // Enlazar botones "Elegir" supermercado
+      els.priceHistoryContent.querySelectorAll('[data-pick-store]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const store = btn.dataset.pickStore;
+          const price = parsePriceValue(btn.dataset.pickPrice);
+          if (ctx.shopItemId && state.shoppingList[ctx.shopItemId]) {
+            const { db, mods } = state.fb;
+            const patch = { supermercado: store, actualizadoEn: new Date().toISOString() };
+            if (price !== null) patch.precioEstimado = price;
+            await mods.update(mods.ref(db, `listaCompra/${ctx.shopItemId}`), patch);
+            showToast(`Asignado ${store} (${formatPriceES(price)})`);
+            closeModal('price-history-modal');
+          } else if (typeof ctx.onPickStore === 'function') {
+            ctx.onPickStore(store, price);
+            closeModal('price-history-modal');
+          }
+        });
+      });
+
+      // Enlazar borrado de registros de precio
+      els.priceHistoryContent.querySelectorAll('[data-del-price-id]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          try {
+            await deletePriceEntry(btn.dataset.delPriceKey, btn.dataset.delPriceId);
+            showToast('Registro de precio eliminado');
+          } catch (err) {
+            showToast('Error al eliminar precio: ' + err.message, { type: 'error' });
+          }
+        });
+      });
     }
 
     /* ---------------------------------------------------------
@@ -2544,6 +4002,9 @@
         els.manualCantidad.value = Math.max(1, Number(existing.cantidad) || 1);
         els.manualCaducidad.value = isValidISODate(existing.caducidad) ? existing.caducidad : todayISO();
         els.manualCategoria.value = sanitizeCategory(existing.categoria);
+        els.manualSupermercado.value = cleanStoreName(existing.ultimoSupermercado);
+        const pVal = parsePriceValue(existing.ultimoPrecio);
+        els.manualPrecio.value = pVal !== null ? pVal.toFixed(2) : '';
         els.manualDeleteWrap.classList.remove('hidden');
         els.manualSaveBtn.textContent = 'Guardar cambios';
       } else {
@@ -2553,9 +4014,17 @@
         els.manualCantidad.value = 1;
         els.manualCaducidad.value = addDaysISO(todayISO(), 7);
         els.manualCategoria.value = 'Despensa/Secos';
+        els.manualSupermercado.value = '';
+        els.manualPrecio.value = '';
         els.manualDeleteWrap.classList.add('hidden');
         els.manualSaveBtn.textContent = 'Añadir a despensa';
       }
+
+      updateCheapestBanner(els.manualCheapestHint, els.manualNombre.value, (store, price) => {
+        els.manualSupermercado.value = store;
+        if (price !== null) els.manualPrecio.value = price.toFixed(2);
+      });
+
       openModal('manual-modal');
       setTimeout(() => els.manualNombre.focus(), 120);
     }
@@ -2821,9 +4290,10 @@
           `Hoy es ${today}. Eres un asistente experto en inventario doméstico de despensa en España.`,
           'Analiza la imagen proporcionada: puede ser un producto individual (posiblemente mostrando su fecha de caducidad o consumo preferente), varios productos sobre una encimera o un ticket de supermercado.',
           'Extrae TODOS los productos alimentarios o bebidas visibles y devuelve EXCLUSIVAMENTE un array JSON con esta estructura por elemento:',
-          '{ "nombre": "Nombre normalizado, claro y en español", "cantidad": 1, "caducidad": "YYYY-MM-DD", "categoria": "Categoría" }',
+          '{ "nombre": "Nombre normalizado, claro y en español", "cantidad": 1, "caducidad": "YYYY-MM-DD", "categoria": "Categoría", "supermercado": "Nombre del súper si aparece en el ticket o vacío", "precio": 0 }',
           'Reglas estrictas:',
           '- Si es un ticket, expande las abreviaturas a nombres claros y naturales en español (ej. "LCH ENT AST" -> "Leche entera Asturiana") e ignora líneas que no sean comida/bebida (bolsas, totales, IVA, descuentos).',
+          '- Si es un ticket o etiqueta con precio, rellena "supermercado" (ej. "Mercadona", "Lidl", "Carrefour", "Dia", "Aldi") y "precio" con el precio unitario en euros (número decimal). Si no se ven, devuelve "" y 0.',
           '- Si la fecha de caducidad es visible en el envase, úsala exactamente en formato YYYY-MM-DD.',
           `- Si NO es visible la fecha o es un ticket, estima una fecha realista a partir de hoy (${today}) según el tipo de alimento (ej. carne/pescado fresco +3 días, pan fresco +3 días, fruta/verdura +5 días, lácteos refrigerados +10 días, leche UHT +90 días, congelados +90 días, conservas/pasta/arroz/secos +180 días, bebidas +120 días).`,
           `- La categoría DEBE ser exactamente una de: ${CATEGORIES.join(', ')}.`,
@@ -2839,7 +4309,9 @@
               nombre: { type: 'STRING' },
               cantidad: { type: 'INTEGER' },
               caducidad: { type: 'STRING' },
-              categoria: { type: 'STRING', enum: CATEGORIES }
+              categoria: { type: 'STRING', enum: CATEGORIES },
+              supermercado: { type: 'STRING' },
+              precio: { type: 'NUMBER' }
             },
             required: ['nombre', 'cantidad', 'caducidad', 'categoria']
           }
@@ -2860,7 +4332,9 @@
             nombre: String(it.nombre).trim(),
             cantidad: Math.max(1, Math.round(Number(it.cantidad) || 1)),
             caducidad: isValidISODate(it.caducidad) ? it.caducidad : addDaysISO(today, 7),
-            categoria: sanitizeCategory(it.categoria)
+            categoria: sanitizeCategory(it.categoria),
+            supermercado: cleanStoreName(it.supermercado),
+            precio: parsePriceValue(it.precio)
           }));
 
         if (normalized.length === 0) {
@@ -2923,6 +4397,16 @@
             <div>
               <label style="display:block; font-size:0.76rem; color:var(--text-muted); margin-bottom:4px;">Categoría</label>
               <select class="ai-field-categoria" aria-label="Categoría">${catOptions}</select>
+            </div>
+          </div>
+          <div class="ai-item-grid" style="margin-top:8px;">
+            <div>
+              <label style="display:block; font-size:0.76rem; color:var(--text-muted); margin-bottom:4px;">Supermercado (opc.)</label>
+              <input type="text" list="supermarket-suggestions" class="ai-field-supermercado" value="${escapeHtml(item.supermercado || '')}" placeholder="Ej. Mercadona" aria-label="Supermercado">
+            </div>
+            <div>
+              <label style="display:block; font-size:0.76rem; color:var(--text-muted); margin-bottom:4px;">Precio €/ud (opc.)</label>
+              <input type="number" min="0" step="0.01" inputmode="decimal" class="ai-field-precio" value="${item.precio !== null && item.precio !== undefined ? Number(item.precio).toFixed(2) : ''}" placeholder="0.00" aria-label="Precio unitario">
             </div>
           </div>
           <div class="ai-item-qty-row">
@@ -3150,13 +4634,16 @@
           if (liveLot.cantidad <= 0) {
             forwardUpdates[lot.id] = null;
           } else {
-            forwardUpdates[lot.id] = {
+            const nextRec = {
               nombre: liveLot.nombre,
               cantidad: liveLot.cantidad,
               caducidad: liveLot.caducidad,
               categoria: liveLot.categoria,
               actualizadoEn: nowIso
             };
+            if (liveLot.ultimoSupermercado) nextRec.ultimoSupermercado = liveLot.ultimoSupermercado;
+            if (liveLot.ultimoPrecio !== null) nextRec.ultimoPrecio = liveLot.ultimoPrecio;
+            forwardUpdates[lot.id] = nextRec;
           }
 
           summaryParts.push(`${liveLot.nombre} (−${deduct}, cad. ${formatDateES(liveLot.caducidad)})`);
@@ -3394,6 +4881,9 @@
         state.user = null;
         state.products = {};
         state.productsLoaded = false;
+        state.shoppingList = {};
+        state.shoppingLoaded = false;
+        state.priceHistory = {};
         populateSetupForm(null);
         showToast('Claves eliminadas de este dispositivo');
       });
@@ -3429,9 +4919,177 @@
         showView('setup');
       });
 
-      // Cabecera principal
-      els.btnHeaderManual.addEventListener('click', () => openManualModal());
+      // Cabecera principal y pestañas (Despensa / Compra)
+      els.btnHeaderManual.addEventListener('click', () => {
+        if (state.activeTab === 'shopping') openShoppingModal();
+        else openManualModal();
+      });
       els.btnBottomManual.addEventListener('click', () => openManualModal());
+
+      els.tabBtnPantry.addEventListener('click', () => switchAppTab('pantry'));
+      els.tabBtnShopping.addEventListener('click', () => switchAppTab('shopping'));
+
+      // Lista de compra: añadir rápido, filtros por súper, checklist, modales
+      els.shoppingQuickForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const nombre = els.shoppingQuickInput.value.trim();
+        if (!nombre) {
+          els.shoppingQuickInput.focus();
+          return;
+        }
+        try {
+          await addShoppingItem({ nombre, cantidad: 1 });
+          els.shoppingQuickInput.value = '';
+          const stats = getPriceStatsForProduct(nombre);
+          const extra = stats?.cheapest
+            ? ` (🏆 ${formatPriceES(stats.cheapest.lastPrice)} en ${stats.cheapest.supermercado})`
+            : '';
+          showToast(`Añadido a la compra: ${nombre}${extra}`);
+        } catch (err) {
+          showToast('Error al añadir a la lista: ' + err.message, { type: 'error' });
+        }
+      });
+
+      els.btnShoppingNewDetailed.addEventListener('click', () => openShoppingModal());
+      els.btnShoppingOpenPrices.addEventListener('click', () => openPriceHistoryModal({ mode: 'browser' }));
+      els.btnShoppingMoveStock.addEventListener('click', async () => {
+        els.btnShoppingMoveStock.disabled = true;
+        try {
+          await moveCheckedShoppingToStock();
+        } catch (err) {
+          showToast('Error al pasar a despensa: ' + err.message, { type: 'error' });
+        } finally {
+          els.btnShoppingMoveStock.disabled = false;
+        }
+      });
+
+      els.shoppingStoreFilters.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-store-filter]');
+        if (!btn) return;
+        state.shoppingStoreFilter = btn.dataset.storeFilter;
+        renderShoppingList();
+      });
+
+      els.shoppingList.addEventListener('click', async (e) => {
+        const actionBtn = e.target.closest('[data-shop-action]');
+        if (!actionBtn) return;
+        const card = actionBtn.closest('.shopping-card');
+        const id = card?.dataset.id;
+        if (!id) return;
+
+        const action = actionBtn.dataset.shopAction;
+        try {
+          if (action === 'toggle') await toggleShoppingChecked(id);
+          else if (action === 'minus') await adjustShoppingQty(id, -1);
+          else if (action === 'plus') await adjustShoppingQty(id, +1);
+          else if (action === 'edit') openShoppingModal(id);
+          else if (action === 'prices') {
+            const item = state.shoppingList[id];
+            if (item) openPriceHistoryModal({ mode: 'product', productName: item.nombre, shopItemId: id });
+          }
+        } catch (err) {
+          showToast('Error al actualizar lista: ' + err.message, { type: 'error' });
+        }
+      });
+
+      // Modal Lista de Compra
+      els.shopQtyMinus.addEventListener('click', () => {
+        const cur = parseInt(els.shopCantidad.value, 10) || 1;
+        els.shopCantidad.value = Math.max(1, cur - 1);
+      });
+
+      els.shopQtyPlus.addEventListener('click', () => {
+        const cur = parseInt(els.shopCantidad.value, 10) || 1;
+        els.shopCantidad.value = cur + 1;
+      });
+
+      els.shopNombre.addEventListener('input', () => {
+        updateCheapestBanner(els.shopCheapestBanner, els.shopNombre.value, (store, price) => {
+          els.shopSupermercado.value = store;
+          if (price !== null) els.shopPrecio.value = price.toFixed(2);
+        });
+      });
+
+      els.shoppingForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const nombre = els.shopNombre.value.trim();
+        const cantidad = Math.max(1, parseInt(els.shopCantidad.value, 10) || 1);
+        const supermercado = els.shopSupermercado.value.trim();
+        const precioEstimado = parsePriceValue(els.shopPrecio.value);
+        const categoria = els.shopCategoria.value;
+        const notas = els.shopNotas.value.trim();
+        const editId = els.shopId.value;
+
+        if (!nombre) {
+          els.shopNombre.focus();
+          showToast('Escribe el nombre del producto', { type: 'error' });
+          return;
+        }
+
+        els.shopSaveBtn.disabled = true;
+        try {
+          if (editId) {
+            await updateShoppingItem(editId, { nombre, cantidad, supermercado, precioEstimado, categoria, notas });
+            showToast('Artículo actualizado');
+          } else {
+            await addShoppingItem({ nombre, cantidad, supermercado, precioEstimado, categoria, notas });
+            showToast(`Añadido a la compra: ${nombre}`);
+          }
+          closeModal('shopping-modal');
+        } catch (err) {
+          showToast('Error al guardar: ' + err.message, { type: 'error' });
+        } finally {
+          els.shopSaveBtn.disabled = false;
+        }
+      });
+
+      els.shopOpenHistoryBtn.addEventListener('click', () => {
+        const name = els.shopNombre.value.trim();
+        const id = els.shopId.value || null;
+        if (!name) return;
+        openPriceHistoryModal({
+          mode: 'product',
+          productName: name,
+          shopItemId: id,
+          onPickStore: (store, price) => {
+            els.shopSupermercado.value = store;
+            if (price !== null) els.shopPrecio.value = price.toFixed(2);
+          }
+        });
+      });
+
+      els.shopDeleteBtn.addEventListener('click', async () => {
+        const editId = els.shopId.value;
+        if (!editId) return;
+        closeModal('shopping-modal');
+        try {
+          await deleteShoppingItemWithUndo(editId);
+        } catch (err) {
+          showToast('Error al quitar artículo: ' + err.message, { type: 'error' });
+        }
+      });
+
+      // Modal Comparativa e Historial de Precios
+      els.priceProductSearch.addEventListener('input', () => renderPriceHistoryModal());
+
+      els.priceAddForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const productName = state.priceModalContext.productName;
+        const store = cleanStoreName(els.priceAddStore.value);
+        const price = parsePriceValue(els.priceAddValue.value);
+        if (!productName || !store || price === null) {
+          showToast('Indica supermercado y un precio mayor que 0', { type: 'error' });
+          return;
+        }
+        try {
+          await recordPriceEntry({ nombre: productName, supermercado: store, precio: price, origen: 'compra' });
+          els.priceAddStore.value = '';
+          els.priceAddValue.value = '';
+          showToast(`Precio guardado: ${formatPriceES(price)} en ${store}`);
+        } catch (err) {
+          showToast('Error al guardar precio: ' + err.message, { type: 'error' });
+        }
+      });
 
       els.btnHeaderSetup.addEventListener('click', () => {
         populateSetupForm(state.config);
@@ -3463,7 +5121,7 @@
         renderInventory();
       });
 
-      document.querySelectorAll('.pill-btn').forEach((btn) => {
+      els.pantryPanel.querySelectorAll('.pill-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
           state.filter = btn.dataset.filter;
           syncFilterPillUI();
@@ -3510,12 +5168,21 @@
         });
       });
 
+      els.manualNombre.addEventListener('input', () => {
+        updateCheapestBanner(els.manualCheapestHint, els.manualNombre.value, (store, price) => {
+          els.manualSupermercado.value = store;
+          if (price !== null) els.manualPrecio.value = price.toFixed(2);
+        });
+      });
+
       els.manualForm.addEventListener('submit', async (e) => {
         e.preventDefault();
         const nombre = els.manualNombre.value.trim();
         const cantidad = Math.max(1, parseInt(els.manualCantidad.value, 10) || 1);
         const caducidad = els.manualCaducidad.value;
         const categoria = els.manualCategoria.value;
+        const supermercado = els.manualSupermercado.value.trim();
+        const precio = parsePriceValue(els.manualPrecio.value);
         const editId = els.manualId.value;
 
         if (!nombre) {
@@ -3532,10 +5199,10 @@
         els.manualSaveBtn.disabled = true;
         try {
           if (editId) {
-            await updateProductManual(editId, { nombre, cantidad, caducidad, categoria });
+            await updateProductManual(editId, { nombre, cantidad, caducidad, categoria, supermercado, precio });
             showToast('Producto actualizado');
           } else {
-            await addProductsWithGrouping([{ nombre, cantidad, caducidad, categoria }]);
+            await addProductsWithGrouping([{ nombre, cantidad, caducidad, categoria, supermercado, precio }], 'stock');
             showToast(`Añadido: ${nombre} (×${cantidad})`);
           }
           closeModal('manual-modal');
@@ -3543,6 +5210,21 @@
           showToast('Error al guardar: ' + err.message, { type: 'error' });
         } finally {
           els.manualSaveBtn.disabled = false;
+        }
+      });
+
+      els.manualToShoppingBtn.addEventListener('click', async () => {
+        const nombre = els.manualNombre.value.trim();
+        const categoria = els.manualCategoria.value;
+        const supermercado = els.manualSupermercado.value.trim();
+        const precio = parsePriceValue(els.manualPrecio.value);
+        if (!nombre) return;
+        try {
+          await addShoppingItem({ nombre, cantidad: 1, categoria, supermercado, precioEstimado: precio });
+          closeModal('manual-modal');
+          showToast(`Añadido a la lista de compra: ${nombre}`);
+        } catch (err) {
+          showToast('Error al añadir a la lista: ' + err.message, { type: 'error' });
         }
       });
 
@@ -3611,6 +5293,8 @@
         if (e.target.classList.contains('ai-field-nombre')) item.nombre = e.target.value;
         else if (e.target.classList.contains('ai-field-caducidad')) item.caducidad = e.target.value;
         else if (e.target.classList.contains('ai-field-categoria')) item.categoria = e.target.value;
+        else if (e.target.classList.contains('ai-field-supermercado')) item.supermercado = e.target.value;
+        else if (e.target.classList.contains('ai-field-precio')) item.precio = parsePriceValue(e.target.value);
       };
       els.aiReviewList.addEventListener('input', syncAiReviewField);
       els.aiReviewList.addEventListener('change', syncAiReviewField);
@@ -3639,7 +5323,9 @@
           nombre: '',
           cantidad: 1,
           caducidad: addDaysISO(todayISO(), 7),
-          categoria: 'Despensa/Secos'
+          categoria: 'Despensa/Secos',
+          supermercado: state.aiDraftItems[0]?.supermercado || '',
+          precio: null
         });
         renderAiReviewList();
         const inputs = els.aiReviewList.querySelectorAll('.ai-field-nombre');
@@ -3655,7 +5341,7 @@
 
         els.btnAiConfirmSave.disabled = true;
         try {
-          const saved = await addProductsWithGrouping(valid);
+          const saved = await addProductsWithGrouping(valid, 'ticket');
           closeModal('ai-review-modal');
           showToast(saved === 1 ? '1 producto guardado en la despensa' : `${saved} productos guardados en la despensa`);
         } catch (err) {
