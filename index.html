@@ -3300,10 +3300,37 @@
       return true;
     }
 
-    async function deletePriceEntry(productKey, entryId) {
+    async function deletePriceEntryWithUndo(productKey, entryId) {
       if (!state.fb || !productKey || !entryId) return;
+      const snapshot = state.priceHistory[productKey]?.[entryId]
+        ? { ...state.priceHistory[productKey][entryId] }
+        : null;
       const { db, mods } = state.fb;
       await mods.remove(mods.ref(db, `historialPrecios/${productKey}/${entryId}`));
+      if (snapshot) {
+        showToast(`Registro eliminado: ${snapshot.supermercado} (${formatPriceES(snapshot.precio)})`, {
+          onUndo: async () => {
+            await mods.set(mods.ref(db, `historialPrecios/${productKey}/${entryId}`), snapshot);
+          }
+        });
+      } else {
+        showToast('Registro de precio eliminado');
+      }
+    }
+
+    async function deletePriceProductWithUndo(productKey, displayName) {
+      if (!state.fb || !productKey) return;
+      const groupSnapshot = state.priceHistory[productKey]
+        ? JSON.parse(JSON.stringify(state.priceHistory[productKey]))
+        : null;
+      if (!groupSnapshot) return;
+      const { db, mods } = state.fb;
+      await mods.remove(mods.ref(db, `historialPrecios/${productKey}`));
+      showToast(`Eliminado del histórico: ${displayName || productKey}`, {
+        onUndo: async () => {
+          await mods.set(mods.ref(db, `historialPrecios/${productKey}`), groupSnapshot);
+        }
+      });
     }
 
     /**
@@ -4279,6 +4306,7 @@
         const card = document.createElement('article');
         card.className = 'price-catalog-card';
         card.dataset.productName = g.displayName;
+        card.dataset.productKey = g.productKey;
         card.innerHTML = `
           <div class="price-catalog-head">
             <div style="min-width:0;">
@@ -4288,6 +4316,7 @@
             <div style="display:flex; gap:6px; flex-shrink:0;">
               <button type="button" class="btn-icon" data-price-card-action="to-shopping" title="Añadir a lista de compra" aria-label="Añadir ${escapeHtml(g.displayName)} a la lista de compra">🛒</button>
               <button type="button" class="btn-icon" data-price-card-action="detail" title="Ver historial y editar" aria-label="Ver historial de ${escapeHtml(g.displayName)}">📊</button>
+              <button type="button" class="btn-icon" data-price-card-action="delete" title="Eliminar del histórico de precios" aria-label="Eliminar ${escapeHtml(g.displayName)} del histórico" style="color:var(--expired-text);">🗑️</button>
             </div>
           </div>
           <div class="price-compare-grid">
@@ -4484,7 +4513,7 @@
         catalogo_ia: 'Catálogo IA',
         manual: 'Manual'
       };
-      const historyRowsHtml = stats.entries.slice(0, 20).map((e) => `
+      const historyRowsHtml = stats.entries.slice(0, 50).map((e) => `
         <div class="price-history-row">
           <div>
             <strong>${escapeHtml(e.supermercado)}</strong> · ${escapeHtml(formatPriceES(e.precio))}<br>
@@ -4509,6 +4538,11 @@
             ${historyRowsHtml}
           </div>
         </div>
+        <div style="margin-bottom:14px;">
+          <button type="button" class="btn-danger btn-block" data-del-price-product="${escapeHtml(stats.productKey)}">
+            🗑️ Eliminar todo el historial de este producto
+          </button>
+        </div>
       `;
 
       // Enlazar botones "Elegir" supermercado
@@ -4530,16 +4564,26 @@
         });
       });
 
-      // Enlazar borrado de registros de precio
+      // Enlazar borrado de registros individuales de precio (con Deshacer 5s)
       els.priceHistoryContent.querySelectorAll('[data-del-price-id]').forEach((btn) => {
         btn.addEventListener('click', async () => {
           try {
-            await deletePriceEntry(btn.dataset.delPriceKey, btn.dataset.delPriceId);
-            showToast('Registro de precio eliminado');
+            await deletePriceEntryWithUndo(btn.dataset.delPriceKey, btn.dataset.delPriceId);
           } catch (err) {
             showToast('Error al eliminar precio: ' + err.message, { type: 'error' });
           }
         });
+      });
+
+      // Enlazar borrado completo del producto del histórico de precios (con Deshacer 5s)
+      els.priceHistoryContent.querySelector('[data-del-price-product]')?.addEventListener('click', async (e) => {
+        const key = e.currentTarget.dataset.delPriceProduct;
+        closeModal('price-history-modal');
+        try {
+          await deletePriceProductWithUndo(key, stats.displayName);
+        } catch (err) {
+          showToast('Error al eliminar producto del histórico: ' + err.message, { type: 'error' });
+        }
       });
     }
 
@@ -5727,6 +5771,7 @@
         if (!actionBtn) return;
         const card = actionBtn.closest('.price-catalog-card');
         const productName = card?.dataset.productName;
+        const productKey = card?.dataset.productKey;
         if (!productName) return;
 
         const action = actionBtn.dataset.priceCardAction;
@@ -5738,6 +5783,12 @@
             showToast(`Añadido a la compra: ${productName}`);
           } catch (err) {
             showToast('Error al añadir a la lista: ' + err.message, { type: 'error' });
+          }
+        } else if (action === 'delete' && productKey) {
+          try {
+            await deletePriceProductWithUndo(productKey, productName);
+          } catch (err) {
+            showToast('Error al eliminar del histórico: ' + err.message, { type: 'error' });
           }
         }
       });
